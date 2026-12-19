@@ -1,0 +1,8 @@
+{
+  "name": "hbl-university",
+  "private": true,
+  "version": "0.1.0-alpha.1",
+  "type": "module",
+  "engines": {"node": ">=22.12.0"},
+  "scripts": {"test":"node --test", "catalog":"node scripts/import.mjs"}
+}
