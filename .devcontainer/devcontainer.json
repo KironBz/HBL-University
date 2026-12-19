@@ -1,0 +1,10 @@
+{
+  "name": "HBL-University",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/git-lfs:1": {
+      "autoPull": false
+    }
+  },
+  "postCreateCommand": "npm ci"
+}
