@@ -1,27 +1,145 @@
 <!doctype html>
 <html lang="es-MX">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>QAmpus · Ingeniería Mecatrónica</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QAmpus · Ingeniería Mecatrónica · Índice del plan 2016</title>
   </head>
   <body>
     <header>
       <div class="wrap">
-        <div class="brand"><b>HBL</b><span><strong>Q</strong>Ampus</span></div>
-        <small>FI · UNAM &nbsp; / &nbsp; PLAN 2016</small>
-        <h1>Ingeniería Mecatrónica</h1>
+        <div class="top">
+          <div class="brand">
+            <b>HBL</b><em><span>Q</span>Ampus</em>
+          </div>
+          <div class="spaces">
+            <button class="current" id="plan">Plan de estudios</button
+            ><button id="life">Vida académica</button>
+          </div>
+        </div>
+        <div class="hero">
+          <div>
+            <div class="label">FI · UNAM &nbsp; / &nbsp; Plan 2016</div>
+            <h1>Ingeniería Mecatrónica</h1>
+          </div>
+          <div class="total n">
+            <strong>448 créditos mínimos</strong>388 obligatorios &nbsp;·&nbsp; 60 optativos
+          </div>
+        </div>
       </div>
     </header>
-    <main class="wrap">
-      <noscript>Activa JavaScript para consultar el plan de estudios.</noscript>
-      <form role="search">
-        <label for="search">Buscar en el plan</label>
-        <input type="search" id="search" placeholder="Materia, clave, tema o subtema" autocomplete="off">
-        <button type="reset">Limpiar</button>
-      </form>
-      <p id="status" role="status">Cargando catálogo…</p>
-      <div id="courses"></div>
+    <div class="wrap views" id="views">
+      <button id="cards" class="current">Tarjetas</button><button id="map">Mapa curricular</button
+      ><button id="pilot">Probar tema 8 →</button>
+    </div>
+    <div class="wrap" id="personal" hidden>
+      <div class="views" id="tabs">
+        <button>En curso</button><button>Historial</button><button>Evaluaciones</button>
+      </div>
+      <div class="body">
+        <div class="section">Vista de diseño</div>
+        <h2 id="heading"></h2>
+        <p id="text"></p>
+      </div>
+    </div>
+    <div id="atlas" class="wrap" hidden></div>
+    <dialog id="pop" aria-labelledby="popTitle">
+      <div class="bar3">
+        <strong id="popTitle"></strong><button aria-label="Cerrar" id="closePopup">×</button>
+      </div>
+      <div class="part" id="contents"></div>
+    </dialog>
+    <div class="wrap" id="library" hidden>
+      <button class="link" id="returnIndex">← Volver al índice</button>
+      <div class="lead">
+        <div>
+          <div class="section">Explorador de recursos · Demostración</div>
+          <h2 id="subject"></h2>
+        </div>
+        <span id="summary3" class="muted"></span>
+      </div>
+      <div class="layout">
+        <aside id="side"></aside>
+        <section>
+          <select id="mobileTopics" aria-label="Elegir tema"></select>
+          <div class="filters">
+            <button class="btn" id="bib">Bibliografía</button
+            ><input
+              id="filter"
+              type="search"
+              placeholder="Buscar por título, tipo o subtema"
+              aria-label="Buscar materiales"
+            /><select id="kind" aria-label="Tipo de material">
+              <option value="">Todos los tipos</option>
+            </select>
+          </div>
+          <div id="panels"></div>
+        </section>
+      </div>
+    </div>
+    <main class="wrap" id="list">
+      <nav id="nav" aria-label="Secciones del plan"></nav>
+      <section>
+        <select id="smallnav" aria-label="Sección del plan"></select>
+        <div class="tool">
+          <svg
+            width="19"
+            height="20"
+            viewBox="0 0 21 21"
+            stroke="#536f7c"
+            stroke-width="2"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="8.6" cy="8.6" r="6.5" />
+            <path d="M13.5 13.5L20 20" /></svg
+          ><input
+            id="search"
+            placeholder="Buscar materia, clave o concepto"
+            aria-label="Buscar en todo el plan"
+            type="text"
+            autocomplete="off"
+          /><button hidden id="clear">Limpiar</button>
+        </div>
+        <div aria-live="polite">
+          <div class="brow">
+            <h2 id="title"></h2>
+            <span id="counts" class="n"></span>
+          </div>
+          <p class="muted" id="desc"></p>
+        </div>
+        <div id="results"></div>
+        <footer>
+          <details>
+            <summary>Fuentes y criterios del índice</summary>
+            <p>
+              Facultad de Ingeniería, UNAM. El mapa curricular de 2016 (páginas 1 y 2) aporta las áreas,
+              los créditos y las opciones. El Tomo II contiene los programas, la seriación y los
+              contenidos. Los números de página de las fichas corresponden al Tomo II.
+            </p>
+            <p>
+              Archivos de origen &nbsp;·&nbsp; mapa_curricular_mecatronica_2016.pdf y
+              asignaturas_mecatronica_2016.pdf.
+            </p>
+            <p>
+              El catálogo incluye 106 claves, 501 temas y 2,358 subtemas. Hay 40 apartados de tercer
+              nivel, que se cuentan por separado. La cifra incluye opciones alternativas, sesiones y
+              contenidos variables. Los códigos que empiezan con FI-MEC son referencias internas para
+              enlazar recursos.
+            </p>
+            <p>
+              El mapa muestra 48 créditos de optativas generales, un taller de 2 y espacios
+              sociohumanísticos de 6 y 4. La nota de la página 2 menciona 10 créditos optativos
+              sociohumanísticos. Se conserva el desglose del mapa como referencia. Las opciones sin clave
+              propia quedan fuera del catálogo.
+            </p>
+            <p>
+              El índice organiza contenidos académicos. El historial y los requisitos individuales de
+              inscripción se consultan por separado.
+            </p>
+          </details>
+        </footer>
+      </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

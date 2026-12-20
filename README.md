@@ -2,7 +2,7 @@
 
 QAmpus es el módulo universitario de [HBL-Suite](https://github.com/KironBz/HBL-Suite). El [catálogo compartido](curriculum/catalog.json) de Mecatrónica FI-UNAM 2016 ya forma parte del repositorio. No hace falta importar el HTML para consultarlo.
 
-## UNI-02B.3 · Ejecutar QAmpus
+## UNI-02B.4 · Ejecutar QAmpus
 
 Usa Node 24 en la raíz del proyecto. En un Codespace existente, actualiza primero con `git pull --ff-only`. Instala las dependencias del archivo de bloqueo y arranca el servidor.
 
@@ -22,7 +22,13 @@ La pantalla inicial lee el catálogo compartido. Busca 1540, despliega Mecánica
 | `npm run build` | Tipos y compilación estática en dist |
 | `npm run preview` | Sirve la última compilación en el puerto 4173 bajo la misma subruta |
 
-La pantalla inicial permite explorar y buscar. La migración del mapa visual, los recursos y las demás vistas de la maqueta v3.1 sigue pendiente. No subir dist ni node_modules.
+## Recorrido por la interfaz v3.1
+
+1. En **Mapa curricular**, selecciona Mecánica de Sólidos en quinto semestre. Abre el tema 8 y pulsa el número **8.3**. Guarda la URL para volver directamente a ese subtema.
+2. En **Tarjetas**, busca «transformacion de esfuerzos». Comprueba que aparezca el mismo contenido. Para revisar las 106 asignaturas elige **Todo el plan**.
+3. Pulsa **Probar tema 8**. En 8.2 se abre un ejercicio, en 8.3 aparece un selector y en 8.4 se abre el explorador. Prueba las categorías plegables, la copia de prompts y el filtro de bibliografía.
+
+El plan procede de curriculum/catalog.json. Los 20 recursos y 14 prompts de Mecánica de Sólidos son ejemplos locales en src/demo.ts. Vida académica solo muestra las vistas previstas. La lectura automática de fichas y la conexión con Tsukinome están pendientes. No subir dist ni node_modules.
 
 ## Diseño técnico
 

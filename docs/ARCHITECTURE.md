@@ -1,8 +1,18 @@
-# Arquitectura de QAmpus · UNI-02B.3
+# Arquitectura de QAmpus · UNI-02B.4
 
 ## Punto de partida
 
-El repositorio contiene el índice compartido de Mecatrónica FI-UNAM 2016, el importador, pruebas curriculares y el contrato de recursos. QAmpus v3.1 es una maqueta HTML independiente. TypeScript y Vite sirven una primera vista por semestre con búsqueda. Quedan pendientes la migración completa de la maqueta, el generador, el visor y las integraciones.
+El repositorio contiene el índice compartido de Mecatrónica FI-UNAM 2016, el importador, pruebas curriculares y el contrato de recursos. La interfaz v3.1 está migrada a TypeScript y Vite. El índice y el mapa usan el catálogo compartido. La aplicación carga ese JSON una vez y usa sus ID para enlazar subtemas.
+
+| Módulo actual | Función |
+| --- | --- |
+| `src/main.ts` | Inicio, índice, mapa, búsqueda, enlaces de subtema y navegación entre secciones |
+| `src/catalog.ts` | Tipos curriculares y utilidades de presentación |
+| `src/resources.ts` | Explorador, filtros, ventanas y copiado de prompts |
+| `src/demo.ts` | Material ilustrativo de la clave 1540, separado del currículo |
+| `src/styles.css` | Identidad y disposición adaptable |
+
+El visor actual presenta exclusivamente ejemplos escritos para la maqueta. No conectar HTML importado a este renderizador. Siguen pendientes el generador de fichas, el visor aislado para recursos reales, los enlaces permanentes de recursos y las integraciones.
 
 HBL-Suite abre Universidad mediante un enlace configurable. HBL-University debe funcionar también por sí solo, bajo una subruta y sin servidor de aplicación. No acoplar su arranque a Drive, Tsukinome ni a una cuenta personal.
 
@@ -29,7 +39,7 @@ HBL-Suite abre Universidad mediante un enlace configurable. HBL-University debe 
 
 - Conservar las dos entradas superiores, Plan de estudios y Vida académica. Separar la posición curricular del semestre real, intentos y calificaciones.
 - Tarjetas desplegables como el índice y mapa vertical por semestre. Temas con divisor continuo y subtemas con divisor discontinuo. Permitir enlaces internos y restaurar posición, filtros y selección al regresar.
-- Ruta piloto propuesta `#/materia/1540/tema/8/subtema/8.3`. Desde la búsqueda, las tarjetas y el mapa debe resolverse el mismo ID `FI-MEC-2016-1540-8.3`. La ficha de un recurso usa `#/recurso/REC-000001`.
+- Ruta piloto disponible `#/materia/1540/tema/8/subtema/8.3`. Desde la búsqueda, las tarjetas y el mapa debe resolverse el mismo ID `FI-MEC-2016-1540-8.3`. La ficha de un recurso usará `#/recurso/REC-000001`.
 - Cero recursos oculta el acceso de materiales sin ocultar prompts. Uno abre directamente, dos o tres muestran una ventana compacta y cuatro o más abren el explorador. Mantener acceso al explorador por materia, búsqueda, filtros y categorías plegables con icono y contador.
 - Los prompts se copian contraídos y se usan en una IA externa. No requieren integración con un modelo.
 - Para probar el flujo completo usar 8.4, un ejercicio compuesto y uno unificado. Verificar apertura externa, regreso con el botón del navegador y ausencia de enlaces personales en una sesión limpia.
