@@ -11,8 +11,24 @@ import {
   type Subtopic,
   type Topic,
 } from './catalog'
+import { loadLibrary, display } from './library'
 import { initResources } from './resources'
 async function load() {
+  const library = await loadLibrary()
+  const material = new URLSearchParams(location.search).get('material')
+  if (material) {
+    const item = Object.hasOwn(library.porId, material) ? library.porId[material] : undefined
+    const host = document.createElement('main')
+    host.className = 'standalone'
+    document.body.replaceChildren(host)
+    if (!item) {
+      host.textContent = 'Material no disponible'
+      return
+    }
+    document.title = item.nombre + ' · QAmpus'
+    await display(item, host)
+    return
+  }
   const response = await fetch(catalogUrl)
   if (!response.ok) throw Error('No se pudo abrir el catálogo')
   const data: Plan = await response.json()
@@ -382,6 +398,8 @@ async function load() {
     if (e.target instanceof HTMLElement && e.target.hasAttribute('data-toggle')) toggleAll(e.target)
   })
   const resources = initResources(
+    library,
+    courses,
     cls('1540'),
     cls,
     () => openCourse(4, '1540'),

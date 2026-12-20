@@ -2,7 +2,7 @@
 
 QAmpus es el módulo universitario de [HBL-Suite](https://github.com/KironBz/HBL-Suite). El [catálogo compartido](curriculum/catalog.json) de Mecatrónica FI-UNAM 2016 ya forma parte del repositorio. No hace falta importar el HTML para consultarlo.
 
-## UNI-02B.4 · Ejecutar QAmpus
+## UNI-02B.5 · Ejecutar QAmpus
 
 Usa Node 24 en la raíz del proyecto. En un Codespace existente, actualiza primero con `git pull --ff-only`. Instala las dependencias del archivo de bloqueo y arranca el servidor.
 
@@ -17,7 +17,8 @@ La pantalla inicial lee el catálogo compartido. Busca 1540, despliega Mecánica
 
 | Comando | Qué comprueba |
 | --- | --- |
-| `npm test` | Pruebas del validador curricular con Node |
+| `npm test` | Pruebas del currículo y del generador con Node |
+| `npm run resources` | Genera el índice en memoria, valida los paquetes e imprime los conteos |
 | `npm run typecheck` | Tipos de la aplicación y de la configuración de Vite |
 | `npm run build` | Tipos y compilación estática en dist |
 | `npm run preview` | Sirve la última compilación en el puerto 4173 bajo la misma subruta |
@@ -28,7 +29,15 @@ La pantalla inicial lee el catálogo compartido. Busca 1540, despliega Mecánica
 2. En **Tarjetas**, busca «transformacion de esfuerzos». Comprueba que aparezca el mismo contenido. Para revisar las 106 asignaturas elige **Todo el plan**.
 3. Pulsa **Probar tema 8**. En 8.2 se abre un ejercicio, en 8.3 aparece un selector y en 8.4 se abre el explorador. Prueba las categorías plegables, la copia de prompts y el filtro de bibliografía.
 
-El plan procede de curriculum/catalog.json. Los 20 recursos y 14 prompts de Mecánica de Sólidos son ejemplos locales en src/demo.ts. Vida académica solo muestra las vistas previstas. La lectura automática de fichas y la conexión con Tsukinome están pendientes. No subir dist ni node_modules.
+El plan procede de curriculum/catalog.json. Los 20 recursos y 14 prompts de Mecánica de Sólidos son ejemplos locales en src/demo.ts. Vida académica solo muestra las vistas previstas. La conexión con Tsukinome está pendiente. No subir dist ni node_modules.
+
+## Añadir material sin editar la interfaz
+
+1. Sigue la [guía de fichas](docs/RESOURCES.md) para crear un paquete directamente en `apps/`, `prompts/` o `resources/`. Copia la plantilla correspondiente como `resource.json`. Los ejemplos de documentación quedan fuera del índice.
+2. Ejecuta `npm run resources`. Cero fichas activas es normal antes del primer registro. Revisa el material, cambia su estado a `activo` y comprueba de nuevo los conteos.
+3. Con `npm run dev`, Vite reconstruye el catálogo al guardar. `npm run build` lo vuelve a generar en `dist/resource-data/`. Versiona únicamente la ficha y sus archivos fuente autorizados.
+
+Sin fichas activas se conserva el recorrido de demostración. Cuando se registra la primera, la navegación normal muestra solo materiales activos. **Probar tema 8** abre la demostración separada y **Volver al catálogo real** restaura el modo normal.
 
 ## Diseño técnico
 

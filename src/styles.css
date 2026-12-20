@@ -1298,3 +1298,24 @@ body:has(dialog[open]) {
 html {
   scroll-padding-top: 12px;
 }
+dialog.wide {
+  width: min(1100px, 94vw);
+}
+.material {
+  border: 1px solid #bbcacc;
+  background: white;
+  width: 100%;
+  height: 62dvh;
+  border-radius: 8px;
+}
+.standalone {
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+.standalone .material {
+  height: 78dvh;
+}
+.prompt-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,6 +1,6 @@
 # Cómo registrar material · Contrato v1
 
-El [esquema de resource.json](../schemas/resource.schema.json) define una ficha por recurso lógico. Las [plantillas](examples/) contienen datos ficticios en estado borrador. Los archivos y las referencias indicados son ilustrativos. El generador automático se implementará después.
+El [esquema de resource.json](../schemas/resource.schema.json) define una ficha por recurso lógico. Las [plantillas](examples/) contienen datos ficticios en estado borrador. Los archivos y las referencias indicados son ilustrativos. El generador busca una ficha en cada carpeta de primer nivel de las tres raíces. Usa el ID seguido de un guion y palabras en minúsculas sin acentos, separadas por guiones. Los archivos de ejemplo solo sirven de plantilla.
 
 ## Ejemplo de alta
 
@@ -15,6 +15,20 @@ Para vincularlo también con 8.3 basta con editar un solo campo en esa ficha.
 ```
 
 Ambos destinos se conservan al consultarlo desde la materia 1540. El simulador se cuenta una vez. Nunca se requiere modificar el navegador ni copiar el simulador a otra carpeta.
+
+## Verificación y publicación
+
+- Con Node 24 ejecuta `npm ci` tras actualizar las dependencias. Valida con `npm run resources`. El comando no modifica el currículo ni requiere que el servidor esté activo.
+- Crea el material completo antes de copiar la ficha. También se valida la estructura de borradores y archivados. Las carpetas con prefijo de recurso sin ficha generan un error.
+- Revisa permisos y contenido antes de marcar el estado como `activo`. En desarrollo, Vite regenera los datos y recarga el navegador. Si falla el arranque, corrige la causa y vuelve a ejecutar `npm run dev`.
+- En producción, `npm run build` genera `dist/resource-data/index.json` con `porId` y `porDestino`. Las páginas de cada paquete local activo van en un JSON aparte por ID. Se solicitan al abrirlo. Los textos de prompt se incluyen en el índice para facilitar su copia.
+- Al consultar toda la materia, un recurso compartido se agrupa bajo el primer destino visible, dando prioridad al nodo de entrada. Su tarjeta muestra las claves de todas sus procedencias. La búsqueda por tema conserva la asociación directa.
+
+### Alcance del visor local
+
+Admite HTML, texto, Markdown como texto e imágenes PNG, JPEG, GIF, WEBP y SVG. Para HTML se empaquetan las referencias estáticas locales de script con src, hoja de estilos con href e imagen con src. Las rutas parten del HTML y deben permanecer en el paquete. No se copian carpetas completas.
+
+El visor usa un iframe aislado, también al abrir otra pestaña. Para imágenes o fuentes dentro del CSS utiliza datos incrustados. El empaquetador no resuelve imports de módulos, referencias CSS anidadas, srcset ni archivos solicitados dinámicamente. Para módulos complejos, red, servicios externos o PDF, registra un enlace HTTPS autorizado y público. El visor no proporciona acceso a datos personales de QAmpus. Mantén privados los enlaces de Drive restringidos.
 
 ## Variantes
 
@@ -47,4 +61,4 @@ Ambos destinos se conservan al consultarlo desde la materia 1540. El simulador s
 
 El esquema Draft 2020-12 comprueba campos, variantes, tipos, patrones, repeticiones dentro de destinos y combinaciones de apertura. Las plantillas incluyen una referencia relativa al esquema para el editor.
 
-El generador futuro deberá rechazar ID duplicados entre carpetas, prefijos incongruentes, nodos o complementarios inexistentes, autorreferencias, archivos ausentes, rutas que salgan del paquete, prompts vacíos y referencias activas a material inactivo. La revisión humana decide los permisos de publicación y comprueba enlaces y dependencias. El esquema por sí solo no lee archivos, no autoriza código y no comprueba la existencia de libros.
+El generador rechaza ID duplicados entre carpetas, prefijos incongruentes, nodos o complementarios inexistentes, autorreferencias, archivos ausentes, rutas que salgan del paquete, prompts vacíos y referencias activas a material inactivo. La revisión humana decide los permisos de publicación y comprueba enlaces y dependencias. El esquema por sí solo no lee archivos, no autoriza código y no comprueba la existencia de libros.
