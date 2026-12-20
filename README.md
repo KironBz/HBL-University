@@ -2,14 +2,34 @@
 
 QAmpus es el módulo universitario de [HBL-Suite](https://github.com/KironBz/HBL-Suite). El [catálogo compartido](curriculum/catalog.json) de Mecatrónica FI-UNAM 2016 ya forma parte del repositorio. No hace falta importar el HTML para consultarlo.
 
-## UNI-02B.2 · Diseño técnico
+## UNI-02B.3 · Ejecutar QAmpus
+
+Usa Node 24 en la raíz del proyecto. En un Codespace existente, actualiza primero con `git pull --ff-only`. Instala las dependencias del archivo de bloqueo y arranca el servidor.
+
+```bash
+npm ci
+npm run dev
+```
+
+Abre el puerto privado 5173 desde **Puertos** en Codespaces. Conserva la ruta `/HBL-University/` al final del enlace. En local usa [QAmpus](http://localhost:5173/HBL-University/). Detén el servidor con Ctrl+C.
+
+La pantalla inicial lee el catálogo compartido. Busca 1540, despliega Mecánica de Sólidos y el tema 8. También puedes buscar «transformacion de esfuerzos» sin acentos para localizar 8.3.
+
+| Comando | Qué comprueba |
+| --- | --- |
+| `npm test` | Pruebas del validador curricular con Node |
+| `npm run typecheck` | Tipos de la aplicación y de la configuración de Vite |
+| `npm run build` | Tipos y compilación estática en dist |
+| `npm run preview` | Sirve la última compilación en el puerto 4173 bajo la misma subruta |
+
+La pantalla inicial permite explorar y buscar. La migración del mapa visual, los recursos y las demás vistas de la maqueta v3.1 sigue pendiente. No subir dist ni node_modules.
+
+## Diseño técnico
 
 - [Arquitectura y etapas pendientes](docs/ARCHITECTURE.md)
 - [Cómo registrar un recurso y consultar las plantillas](docs/RESOURCES.md)
 - [Esquema JSON v1](schemas/resource.schema.json)
 - [Instrucciones para agentes](AGENTS.md)
-
-La interfaz v3.1 aún es una maqueta independiente. Los comandos disponibles son los del importador y las pruebas curriculares. El servidor de desarrollo y la generación automática de recursos están pendientes.
 
 ## Pruebas e importación opcional
 

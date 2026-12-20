@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QAmpus · Ingeniería Mecatrónica</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand"><b>HBL</b><span><strong>Q</strong>Ampus</span></div>
+        <small>FI · UNAM &nbsp; / &nbsp; PLAN 2016</small>
+        <h1>Ingeniería Mecatrónica</h1>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>Activa JavaScript para consultar el plan de estudios.</noscript>
+      <form role="search">
+        <label for="search">Buscar en el plan</label>
+        <input type="search" id="search" placeholder="Materia, clave, tema o subtema" autocomplete="off">
+        <button type="reset">Limpiar</button>
+      </form>
+      <p id="status" role="status">Cargando catálogo…</p>
+      <div id="courses"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,8 +1,8 @@
-# Arquitectura de QAmpus · UNI-02B.2
+# Arquitectura de QAmpus · UNI-02B.3
 
 ## Punto de partida
 
-El repositorio contiene el índice compartido de Mecatrónica FI-UNAM 2016, el importador, pruebas curriculares y el contrato de recursos. QAmpus v3.1 es una maqueta HTML independiente. La migración a TypeScript y Vite, el generador, el visor y las integraciones siguen pendientes.
+El repositorio contiene el índice compartido de Mecatrónica FI-UNAM 2016, el importador, pruebas curriculares y el contrato de recursos. QAmpus v3.1 es una maqueta HTML independiente. TypeScript y Vite sirven una primera vista por semestre con búsqueda. Quedan pendientes la migración completa de la maqueta, el generador, el visor y las integraciones.
 
 HBL-Suite abre Universidad mediante un enlace configurable. HBL-University debe funcionar también por sí solo, bajo una subruta y sin servidor de aplicación. No acoplar su arranque a Drive, Tsukinome ni a una cuenta personal.
 

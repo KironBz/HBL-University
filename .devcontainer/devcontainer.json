@@ -6,5 +6,19 @@
       "autoPull": false
     }
   },
-  "postCreateCommand": "npm ci"
+  "postCreateCommand": "npm ci",
+  "forwardPorts": [
+    5173,
+    4173
+  ],
+  "portsAttributes": {
+    "4173": {
+      "label": "QAmpus · Vista previa",
+      "onAutoForward": "notify"
+    },
+    "5173": {
+      "label": "QAmpus · Desarrollo",
+      "onAutoForward": "notify"
+    }
+  }
 }
