@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "BIB-000001",
+  "nombre": "Lectura de muestra",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "categoria": "BIB",
+  "destinos": [
+    "FI-MEC-2016-1540-8.4"
+  ],
+  "tsukinome": {
+    "libroId": "demo-01"
+  },
+  "lectura": "Sección sobre esfuerzos principales"
+}

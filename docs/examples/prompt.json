@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "PRM-000001",
+  "nombre": "Comprobar los esfuerzos principales",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "categoria": "PRM",
+  "destinos": [
+    "FI-MEC-2016-1540-8.4"
+  ],
+  "archivo": "comprobar.md"
+}

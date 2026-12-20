@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000002",
+  "nombre": "Ejercicio de transformación",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "categoria": "EJE",
+  "destinos": [
+    "FI-MEC-2016-1540-8.4"
+  ],
+  "componentes": [
+    {
+      "titulo": "Resolución",
+      "ruta": "solucion.html"
+    },
+    {
+      "titulo": "Diagramas",
+      "ruta": "diagramas.html"
+    }
+  ],
+  "apertura": {
+    "modo": "integrada"
+  },
+  "complementarios": [
+    "REC-000001"
+  ]
+}

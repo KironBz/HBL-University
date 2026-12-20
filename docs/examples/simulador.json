@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000001",
+  "nombre": "Círculo de Mohr",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "categoria": "SIM",
+  "destinos": [
+    "FI-MEC-2016-1540-8.4"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 900,
+    "altoMinimo": 600
+  }
+}

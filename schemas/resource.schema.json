@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QAmpus · Ficha de recurso v1",
+  "type": "object",
+  "properties": {
+    "esquema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string"
+    },
+    "nombre": {
+      "$ref": "#/$defs/texto"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "estado": {
+      "enum": [
+        "borrador",
+        "activo",
+        "archivado"
+      ]
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "destinos": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^FI-MEC-2016-[0-9]{4}(?:-[0-9]+(?:\\.[0-9]+)*)?$"
+      }
+    },
+    "descripcion": {
+      "$ref": "#/$defs/texto"
+    },
+    "etiquetas": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/texto"
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "esquema",
+    "id",
+    "nombre",
+    "version",
+    "estado",
+    "categoria",
+    "destinos"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/rec"
+        },
+        "categoria": {
+          "enum": [
+            "TEO",
+            "APU",
+            "EJE",
+            "DIA",
+            "SIM",
+            "CAL",
+            "FOR",
+            "GUI",
+            "EXA",
+            "LAB",
+            "PRO",
+            "DOC",
+            "VID",
+            "NBK",
+            "HER",
+            "OTR"
+          ]
+        },
+        "ubicacion": {
+          "$ref": "#/$defs/local"
+        },
+        "apertura": {
+          "$ref": "#/$defs/apertura"
+        },
+        "complementarios": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/rec"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "categoria",
+        "ubicacion",
+        "apertura"
+      ]
+    },
+    {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/rec"
+        },
+        "categoria": {
+          "enum": [
+            "TEO",
+            "APU",
+            "EJE",
+            "DIA",
+            "SIM",
+            "CAL",
+            "FOR",
+            "GUI",
+            "EXA",
+            "LAB",
+            "PRO",
+            "DOC",
+            "VID",
+            "NBK",
+            "HER",
+            "OTR"
+          ]
+        },
+        "ubicacion": {
+          "$ref": "#/$defs/remota"
+        },
+        "apertura": {
+          "type": "object",
+          "properties": {
+            "modo": {
+              "const": "externa"
+            }
+          },
+          "required": [
+            "modo"
+          ],
+          "additionalProperties": false
+        },
+        "complementarios": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/rec"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "categoria",
+        "ubicacion",
+        "apertura"
+      ]
+    },
+    {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/rec"
+        },
+        "categoria": {
+          "const": "EJE"
+        },
+        "componentes": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/parte"
+          }
+        },
+        "apertura": {
+          "$ref": "#/$defs/apertura"
+        },
+        "complementarios": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/rec"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "categoria",
+        "componentes",
+        "apertura"
+      ]
+    },
+    {
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^PRM-[0-9]{6}$"
+        },
+        "categoria": {
+          "const": "PRM"
+        },
+        "archivo": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+\\.md$"
+        }
+      },
+      "required": [
+        "id",
+        "categoria",
+        "archivo"
+      ]
+    },
+    {
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^BIB-[0-9]{6}$"
+        },
+        "categoria": {
+          "const": "BIB"
+        },
+        "tsukinome": {
+          "type": "object",
+          "properties": {
+            "libroId": {
+              "$ref": "#/$defs/texto"
+            }
+          },
+          "required": [
+            "libroId"
+          ],
+          "additionalProperties": false
+        },
+        "lectura": {
+          "$ref": "#/$defs/texto"
+        }
+      },
+      "required": [
+        "id",
+        "categoria",
+        "tsukinome"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "texto": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "rec": {
+      "type": "string",
+      "pattern": "^REC-[0-9]{6}$"
+    },
+    "ruta": {
+      "type": "string",
+      "pattern": "^(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+(?:\\.[a-zA-Z0-9_-]+)+$"
+    },
+    "local": {
+      "type": "object",
+      "properties": {
+        "origen": {
+          "const": "local"
+        },
+        "ruta": {
+          "$ref": "#/$defs/ruta"
+        }
+      },
+      "required": [
+        "origen",
+        "ruta"
+      ],
+      "additionalProperties": false
+    },
+    "remota": {
+      "type": "object",
+      "properties": {
+        "origen": {
+          "const": "externo"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[A-Za-z0-9.-]+(?:/[^\\s]*)?$"
+        }
+      },
+      "required": [
+        "origen",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "apertura": {
+      "type": "object",
+      "properties": {
+        "modo": {
+          "enum": [
+            "compacta",
+            "integrada",
+            "externa"
+          ]
+        },
+        "anchoMinimo": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "altoMinimo": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "modo"
+      ],
+      "additionalProperties": false
+    },
+    "parte": {
+      "type": "object",
+      "properties": {
+        "titulo": {
+          "$ref": "#/$defs/texto"
+        },
+        "ruta": {
+          "$ref": "#/$defs/ruta"
+        }
+      },
+      "required": [
+        "titulo",
+        "ruta"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

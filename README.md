@@ -1,19 +1,28 @@
 # HBL-University
 
-Catálogo curricular para [HBL-Suite](https://github.com/KironBz/HBL-Suite). Primer paso de UNI-01 para Mecatrónica FI-UNAM 2016.
+QAmpus es el módulo universitario de [HBL-Suite](https://github.com/KironBz/HBL-Suite). El [catálogo compartido](curriculum/catalog.json) de Mecatrónica FI-UNAM 2016 ya forma parte del repositorio. No hace falta importar el HTML para consultarlo.
 
-## Prueba local
+## UNI-02B.2 · Diseño técnico
+
+- [Arquitectura y etapas pendientes](docs/ARCHITECTURE.md)
+- [Cómo registrar un recurso y consultar las plantillas](docs/RESOURCES.md)
+- [Esquema JSON v1](schemas/resource.schema.json)
+- [Instrucciones para agentes](AGENTS.md)
+
+La interfaz v3.1 aún es una maqueta independiente. Los comandos disponibles son los del importador y las pruebas curriculares. El servidor de desarrollo y la generación automática de recursos están pendientes.
+
+## Pruebas e importación opcional
 
 1. En Codespaces usa Node 24 y ejecuta `npm ci` y `npm test`.
-2. Crea la carpeta privada con `mkdir -p private`. Coloca ahí tu copia local de Indice_Mecatronica_2016.html.
+2. Solo para regenerar una copia de comparación, crea la carpeta privada con `mkdir -p private`. Coloca ahí tu copia local de Indice_Mecatronica_2016.html.
 3. Ejecuta `npm run catalog`. También puedes indicar otra ubicación con `npm run catalog -- ruta/al/indice.html`.
 4. Compara los conteos con 106 claves, 501 temas, 2358 subtemas y 40 apartados. La salida private/catalog.json queda excluida de Git. El importador se detiene si ya existe.
 
-La extracción lee el bloque JSON sin ejecutar el HTML. Los conteos corresponden al índice inicial. Antes de cambiar los valores de control, revisar las diferencias y fuentes. Pendientes la revisión de contenido publicable, la integración con Core y la validación de seriaciones.
+La extracción lee el bloque JSON sin ejecutar el HTML. Los conteos corresponden al índice inicial. Antes de cambiar los valores de control, revisar las diferencias y fuentes. Quedan pendientes la integración con Core y la validación de seriaciones.
 
 ## Directorios
 
-- curriculum/ guarda la especificación curricular y los futuros catálogos revisados.
+- curriculum/ contiene el catálogo compartido.
 - resources/ reserva metadatos publicables y asociaciones por ID.
 - apps/ reserva webs revisadas.
 - scripts/ guarda utilidades y pruebas.

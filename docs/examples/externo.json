@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000003",
+  "nombre": "Laboratorio de ejemplo",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "categoria": "LAB",
+  "destinos": [
+    "FI-MEC-2016-1540-8.4"
+  ],
+  "ubicacion": {
+    "origen": "externo",
+    "url": "https://example.org/laboratorio/"
+  },
+  "apertura": {
+    "modo": "externa"
+  }
+}
