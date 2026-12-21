@@ -169,7 +169,7 @@
           "$ref": "#/$defs/rec"
         },
         "categoria": {
-          "const": "EJE"
+          "enum": ["EJE", "EXA"]
         },
         "componentes": {
           "type": "array",

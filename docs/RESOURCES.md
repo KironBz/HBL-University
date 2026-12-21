@@ -35,7 +35,7 @@ El visor usa un iframe aislado, también al abrir otra pestaña. Para imágenes 
 | Plantilla | Carpeta de ejemplo | Contenido |
 | --- | --- | --- |
 | [Local](examples/simulador.json) | `apps/REC-000001-circulo-mohr/` | HTML autocontenido o aplicación con dependencias. Para un ejercicio unificado usa EJE. |
-| [Compuesto](examples/ejercicio.json) | `apps/REC-000002-transformacion/` | EJE con dos o más componentes locales titulados. Para unificarlo sustituye componentes por ubicacion, aumenta la versión y conserva ID y destinos. |
+| [Compuesto](examples/ejercicio.json) | `apps/REC-000002-transformacion/` | EJE o EXA con dos o más componentes locales titulados. Para unificarlo sustituye componentes por ubicacion, aumenta la versión y conserva ID y destinos. |
 | [Externo](examples/externo.json) | `resources/REC-000003-laboratorio/` | URL HTTPS compartible. Apertura externa en esta versión. |
 | [Prompt](examples/prompt.json) | `prompts/PRM-000001-comprobar/` | El nombre es el título. El archivo Markdown contiene el texto íntegro que se copia. |
 | [Bibliografía](examples/bibliografia.json) | `resources/BIB-000001-lectura/` | ID de Tsukinome como texto y, opcionalmente, una indicación de lectura. Sin credenciales, ejemplares ni notas privadas. |
@@ -45,7 +45,7 @@ El visor usa un iframe aislado, también al abrir otra pestaña. Para imágenes 
 - `esquema` identifica el contrato. `version` identifica la revisión del material con tres números separados por puntos. El ID consta de REC, PRM o BIB, guion y seis dígitos. El sufijo descriptivo de la carpeta puede cambiar. Nunca reutilizar un ID retirado.
 - `estado` admite borrador, activo o archivado. Solo activo puede llegar al índice de distribución. Un borrador en Git sigue siendo visible para quien pueda leer el repositorio.
 - `destinos` admite uno o varios ID de materia, tema, subtema o apartado. Copiar los valores exactos desde [el catálogo](../curriculum/catalog.json). Las relaciones son independientes del archivo físico y se declaran una vez en la ficha.
-- `complementarios` enlaza otros REC con identidad propia. Los componentes internos de un ejercicio no necesitan ID de recurso.
+- `complementarios` enlaza otros REC con identidad propia. Los componentes internos de un ejercicio o examen no necesitan ID de recurso.
 - `apertura.modo` admite compacta, integrada y externa. En las dos primeras se ofrece también otra pestaña. Externa obliga a salir del visor. Para recursos locales, comparar anchoMinimo y altoMinimo en píxeles CSS con el área útil disponible. Si no cabe, ofrecer únicamente la apertura independiente autorizada. El peso por sí solo no determina el modo.
 - La categoría expresa el uso pedagógico. El archivo determina el formato local. Los nombres de ruta admiten letras ASCII, cifras, guion y guion bajo, con extensión de archivo. Evitar espacios y rutas absolutas.
 

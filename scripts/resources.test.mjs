@@ -96,24 +96,26 @@ test('exige un prompt con texto y raíz correcta', (t) => {
   add(prompt)
   assert.throws(read, /raíz/)
 })
-test('un ejercicio con dos páginas cuenta una sola vez', (t) => {
-  const { add, read } = fixture(t)
-  const { ubicacion, ...rest } = card
-  add(
-    {
-      ...rest,
-      categoria: 'EJE',
-      componentes: [
-        { titulo: 'A', ruta: 'a.html' },
-        { titulo: 'B', ruta: 'b.html' },
-      ],
-    },
-    undefined,
-    { 'a.html': 'A', 'b.html': 'B' },
-  )
-  assert.deepEqual(read().index.porDestino[a], [card.id])
-  assert.equal(JSON.parse(read().files.get(card.id + '.json')).length, 2)
-})
+for (const categoria of ['EJE', 'EXA']) {
+  test(`${categoria} con dos páginas cuenta una sola vez`, (t) => {
+    const { add, read } = fixture(t)
+    const { ubicacion, ...rest } = card
+    add(
+      {
+        ...rest,
+        categoria,
+        componentes: [
+          { titulo: 'A', ruta: 'a.html' },
+          { titulo: 'B', ruta: 'b.html' },
+        ],
+      },
+      undefined,
+      { 'a.html': 'A', 'b.html': 'B' },
+    )
+    assert.deepEqual(read().index.porDestino[a], [card.id])
+    assert.equal(JSON.parse(read().files.get(card.id + '.json')).length, 2)
+  })
+}
 test('valida dependencias estáticas sin ejecutar HTML ni seguir enlaces', (t) => {
   const { root, add, read } = fixture(t)
   const dir = add(card, undefined, { 'index.html': '<script src="test.js"></script>' })

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "PRM-000002",
+  "nombre": "2. Diagramación rápida en HTML",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "PRM",
+  "descripcion": "Adjunta la imagen original y el desarrollo del paso 1 (PRM-000001) para generar los diagramas necesarios en un HTML autónomo. Usado en el primer final (REC-000002).",
+  "etiquetas": [
+    "diagramas",
+    "SVG",
+    "primer final",
+    "REC-000002"
+  ],
+  "destinos": [
+    "FI-MEC-2016-1540"
+  ],
+  "archivo": "prompt.md"
+}

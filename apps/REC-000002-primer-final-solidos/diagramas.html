@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mecánica de Sólidos — Primer Final (Ejercicios 1, 3 y 2)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --primary: #0f172a;
+    --force-ext: #dc2626;
+    --reaction: #2563eb;
+    --internal: #059669;
+    --stress-t: #d97706;
+    --stress-c: #7c3aed;
+    --accent-bg: #f8fafc;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 24px 16px;
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 24px 28px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  }
+  header h1 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  header p {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+  }
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    font-size: 0.85rem;
+    align-items: center;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 500;
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  section.exercise {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .ex-header {
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .ex-header h2 {
+    font-size: 1.2rem;
+    color: var(--primary);
+  }
+  .ex-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .note-box {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+    color: #78350f;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+  .diagram-card {
+    background: var(--accent-bg);
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .diagram-card h3 {
+    font-size: 0.96rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .diagram-card p.desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .svg-wrap {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    display: block;
+  }
+  .results-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .res-pill {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.86rem;
+  }
+  .res-pill strong {
+    color: var(--primary);
+  }
+  .bonus-section {
+    border: 2px solid #94a3b8;
+    background: #f8fafc;
+  }
+  @media (max-width: 600px) {
+    section.exercise { padding: 16px; }
+    header { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Mecánica de Sólidos — Visualización Integral de Resolución (Primer Final)</h1>
+    <p>Representación gráfica mínima y rigurosa de los Ejercicios 1, 3 y 2 (los ejercicios 4–6 son idénticos)</p>
+  </header>
+
+  <div class="legend-bar">
+    <span style="font-weight:700; color:#0f172a;">Código de colores:</span>
+    <div class="legend-item"><span class="swatch" style="background:#dc2626;"></span>Cargas / Fuerzas externas</div>
+    <div class="legend-item"><span class="swatch" style="background:#2563eb;"></span>Reacciones / Fuerza de enlace</div>
+    <div class="legend-item"><span class="swatch" style="background:#d97706;"></span>Esfuerzo de tensión (+)</div>
+    <div class="legend-item"><span class="swatch" style="background:#7c3aed;"></span>Esfuerzo de compresión (−)</div>
+    <div class="legend-item"><span class="swatch" style="background:#059669;"></span>Esfuerzo cortante / Resultantes internas</div>
+  </div>
+
+  <!-- =========================================================
+       EJERCICIO 1
+  ========================================================== -->
+  <section class="exercise" id="ej1">
+    <div class="ex-header">
+      <h2>Ejercicio 1 — Biela del Pedal de Freno (Equilibrio y Esfuerzo Axial)</h2>
+      <span class="ex-tag">Estática + Carga Axial Simple</span>
+    </div>
+
+    <div class="note-box">
+      <strong>Nota técnica de verificación:</strong> En el dibujo original, las cotas de <strong>50 mm</strong> y <strong>225 mm</strong> son paralelas a la inclinación de la biela/pedal y consecutivas desde el pivote superior <em>O</em>, dando un brazo total de <strong>275 mm</strong> para la fuerza externa <em>P = 40 N</em>. Los diagramas son <strong>esquemáticos</strong> en proporción geométrica para clarificar brazos de palanca y sección transversal.
+    </div>
+
+    <div class="grid-2">
+      <!-- DCL del pedal -->
+      <div class="diagram-card">
+        <h3>1A. Diagrama de Cuerpo Libre (DCL) del Pedal</h3>
+        <p class="desc">Equilibrio rotacional respecto al pivote O (ΣM<sub>O</sub> = 0). La biela actúa como miembro de dos fuerzas en compresión.</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 460 310" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+              <marker id="arr-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 2 L 10 5 L 0 8 z" fill="#475569"/>
+              </marker>
+            </defs>
+
+            <!-- Soporte fijo en O -->
+            <line x1="175" y1="30" x2="235" y2="30" stroke="#334155" stroke-width="3"/>
+            <path d="M180,30 L186,22 M192,30 L198,22 M204,30 L210,22 M216,30 L222,22 M228,30 L234,22" stroke="#64748b" stroke-width="1.5"/>
+            <path d="M192,30 L192,52 A13,13 0 0,0 218,52 L218,30" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+
+            <!-- Brazo curvo del pedal -->
+            <path d="M 205 52 L 214 95 Q 232 185 288 242" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>
+            <path d="M 205 52 L 214 95 Q 232 185 288 242" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4,3"/>
+
+            <!-- Zapata del pedal -->
+            <g transform="translate(288,242) rotate(-18)">
+              <rect x="-6" y="-20" width="12" height="40" rx="3" fill="#334155"/>
+            </g>
+
+            <!-- Pivote O y Pasador B -->
+            <circle cx="205" cy="52" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="183" y="55" font-size="13" font-weight="700" fill="#0f172a">O</text>
+
+            <circle cx="214" cy="95" r="4.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="223" y="92" font-size="12" font-weight="700" fill="#2563eb">B</text>
+
+            <!-- Reacciones en O -->
+            <line x1="205" y1="52" x2="252" y2="38" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+            <text x="256" y="38" font-size="11" font-weight="600" fill="#2563eb">O<tspan dy="3" font-size="9">x'</tspan></text>
+            <line x1="205" y1="52" x2="192" y2="18" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+            <text x="166" y="20" font-size="11" font-weight="600" fill="#2563eb">O<tspan dy="3" font-size="9">y'</tspan></text>
+
+            <!-- Fuerza de la biela F = 220 N (compresión sobre pedal hacia derecha-arriba) -->
+            <line x1="145" y1="116" x2="207" y2="97" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)"/>
+            <text x="48" y="106" font-size="12" font-weight="700" fill="#2563eb">F<tspan dy="3" font-size="9">biela</tspan><tspan dy="-3"> = 220 N</tspan></text>
+            <text x="58" y="122" font-size="10.5" fill="#475569">(empujando al pedal)</text>
+
+            <!-- Fuerza externa P = 40 N -->
+            <line x1="365" y1="218" x2="296" y2="239" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-red)"/>
+            <text x="368" y="216" font-size="12.5" font-weight="700" fill="#dc2626">P = 40 N</text>
+
+            <!-- Líneas auxiliares de cotas perpendiculares a la dirección de F y P (ángulo -17 deg) -->
+            <g stroke="#64748b" stroke-width="1" stroke-dasharray="3,3">
+              <line x1="205" y1="52" x2="365" y2="3"/>
+              <line x1="214" y1="95" x2="378" y2="45"/>
+              <line x1="288" y1="242" x2="425" y2="200"/>
+            </g>
+
+            <!-- Cota 50 mm -->
+            <line x1="355" y1="6" x2="368" y2="48" stroke="#475569" stroke-width="1.3" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+            <text x="372" y="31" font-size="11.5" font-weight="700" fill="#0f172a">50 mm</text>
+
+            <!-- Cota 225 mm -->
+            <line x1="368" y1="48" x2="413" y2="203" stroke="#475569" stroke-width="1.3" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+            <text x="398" y="132" font-size="11.5" font-weight="700" fill="#0f172a">225 mm</text>
+
+            <!-- Arco de momento -->
+            <path d="M 182 62 A 24 24 0 0 0 218 74" fill="none" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr-dim)"/>
+            <text x="148" y="75" font-size="11" font-weight="600" fill="#0f172a">ΣM<tspan dy="3" font-size="9">O</tspan><tspan dy="-3"> = 0</tspan></text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- DCL de la biela y sección transversal -->
+      <div class="diagram-card">
+        <h3>1B. Biela en Compresión Axial y Sección Transversal</h3>
+        <p class="desc">Distribución uniforme de esfuerzo normal σ = F/A sobre la sección circular maciza de d = 5 mm.</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 460 310" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+              </marker>
+            </defs>
+
+            <!-- Biela aislada -->
+            <text x="20" y="26" font-size="12" font-weight="700" fill="#0f172a">Cuerpo libre de la biela (compresión pura):</text>
+            
+            <!-- Fuerza izquierda F = 220 N -->
+            <line x1="25" y1="75" x2="88" y2="75" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)"/>
+            <text x="22" y="62" font-size="12" font-weight="700" fill="#2563eb">F = 220 N</text>
+
+            <!-- Cuerpo de la biela -->
+            <rect x="92" y="63" width="175" height="24" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <line x1="80" y1="75" x2="280" y2="75" stroke="#64748b" stroke-width="1" stroke-dasharray="6,3"/>
+
+            <!-- Plano de corte a-a -->
+            <line x1="180" y1="45" x2="180" y2="108" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <text x="172" y="40" font-size="11" font-weight="700" fill="#7c3aed">a</text>
+            <text x="172" y="120" font-size="11" font-weight="700" fill="#7c3aed">a</text>
+
+            <!-- Fuerza derecha F = 220 N -->
+            <line x1="335" y1="75" x2="272" y2="75" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)"/>
+            <text x="278" y="62" font-size="12" font-weight="700" fill="#2563eb">F = 220 N</text>
+
+            <!-- Separador -->
+            <line x1="20" y1="138" x2="440" y2="138" stroke="#cbd5e1" stroke-width="1"/>
+
+            <!-- Vista de sección transversal -->
+            <text x="20" y="162" font-size="12" font-weight="700" fill="#0f172a">Sección a–a (A = 19.635 mm²):</text>
+            <circle cx="95" cy="228" r="42" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+            <line x1="53" y1="228" x2="137" y2="228" stroke="#475569" stroke-width="1.2" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+            <rect x="68" y="218" width="54" height="18" fill="#ede9fe"/>
+            <text x="95" y="231" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">d = 5 mm</text>
+
+            <!-- Perfil de esfuerzo uniforme -->
+            <text x="215" y="162" font-size="12" font-weight="700" fill="#7c3aed">Distribución de esfuerzo normal:</text>
+            <rect x="235" y="186" width="55" height="84" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+            <line x1="290" y1="186" x2="290" y2="270" stroke="#334155" stroke-width="2.5"/>
+
+            <!-- Flechas de compresión -->
+            <line x1="235" y1="194" x2="285" y2="194" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+            <line x1="235" y1="211" x2="285" y2="211" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+            <line x1="235" y1="228" x2="285" y2="228" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+            <line x1="235" y1="245" x2="285" y2="245" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+            <line x1="235" y1="262" x2="285" y2="262" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+            <text x="304" y="222" font-size="12.5" font-weight="700" fill="#7c3aed">σ = 11.2 MPa</text>
+            <text x="304" y="239" font-size="11" fill="#475569">(Compresión uniforme)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-strip">
+      <div class="res-pill"><strong>Brazo de P:</strong> 50 + 225 = 275 mm</div>
+      <div class="res-pill"><strong>Fuerza axial:</strong> F<sub>biela</sub> = 220 N (Compresión)</div>
+      <div class="res-pill"><strong>Área transversal:</strong> A = 19.635 mm²</div>
+      <div class="res-pill"><strong>Esfuerzo normal:</strong> σ = 11.2 MPa (Compresión)</div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       EJERCICIO 3
+  ========================================================== -->
+  <section class="exercise" id="ej3">
+    <div class="ex-header">
+      <h2>Ejercicio 3 — Estado Plano de Esfuerzos en el Punto K (Incisos a y f)</h2>
+      <span class="ex-tag">Transformación de Esfuerzos en 2D</span>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));">
+      <!-- 3A: Estado XY -->
+      <div class="diagram-card">
+        <h3>3a. Estado Original en Sistema XY</h3>
+        <p class="desc">σ<sub>x</sub> = +45 MPa (tensión), σ<sub>y</sub> = −60 MPa (compresión), τ<sub>xy</sub> = +30 MPa.</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="m-ten" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+              </marker>
+              <marker id="m-com" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+              </marker>
+              <marker id="m-shr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+              </marker>
+              <marker id="m-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+            </defs>
+
+            <!-- Ejes X-Y -->
+            <line x1="160" y1="275" x2="160" y2="22" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#m-ax)"/>
+            <line x1="25" y1="150" x2="298" y2="150" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#m-ax)"/>
+            <text x="292" y="142" font-size="12" font-weight="700" fill="#475569">x</text>
+            <text x="167" y="28" font-size="12" font-weight="700" fill="#475569">y</text>
+
+            <!-- Elemento diferencial -->
+            <rect x="115" y="105" width="90" height="90" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+            <text x="155" y="154" font-size="12" font-weight="700" fill="#64748b">K</text>
+
+            <!-- σx = 45 MPa (tensión) -->
+            <line x1="205" y1="150" x2="250" y2="150" stroke="#d97706" stroke-width="2.5" marker-end="url(#m-ten)"/>
+            <text x="254" y="146" font-size="11.5" font-weight="700" fill="#d97706">45 MPa</text>
+            <line x1="115" y1="150" x2="70" y2="150" stroke="#d97706" stroke-width="2.5" marker-end="url(#m-ten)"/>
+            <text x="14" y="146" font-size="11.5" font-weight="700" fill="#d97706">45 MPa</text>
+
+            <!-- σy = -60 MPa (compresión) -->
+            <line x1="160" y1="56" x2="160" y2="100" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#m-com)"/>
+            <text x="168" y="68" font-size="11.5" font-weight="700" fill="#7c3aed">60 MPa</text>
+            <line x1="160" y1="244" x2="160" y2="200" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#m-com)"/>
+            <text x="168" y="238" font-size="11.5" font-weight="700" fill="#7c3aed">60 MPa</text>
+
+            <!-- Cortante τxy = 30 MPa -->
+            <line x1="213" y1="185" x2="213" y2="115" stroke="#059669" stroke-width="2" marker-end="url(#m-shr)"/>
+            <line x1="107" y1="115" x2="107" y2="185" stroke="#059669" stroke-width="2" marker-end="url(#m-shr)"/>
+            <line x1="125" y1="97" x2="195" y2="97" stroke="#059669" stroke-width="2" marker-end="url(#m-shr)"/>
+            <line x1="195" y1="203" x2="125" y2="203" stroke="#059669" stroke-width="2" marker-end="url(#m-shr)"/>
+            <text x="218" y="112" font-size="11" font-weight="700" fill="#059669">τ = 30 MPa</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3f-1: Elemento Principal -->
+      <div class="diagram-card">
+        <h3>3f (i). Elemento de Esfuerzos Principales</h3>
+        <p class="desc">Rotado θ<sub>p1</sub> = 14.87° antihorario. Sin esfuerzo cortante (τ = 0).</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ejes referencia X-Y -->
+            <line x1="160" y1="275" x2="160" y2="25" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <line x1="25" y1="150" x2="295" y2="150" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <text x="288" y="164" font-size="11" fill="#64748b">x</text>
+
+            <!-- Grupo rotado -14.87° (antihorario en SVG) -->
+            <g transform="translate(160,150) rotate(-14.87)">
+              <!-- Ejes x' y' -->
+              <line x1="-125" y1="0" x2="125" y2="0" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="0" y1="125" x2="0" y2="-125" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="118" y="-6" font-size="11" font-weight="700" fill="#0f172a">x'</text>
+              <text x="6" y="-115" font-size="11" font-weight="700" fill="#0f172a">y'</text>
+
+              <!-- Cuadrado -->
+              <rect x="-42" y="-42" width="84" height="84" fill="#fffbeb" stroke="#1e293b" stroke-width="2"/>
+
+              <!-- σ1 = 52.97 MPa (tensión en x') -->
+              <line x1="42" y1="0" x2="88" y2="0" stroke="#d97706" stroke-width="2.5" marker-end="url(#m-ten)"/>
+              <line x1="-42" y1="0" x2="-88" y2="0" stroke="#d97706" stroke-width="2.5" marker-end="url(#m-ten)"/>
+              <text x="52" y="-8" font-size="11" font-weight="700" fill="#d97706">σ<tspan dy="2" font-size="8.5">1</tspan><tspan dy="-2">=52.97</tspan></text>
+              <text x="-105" y="-8" font-size="11" font-weight="700" fill="#d97706">52.97</text>
+
+              <!-- σ2 = -67.97 MPa (compresión en y') -->
+              <line x1="0" y1="-92" x2="0" y2="-46" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#m-com)"/>
+              <line x1="0" y1="92" x2="0" y2="46" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#m-com)"/>
+              <text x="8" y="-76" font-size="11" font-weight="700" fill="#7c3aed">σ<tspan dy="2" font-size="8.5">2</tspan><tspan dy="-2">=67.97</tspan></text>
+              <text x="8" y="84" font-size="11" font-weight="700" fill="#7c3aed">67.97 MPa</text>
+            </g>
+
+            <!-- Arco ángulo θp1 = 14.87° -->
+            <path d="M 225 150 A 65 65 0 0 0 222.8 133.3" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="230" y="143" font-size="10.5" font-weight="700" fill="#0f172a">14.87°</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3f-2: Elemento de Cortante Máximo -->
+      <div class="diagram-card">
+        <h3>3f (ii). Elemento de Cortante Máximo</h3>
+        <p class="desc">Rotado θ<sub>s1</sub> = −30.13° (horario). τ<sub>max</sub> = 60.47 MPa y σ<sub>prom</sub> = −7.5 MPa en las 4 caras.</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ejes referencia X-Y -->
+            <line x1="160" y1="275" x2="160" y2="25" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <line x1="25" y1="150" x2="295" y2="150" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <text x="288" y="142" font-size="11" fill="#64748b">x</text>
+
+            <!-- Grupo rotado +30.13° (horario en SVG) -->
+            <g transform="translate(160,150) rotate(30.13)">
+              <line x1="-120" y1="0" x2="120" y2="0" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="0" y1="120" x2="0" y2="-120" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="112" y="-6" font-size="11" font-weight="700" fill="#0f172a">x''</text>
+
+              <!-- Cuadrado -->
+              <rect x="-40" y="-40" width="80" height="80" fill="#ecfdf5" stroke="#1e293b" stroke-width="2"/>
+
+              <!-- σ' = -7.5 MPa (compresión en las 4 caras) -->
+              <line x1="78" y1="0" x2="44" y2="0" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#m-com)"/>
+              <line x1="-78" y1="0" x2="-44" y2="0" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#m-com)"/>
+              <line x1="0" y1="-78" x2="0" y2="-44" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#m-com)"/>
+              <line x1="0" y1="78" x2="0" y2="44" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#m-com)"/>
+              <text x="50" y="-8" font-size="10.5" font-weight="700" fill="#7c3aed">7.5 MPa</text>
+              <text x="8" y="-66" font-size="10.5" font-weight="700" fill="#7c3aed">7.5 MPa</text>
+
+              <!-- τmax = 60.47 MPa -->
+              <line x1="48" y1="32" x2="48" y2="-32" stroke="#059669" stroke-width="2" marker-end="url(#m-shr)"/>
+              <line x1="-48" y1="-32" x2="-48" y2="32" stroke="#059669" stroke-width="2" marker-end="url(#m-shr)"/>
+              <line x1="-32" y1="-48" x2="32" y2="-48" stroke="#059669" stroke-width="2" marker-end="url(#m-shr)"/>
+              <line x1="32" y1="48" x2="-32" y2="48" stroke="#059669" stroke-width="2" marker-end="url(#m-shr)"/>
+              <text x="53" y="-24" font-size="10.5" font-weight="700" fill="#059669">τ=60.47</text>
+            </g>
+
+            <!-- Arco ángulo θs1 = 30.13° horario -->
+            <path d="M 225 150 A 65 65 0 0 1 216.2 182.6" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="225" y="172" font-size="10.5" font-weight="700" fill="#0f172a">30.13°</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-strip">
+      <div class="res-pill"><strong>Esfuerzos principales:</strong> σ<sub>1</sub> = +52.97 MPa, σ<sub>2</sub> = −67.97 MPa</div>
+      <div class="res-pill"><strong>Direcciones principales:</strong> θ<sub>p1</sub> = 14.87°, θ<sub>p2</sub> = 104.87°</div>
+      <div class="res-pill"><strong>Cortante máximo:</strong> τ<sub>max</sub> = ±60.47 MPa (con σ' = −7.5 MPa)</div>
+      <div class="res-pill"><strong>Direcciones cortante:</strong> θ<sub>s1</sub> = −30.13°, θ<sub>s2</sub> = 59.87°</div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       EJERCICIO 2
+  ========================================================== -->
+  <section class="exercise" id="ej2">
+    <div class="ex-header">
+      <h2>Ejercicio 2 — Tubo en Cantiléver AB con Semáforos (V, M y Esfuerzos en B)</h2>
+      <span class="ex-tag">Vigas en Voladizo + Flexión y Cortante</span>
+    </div>
+
+    <div class="note-box">
+      <strong>Nota sobre la geometría transversal:</strong> El enunciado no especifica el diámetro del tubo; la resolución propone una sección circular hueca estándar de <strong>d<sub>ext</sub> = 100 mm</strong> y <strong>d<sub>int</sub> = 90 mm</strong> (espesor <em>t = 5 mm</em>) conservando la carga lineal dada de <em>w = 14.715 N/m</em>.
+    </div>
+
+    <!-- Bloque 1: DCL + V(x) + M(x) apilados y alineados verticalmente -->
+    <div class="diagram-card" style="margin-bottom: 20px;">
+      <h3>2A. Diagrama de Cuerpo Libre, Fuerza Cortante V(x) y Momento Flexionante M(x)</h3>
+      <p class="desc">Cargas puntualizadas de 98.1 N en x = 0, 1.75 m y 3.5 m más peso propio distribuido w = 14.715 N/m hasta el empotramiento B (x = 6.5 m).</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 860 660" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="v-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+            <marker id="v-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+
+          <!-- Escala X: x=0 -> X=110, x=6.5m -> X=760 (100 px por metro) -->
+          <!-- x=0: 110 | x=1.75: 285 | x=3.5: 460 | x=6.5: 760 -->
+
+          <!-- Guías verticales -->
+          <g stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,4">
+            <line x1="110" y1="45" x2="110" y2="625"/>
+            <line x1="285" y1="45" x2="285" y2="625"/>
+            <line x1="460" y1="45" x2="460" y2="625"/>
+            <line x1="760" y1="30" x2="760" y2="625"/>
+          </g>
+
+          <!-- ==================== PANEL 1: DCL ==================== -->
+          <text x="20" y="30" font-size="13" font-weight="700" fill="#0f172a">1) Diagrama de Cuerpo Libre (DCL)</text>
+
+          <!-- Carga distribuida w = 14.715 N/m -->
+          <rect x="110" y="84" width="650" height="18" fill="#fee2e2" opacity="0.65"/>
+          <line x1="110" y1="84" x2="760" y2="84" stroke="#dc2626" stroke-width="1.5"/>
+          <g stroke="#dc2626" stroke-width="1.3" marker-end="url(#v-red)">
+            <line x1="150" y1="84" x2="150" y2="100"/><line x1="200" y1="84" x2="200" y2="100"/>
+            <line x1="250" y1="84" x2="250" y2="100"/><line x1="330" y1="84" x2="330" y2="100"/>
+            <line x1="380" y1="84" x2="380" y2="100"/><line x1="430" y1="84" x2="430" y2="100"/>
+            <line x1="510" y1="84" x2="510" y2="100"/><line x1="560" y1="84" x2="560" y2="100"/>
+            <line x1="610" y1="84" x2="610" y2="100"/><line x1="660" y1="84" x2="660" y2="100"/>
+            <line x1="710" y1="84" x2="710" y2="100"/>
+          </g>
+          <text x="610" y="76" font-size="11.5" font-weight="700" fill="#dc2626">w = 14.715 N/m</text>
+
+          <!-- 3 Cargas puntuales de 98.1 N -->
+          <line x1="110" y1="45" x2="110" y2="98" stroke="#dc2626" stroke-width="2.8" marker-end="url(#v-red)"/>
+          <text x="110" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">98.1 N</text>
+
+          <line x1="285" y1="45" x2="285" y2="98" stroke="#dc2626" stroke-width="2.8" marker-end="url(#v-red)"/>
+          <text x="285" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">98.1 N</text>
+
+          <line x1="460" y1="45" x2="460" y2="98" stroke="#dc2626" stroke-width="2.8" marker-end="url(#v-red)"/>
+          <text x="460" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">98.1 N</text>
+
+          <!-- Viga AB -->
+          <rect x="110" y="102" width="650" height="14" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <text x="95" y="114" font-size="13" font-weight="700" fill="#0f172a">A</text>
+          <text x="745" y="132" font-size="13" font-weight="700" fill="#0f172a">B</text>
+
+          <!-- Empotramiento B -->
+          <rect x="760" y="65" width="14" height="88" fill="#64748b"/>
+          <path d="M774,70 L784,62 M774,84 L784,76 M774,98 L784,90 M774,112 L784,104 M774,126 L784,118 M774,140 L784,132" stroke="#334155" stroke-width="1.5"/>
+
+          <!-- Reacciones en B -->
+          <line x1="760" y1="168" x2="760" y2="122" stroke="#2563eb" stroke-width="2.8" marker-end="url(#v-blue)"/>
+          <text x="772" y="165" font-size="11.5" font-weight="700" fill="#2563eb">R<tspan dy="2" font-size="9">B</tspan><tspan dy="-2"> = 389.95 N</tspan></text>
+          <path d="M 744 82 A 22 22 0 1 0 744 134" fill="none" stroke="#2563eb" stroke-width="2.3" marker-end="url(#v-blue)"/>
+          <text x="735" y="62" text-anchor="end" font-size="11.5" font-weight="700" fill="#2563eb">M<tspan dy="2" font-size="9">B</tspan><tspan dy="-2"> = 1708.78 N·m</tspan></text>
+
+          <!-- Cotas horizontales -->
+          <g stroke="#475569" stroke-width="1.2">
+            <line x1="110" y1="145" x2="285" y2="145"/>
+            <line x1="285" y1="145" x2="460" y2="145"/>
+            <line x1="460" y1="145" x2="760" y2="145"/>
+            <line x1="110" y1="140" x2="110" y2="150"/>
+            <line x1="285" y1="140" x2="285" y2="150"/>
+            <line x1="460" y1="140" x2="460" y2="150"/>
+          </g>
+          <text x="197" y="160" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">1.75 m</text>
+          <text x="372" y="160" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">1.75 m</text>
+          <text x="610" y="160" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">3.00 m (L = 6.50 m)</text>
+
+          <!-- ==================== PANEL 2: CORTANTE V(x) ==================== -->
+          <!-- Eje V=0 en Y=215. Escala: 100 N = 35 px -> -389.95 N = +136.5 px (Y=351.5) -->
+          <text x="20" y="200" font-size="13" font-weight="700" fill="#0f172a">2) Diagrama de Fuerza Cortante V(x) [N]</text>
+          <line x1="90" y1="215" x2="785" y2="215" stroke="#334155" stroke-width="1.5"/>
+          <text x="72" y="219" font-size="11" font-weight="700" fill="#334155">0</text>
+
+          <!-- Polígono de V(x) -->
+          <!-- (110,215) -> (110, 249.3) -> (285, 258.3) -> (285, 292.7) -> (460, 301.7) -> (460, 336.0) -> (760, 351.5) -> (760, 215) -->
+          <polygon points="110,215 110,249.3 285,258.3 285,292.7 460,301.7 460,336.0 760,351.5 760,215" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/>
+
+          <!-- Etiquetas valores de V -->
+          <text x="104" y="253" text-anchor="end" font-size="10.5" font-weight="700" fill="#059669">−98.1</text>
+          <text x="279" y="254" text-anchor="end" font-size="10.5" font-weight="600" fill="#059669">−123.85</text>
+          <text x="279" y="298" text-anchor="end" font-size="10.5" font-weight="700" fill="#059669">−221.95</text>
+          <text x="454" y="297" text-anchor="end" font-size="10.5" font-weight="600" fill="#059669">−247.70</text>
+          <text x="454" y="342" text-anchor="end" font-size="10.5" font-weight="700" fill="#059669">−345.80</text>
+          <text x="754" y="368" text-anchor="end" font-size="11.5" font-weight="700" fill="#059669">V<tspan dy="2" font-size="9">max</tspan><tspan dy="-2"> = −389.95 N</tspan></text>
+
+          <!-- ==================== PANEL 3: MOMENTO M(x) ==================== -->
+          <!-- Eje M=0 en Y=415. Escala: 1000 N·m = 105 px -> -1708.78 = +179.4 px (Y=594.4) -->
+          <text x="20" y="400" font-size="13" font-weight="700" fill="#0f172a">3) Diagrama de Momento Flexionante M(x) [N·m]</text>
+          <line x1="90" y1="415" x2="785" y2="415" stroke="#334155" stroke-width="1.5"/>
+          <text x="72" y="419" font-size="11" font-weight="700" fill="#334155">0</text>
+
+          <!-- Curvas parabólicas de M(x):
+               x=0: (110, 415)
+               x=1.75: M=-194.21 -> Y=435.4
+               x=3.5:  M=-605.15 -> Y=478.5
+               x=6.5:  M=-1708.78 -> Y=594.4
+          -->
+          <path d="M 110 415 Q 197.5 424 285 435.4 Q 372.5 454.5 460 478.5 Q 610 532 760 594.4 L 760 415 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+
+          <!-- Puntos clave y etiquetas de M -->
+          <circle cx="285" cy="435.4" r="3.5" fill="#d97706"/>
+          <text x="280" y="451" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">−194.21</text>
+
+          <circle cx="460" cy="478.5" r="3.5" fill="#d97706"/>
+          <text x="454" y="494" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">−605.15</text>
+
+          <circle cx="760" cy="594.4" r="4" fill="#d97706"/>
+          <text x="752" y="612" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">M<tspan dy="2" font-size="9">max</tspan><tspan dy="-2"> = −1708.78 N·m</tspan></text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Bloque 2: Esfuerzos en sección crítica B -->
+    <div class="grid-2">
+      <div class="diagram-card">
+        <h3>2B. Distribución de Esfuerzo Normal σ en Empotramiento B</h3>
+        <p class="desc">Momento negativo (M = −1708.78 N·m): tracción arriba (+50.6 MPa) y compresión abajo (−50.6 MPa).</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 440 270" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="s-ten" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+              </marker>
+              <marker id="s-com" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+              </marker>
+            </defs>
+
+            <!-- Sección anular -->
+            <circle cx="95" cy="135" r="70" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <circle cx="95" cy="135" r="63" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+            <line x1="15" y1="135" x2="415" y2="135" stroke="#64748b" stroke-width="1.2" stroke-dasharray="6,3"/>
+            <text x="22" y="128" font-size="10.5" font-weight="700" fill="#475569">Eje Neutro (EN)</text>
+            <text x="95" y="152" text-anchor="middle" font-size="10" fill="#334155">d<tspan dy="2" font-size="8">ext</tspan><tspan dy="-2">=100 mm</tspan></text>
+            <text x="95" y="166" text-anchor="middle" font-size="10" fill="#334155">d<tspan dy="2" font-size="8">int</tspan><tspan dy="-2">=90 mm</tspan></text>
+
+            <!-- Línea base de esfuerzo -->
+            <line x1="265" y1="55" x2="265" y2="215" stroke="#334155" stroke-width="2"/>
+
+            <!-- Triángulo superior: Tensión (flechas salen hacia derecha) -->
+            <polygon points="265,135 265,65 335,65" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <line x1="265" y1="68" x2="332" y2="68" stroke="#d97706" stroke-width="2" marker-end="url(#s-ten)"/>
+            <line x1="265" y1="90" x2="310" y2="90" stroke="#d97706" stroke-width="1.6" marker-end="url(#s-ten)"/>
+            <line x1="265" y1="112" x2="288" y2="112" stroke="#d97706" stroke-width="1.6" marker-end="url(#s-ten)"/>
+            <text x="342" y="64" font-size="11.5" font-weight="700" fill="#d97706">σ<tspan dy="2" font-size="8.5">max</tspan><tspan dy="-2"> = +50.6 MPa</tspan></text>
+            <text x="342" y="79" font-size="10" fill="#b45309">(Tensión fibra sup.)</text>
+
+            <!-- Triángulo inferior: Compresión (flechas entran hacia izquierda) -->
+            <polygon points="265,135 265,205 195,205" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+            <line x1="198" y1="202" x2="262" y2="202" stroke="#7c3aed" stroke-width="2" marker-end="url(#s-com)"/>
+            <line x1="220" y1="180" x2="262" y2="180" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#s-com)"/>
+            <line x1="242" y1="158" x2="262" y2="158" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#s-com)"/>
+            <text x="275" y="203" font-size="11.5" font-weight="700" fill="#7c3aed">σ<tspan dy="2" font-size="8.5">max</tspan><tspan dy="-2"> = −50.6 MPa</tspan></text>
+            <text x="275" y="218" font-size="10" fill="#6d28d9">(Compresión fibra inf.)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="diagram-card">
+        <h3>2C. Distribución de Esfuerzo Cortante τ en Empotramiento B</h3>
+        <p class="desc">Cortante transversal V = 389.95 N: cero en bordes superior/inferior y máximo en el eje neutro (0.522 MPa).</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 440 270" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="s-shr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+              </marker>
+            </defs>
+
+            <!-- Sección anular -->
+            <circle cx="95" cy="135" r="70" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <circle cx="95" cy="135" r="63" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+            <line x1="15" y1="135" x2="415" y2="135" stroke="#64748b" stroke-width="1.2" stroke-dasharray="6,3"/>
+            <text x="22" y="128" font-size="10.5" font-weight="700" fill="#475569">Eje Neutro (EN)</text>
+
+            <!-- Espesor t = 2(ro - ri) = 10 mm -->
+            <line x1="25" y1="135" x2="32" y2="135" stroke="#059669" stroke-width="3"/>
+            <line x1="158" y1="135" x2="165" y2="135" stroke="#059669" stroke-width="3"/>
+            <text x="95" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#059669">Espesor total en EN: t = 10 mm</text>
+
+            <!-- Línea base de cortante -->
+            <line x1="235" y1="55" x2="235" y2="215" stroke="#334155" stroke-width="2"/>
+
+            <!-- Perfil parabólico de cortante en tubo hueco -->
+            <path d="M 235 65 Q 315 135 235 205 Z" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+            <line x1="235" y1="135" x2="273" y2="135" stroke="#059669" stroke-width="2.4" marker-end="url(#s-shr)"/>
+            <line x1="235" y1="105" x2="262" y2="105" stroke="#059669" stroke-width="1.6" marker-end="url(#s-shr)"/>
+            <line x1="235" y1="165" x2="262" y2="165" stroke="#059669" stroke-width="1.6" marker-end="url(#s-shr)"/>
+
+            <text x="282" y="131" font-size="11.5" font-weight="700" fill="#059669">τ<tspan dy="2" font-size="8.5">max</tspan><tspan dy="-2"> = 0.522 MPa</tspan></text>
+            <text x="282" y="147" font-size="10" fill="#047857">(Máximo en el eje neutro)</text>
+            <text x="245" y="64" font-size="10" fill="#64748b">τ = 0</text>
+            <text x="245" y="212" font-size="10" fill="#64748b">τ = 0</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-strip">
+      <div class="res-pill"><strong>Cortante máximo (B):</strong> |V|<sub>max</sub> = 389.95 N</div>
+      <div class="res-pill"><strong>Momento máximo (B):</strong> |M|<sub>max</sub> = 1708.78 N·m</div>
+      <div class="res-pill"><strong>Inercia sección:</strong> I = 1.688 × 10⁶ mm⁴</div>
+      <div class="res-pill"><strong>Esfuerzo normal máx.:</strong> σ<sub>max</sub> = 50.6 MPa</div>
+      <div class="res-pill"><strong>Esfuerzo cortante máx.:</strong> τ<sub>max</sub> = 0.522 MPa</div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BONUS — CÍRCULO DE MOHR (EJERCICIO 3)
+  ========================================================== -->
+  <section class="exercise bonus-section" id="bonus-mohr">
+    <div class="ex-header">
+      <h2>BONUS — CÍRCULO DE MOHR (Verificación Gráfica del Ejercicio 3)</h2>
+      <span class="ex-tag">C = (−7.5, 0) MPa | R = 60.47 MPa</span>
+    </div>
+    <p style="font-size:0.88rem; color:#475569; margin-bottom:14px;">
+      Construcción geométrica del estado plano en K utilizando la convención de cortante horario hacia arriba (+τ) y antihorario hacia abajo (−τ), de modo que los ángulos en el círculo (2θ) conservan el mismo sentido de giro que en el elemento físico.
+    </p>
+
+    <div class="svg-wrap" style="max-width: 720px; margin: 0 auto;">
+      <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ax-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+        </defs>
+
+        <!-- Origen (0,0) en (340, 210). Escala: 1 MPa = 2.4 px -->
+        <!-- Centro C(-7.5, 0) -> X = 340 - 7.5*2.4 = 322, Y = 210 -->
+        <!-- Radio R = 60.467 * 2.4 = 145.12 px -->
+        <!-- σ1 = 52.97 -> X = 322 + 145.12 = 467.12 -->
+        <!-- σ2 = -67.97 -> X = 322 - 145.12 = 176.88 -->
+        <!-- Cara X (45, -30) [τxy=+30 es antihorario en cara +x -> abajo]: X = 340 + 45*2.4 = 448, Y = 210 + 30*2.4 = 282 -->
+        <!-- Cara Y (-60, +30): X = 340 - 60*2.4 = 196, Y = 210 - 30*2.4 = 138 -->
+
+        <!-- Ejes coordenados -->
+        <line x1="60" y1="210" x2="590" y2="210" stroke="#334155" stroke-width="1.6" marker-end="url(#ax-m)"/>
+        <line x1="340" y1="395" x2="340" y2="25" stroke="#334155" stroke-width="1.6" marker-end="url(#ax-m)"/>
+        <text x="582" y="198" font-size="13" font-weight="700" fill="#0f172a">σ (MPa)</text>
+        <text x="350" y="36" font-size="13" font-weight="700" fill="#0f172a">τ (MPa) [horario +]</text>
+
+        <!-- Círculo de Mohr -->
+        <circle cx="322" cy="210" r="145.1" fill="#f1f5f9" fill-opacity="0.55" stroke="#0f172a" stroke-width="2.4"/>
+
+        <!-- Diámetro X-Y -->
+        <line x1="196" y1="138" x2="448" y2="282" stroke="#2563eb" stroke-width="2"/>
+        <!-- Líneas de proyección -->
+        <line x1="448" y1="210" x2="448" y2="282" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="196" y1="210" x2="196" y2="138" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+        <!-- Arco 2θp1 = 29.74° antihorario desde CX hasta Cσ1 -->
+        <path d="M 382 244.3 A 68 68 0 0 0 390 210" fill="none" stroke="#d97706" stroke-width="2"/>
+        <text x="396" y="234" font-size="11.5" font-weight="700" fill="#b45309">2θ<tspan dy="2" font-size="8.5">p1</tspan><tspan dy="-2"> = 29.74°</tspan></text>
+
+        <!-- Puntos notables -->
+        <!-- Centro C -->
+        <circle cx="322" cy="210" r="4" fill="#0f172a"/>
+        <text x="315" y="198" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f172a">C (−7.5, 0)</text>
+
+        <!-- Punto X -->
+        <circle cx="448" cy="282" r="5" fill="#2563eb"/>
+        <text x="456" y="294" font-size="11.5" font-weight="700" fill="#2563eb">X (45, −30)</text>
+
+        <!-- Punto Y -->
+        <circle cx="196" cy="138" r="5" fill="#2563eb"/>
+        <text x="188" y="130" text-anchor="end" font-size="11.5" font-weight="700" fill="#2563eb">Y (−60, +30)</text>
+
+        <!-- σ1 -->
+        <circle cx="467.1" cy="210" r="5" fill="#d97706"/>
+        <text x="476" y="202" font-size="12" font-weight="700" fill="#d97706">σ<tspan dy="2" font-size="9">1</tspan><tspan dy="-2"> = +52.97 MPa</tspan></text>
+
+        <!-- σ2 -->
+        <circle cx="176.9" cy="210" r="5" fill="#7c3aed"/>
+        <text x="168" y="202" text-anchor="end" font-size="12" font-weight="700" fill="#7c3aed">σ<tspan dy="2" font-size="9">2</tspan><tspan dy="-2"> = −67.97 MPa</tspan></text>
+
+        <!-- τmax -->
+        <circle cx="322" cy="64.9" r="5" fill="#059669"/>
+        <text x="322" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">τ<tspan dy="2" font-size="9">max</tspan><tspan dy="-2"> = +60.47 MPa (R)</tspan></text>
+
+        <circle cx="322" cy="355.1" r="5" fill="#059669"/>
+        <text x="322" y="374" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">τ<tspan dy="2" font-size="9">min</tspan><tspan dy="-2"> = −60.47 MPa</tspan></text>
+      </svg>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

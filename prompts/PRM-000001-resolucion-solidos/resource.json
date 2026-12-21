@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "PRM-000001",
+  "nombre": "1. Resolución integral con formulazos",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "PRM",
+  "descripcion": "Adjunta el enunciado para obtener el desarrollo y las verificaciones. Guarda la respuesta para el paso 2 (PRM-000002). Usado en el primer final (REC-000002).",
+  "etiquetas": [
+    "resolución",
+    "formulazos",
+    "primer final",
+    "REC-000002"
+  ],
+  "destinos": [
+    "FI-MEC-2016-1540"
+  ],
+  "archivo": "prompt.md"
+}
