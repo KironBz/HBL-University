@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis de Viga con Carga Parabólica q(x) = 200·x² N/m</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-light: #dbeafe;
+      --error: #dc2626;
+      --error-light: #fee2e2;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --accent: #0f172a;
+      --warning: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+    header h1 { font-size: 1.75rem; margin-bottom: 8px; }
+    header p { color: #cbd5e1; font-size: 0.98rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bg);
+    }
+    .card h3 { font-size: 1.05rem; margin: 14px 0 8px; color: #334155; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.18rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .kpi.primary { background: var(--primary-light); border-color: #bfdbfe; }
+    .kpi.primary .val { color: var(--primary); }
+    .kpi.error { background: var(--error-light); border-color: #fecaca; }
+    .kpi.error .val { color: var(--error); }
+
+    .formula-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.05rem;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .formula-box.err { border-left-color: var(--error); background: #fef2f2; }
+
+    ul.clean { padding-left: 20px; }
+    ul.clean li { margin-bottom: 8px; }
+
+    .controls-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+    }
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .slider-row label { font-weight: 700; min-width: 145px; }
+    input[type="range"] {
+      flex: 1;
+      min-width: 200px;
+      accent-color: var(--primary);
+      height: 6px;
+      cursor: pointer;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { background: #e2e8f0; }
+    button.active-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.active-error { background: var(--error); color: #fff; border-color: var(--error); }
+    button.action { background: #0f172a; color: #fff; border-color: #0f172a; }
+    button.action:hover { background: #334155; }
+
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    svg { width: 100%; height: auto; display: block; user-select: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: right;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--accent);
+      font-weight: 700;
+      text-align: center;
+    }
+    td:first-child { text-align: center; font-weight: 600; }
+    tr.highlight { background: var(--primary-light); font-weight: 700; }
+
+    .status-ok { color: var(--success); font-weight: 700; }
+    .status-bad { color: var(--error); font-weight: 700; }
+    .note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+      font-style: italic;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 18px; height: 4px; border-radius: 2px; display: inline-block; }
+    .swatch.dashed {
+      background: repeating-linear-gradient(90deg, var(--error) 0 6px, transparent 6px 10px);
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      header { padding: 20px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 1. ENCABEZADO -->
+  <header>
+    <h1>Viga simplemente apoyada con carga parabólica q(x) = 200·x² N/m</h1>
+    <p>Análisis de errores de la solución en Mathcad, deducción analítica exacta y diagramas interactivos de fuerza cortante V(x) y momento flector M(x).</p>
+    <div class="badge-row">
+      <span class="badge">Longitud L = 10 m</span>
+      <span class="badge">q(0) = 0 N/m → q(10) = 20 000 N/m</span>
+      <span class="badge">Mecánica de Sólidos</span>
+      <span class="badge">100% Offline • Vanilla JS + SVG</span>
+    </div>
+  </header>
+
+  <!-- 2. ENUNCIADO Y CONVENCIÓN DE SIGNOS -->
+  <section class="card">
+    <h2>1. Enunciado, datos y convención de signos</h2>
+    <div class="grid-2">
+      <div>
+        <p><strong>Problema 3:</strong> Determina los errores que se presentan en la solución mostrada en Mathcad y dibuja los diagramas de fuerza cortante <em>V(x)</em> y momento flector <em>M(x)</em> de la viga simplemente apoyada en <strong>A</strong> y <strong>B</strong>, de longitud <strong>L = 10 m</strong>, sometida a una carga distribuida parabólica creciente medida desde A:</p>
+        <div class="formula-box">q(x) = 200·x² N/m &nbsp;&nbsp;(0 ≤ x ≤ 10 m)</div>
+        <p class="note">q(0) = 0 N/m en A &nbsp;|&nbsp; q(10) = 20 000 N/m en B &nbsp;|&nbsp; Actúa verticalmente hacia abajo.</p>
+      </div>
+      <div>
+        <h3>Convención de signos utilizada</h3>
+        <ul class="clean">
+          <li><strong>Eje x:</strong> positivo hacia la derecha, medido desde el apoyo A (x = 0) hasta B (x = 10 m).</li>
+          <li><strong>Cargas y reacciones:</strong> q(x) hacia abajo; reacciones Ay y By hacia arriba.</li>
+          <li><strong>Fuerza cortante:</strong> V(x) = Ay − ∫₀ˣ q(s) ds (positiva hacia abajo en la cara derecha del corte).</li>
+          <li><strong>Momento flector:</strong> M(x) = Ay·x − ∫₀ˣ q(s)(x − s) ds (positivo tipo <em>sagging</em>, comprime fibras superiores).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ESQUEMA DE LA VIGA -->
+  <section class="card">
+    <h2>2. Esquema de la viga con carga parabólica</h2>
+    <div class="svg-wrap">
+      <svg id="svg-beam" viewBox="0 0 920 260" aria-label="Esquema de viga con carga parabólica"></svg>
+    </div>
+    <p class="note">Diagrama esquemático de la carga q(x) = 200·x² N/m con el marcador dinámico de posición x y la resultante equivalente Feq = 66 666.7 N en x̄ = 7.5 m.</p>
+  </section>
+
+  <!-- CONTROLES INTERACTIVOS -->
+  <div class="controls-bar">
+    <div class="slider-row">
+      <label for="xSlider">Posición x: <span id="xReadout" style="color:var(--primary)">6.30 m</span></label>
+      <input id="xSlider" type="range" min="0" max="10" step="0.01" value="6.30">
+    </div>
+    <div class="btn-row">
+      <button id="btnToggleCorrect" class="active-primary">✓ Mostrar solución correcta</button>
+      <button id="btnToggleError" class="active-error">✗ Mostrar solución errónea</button>
+      <button id="btnGoZero" class="action">Ir a V = 0 (M máx)</button>
+      <button id="btnAnimate">▶ Animar recorrido</button>
+      <button id="btnReset">↺ Reiniciar</button>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Carga local q(x)</div>
+        <div class="val" id="kpiQ">0 N/m</div>
+      </div>
+      <div class="kpi primary">
+        <div class="label">Cortante correcto V(x)</div>
+        <div class="val" id="kpiV">0 N</div>
+      </div>
+      <div class="kpi primary">
+        <div class="label">Momento correcto M(x)</div>
+        <div class="val" id="kpiM">0 N·m</div>
+      </div>
+      <div class="kpi error">
+        <div class="label">Cortante erróneo V_err(x)</div>
+        <div class="val" id="kpiVerr">0 N</div>
+      </div>
+      <div class="kpi error">
+        <div class="label">Momento erróneo M_err(x)</div>
+        <div class="val" id="kpiMerr">0 N·m</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. DIAGRAMAS INTERACTIVOS -->
+  <section class="card">
+    <h2>3. Diagrama interactivo de fuerza cortante V(x)</h2>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--primary)"></i> Solución correcta: V(x) = 16 666.7 − 66.667·x³ (N)</span>
+      <span><i class="swatch dashed"></i> Solución errónea: V_err(x) = 66 650.67 − 66.667·x³ (N)</span>
+    </div>
+    <div class="svg-wrap">
+      <svg id="svg-shear" viewBox="0 0 920 320" aria-label="Diagrama de fuerza cortante V(x)"></svg>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Diagrama interactivo de momento flector M(x)</h2>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--primary)"></i> Solución correcta: M(x) = 16 666.7·x − 16.667·x⁴ (N·m)</span>
+      <span><i class="swatch dashed"></i> Solución errónea: M_err(x) = 66 650.67·x − 50·x⁴ (N·m)</span>
+    </div>
+    <div class="svg-wrap">
+      <svg id="svg-moment" viewBox="0 0 920 340" aria-label="Diagrama de momento flector M(x)"></svg>
+    </div>
+  </section>
+
+  <!-- 5. SOLUCIÓN ERRÓNEA Y SOLUCIÓN CORRECTA -->
+  <div class="grid-2">
+    <section class="card">
+      <h2 style="color:var(--error)">5. Solución mostrada en Mathcad y errores</h2>
+      <div class="formula-box err">
+        V_err(x) = 66 650.67 − 66.667·x³ (N)<br>
+        M_err(x) = 66 650.67·x − 50·x⁴ (N·m)
+      </div>
+      <ol style="padding-left:20px; font-size:0.94rem;">
+        <li style="margin-bottom:8px;"><strong>Límite superior del centroide:</strong> Integran de 0 a 8 en lugar de 0 a 10, obteniendo <strong>3.072 m</strong> en vez de <strong>7.5 m</strong>. Si la carga crece hacia B, el centroide debe estar más cerca de B.</li>
+        <li style="margin-bottom:8px;"><strong>Término inexistente “−15.997”:</strong> Aparece en ΣFy = −Ay − 15.997 + Feq = 0 sin corresponder a ninguna carga del problema.</li>
+        <li style="margin-bottom:8px;"><strong>Reacciones incorrectas:</strong> Reportan By = 20 480 N y Ay ≈ 66 650 N (sin unidades) en lugar de By = 50 000 N y Ay = 16 666.7 N.</li>
+        <li style="margin-bottom:8px;"><strong>Brazo erróneo en M(x):</strong> Multiplican la carga acumulada por la distancia desde A (3x/4) en vez de la distancia desde el corte (x − 3x/4 = x/4), resultando en −50·x⁴ en lugar de −16.667·x⁴.</li>
+        <li style="margin-bottom:8px;"><strong>No cierra el cortante:</strong> V_err(10) ≈ −16 N en vez de −By = −50 000 N.</li>
+        <li style="margin-bottom:8px;"><strong>No cierra el momento:</strong> M_err alcanza un máximo de ≈ 346 570 N·m en x ≈ 6.933 m. En x = 7.00 m vale ≈ 346 505 N·m y en x = 10 m vale ≈ 166 507 N·m en lugar de 0.</li>
+        <li><strong>Errores de captura en Mathcad:</strong> Escriben <code>0 &lt; X &gt; 10</code> (debe ser <code>0 &lt; x &lt; 10</code>) y el rango <code>x := 0, 0.1..100</code> (debe ser <code>x := 0, 0.1..10</code>).</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2 style="color:var(--primary)">6. Solución correcta paso a paso</h2>
+      <p><strong>1. Fuerza equivalente:</strong></p>
+      <div class="formula-box">Feq = ∫₀¹⁰ 200·x² dx = 200 000 / 3 = <strong>66 666.7 N</strong></div>
+      <p><strong>2. Centroide desde A:</strong></p>
+      <div class="formula-box">x̄ = (∫₀¹⁰ x·200·x² dx) / Feq = 500 000 / 66 666.7 = <strong>7.5 m</strong></div>
+      <p><strong>3. Reacciones en los apoyos:</strong></p>
+      <div class="formula-box">
+        ΣM_A = 0 → By·10 = Feq·7.5 → By = <strong>50 000 N</strong><br>
+        ΣF_y = 0 → Ay = Feq − By = <strong>16 666.7 N</strong>
+      </div>
+      <p><strong>4. Fuerza cortante y momento flector (0 ≤ x ≤ 10 m):</strong></p>
+      <div class="formula-box">
+        V(x) = Ay − ∫₀ˣ 200·s² ds = <strong>16 666.7 − 66.667·x³</strong> (N)<br>
+        M(x) = Ay·x − ∫₀ˣ 200·s²(x − s) ds = <strong>16 666.7·x − 16.667·x⁴</strong> (N·m)
+      </div>
+      <p><strong>5. Momento máximo (donde V = 0):</strong></p>
+      <div class="formula-box">x³ = 250 → x ≈ <strong>6.299605 m</strong> &nbsp;|&nbsp; M_max ≈ <strong>78 745 N·m</strong></div>
+    </section>
+  </div>
+
+  <!-- 6. TABLA DE VALORES Y COMPROBACIONES -->
+  <div class="grid-2">
+    <section class="card">
+      <h2>7. Tabla de valores (referencia y comparación)</h2>
+      <div style="overflow-x:auto;">
+        <table id="tblValues">
+          <thead>
+            <tr>
+              <th>x (m)</th>
+              <th>q(x) (N/m)</th>
+              <th>V correcta (N)</th>
+              <th>M correcta (N·m)</th>
+              <th>V errónea (N)</th>
+              <th>M errónea (N·m)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>8. Comprobaciones de frontera (verificadas en JS)</h2>
+      <div style="overflow-x:auto;">
+        <table id="tblChecks">
+          <thead>
+            <tr>
+              <th>Condición</th>
+              <th>Correcta</th>
+              <th>Errónea</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h3>Explicación de la forma de las curvas</h3>
+      <ul class="clean" style="font-size:0.93rem;">
+        <li><strong>Cortante V(x):</strong> Es una curva <em>cúbica decreciente</em>. Parte de +16 666.7 N con pendiente casi nula porque q(0) = 0; cruza el cero en x ≈ 6.30 m y desciende con pendiente máxima al final (q(10) = 20 000 N/m) hasta cerrar exactamente en −By = −50 000 N.</li>
+        <li><strong>Momento M(x):</strong> Es una curva de <em>cuarto grado</em>. Inicia en 0, crece casi linealmente al principio, alcanza su máximo (≈78 745 N·m) donde V = 0 (tangente horizontal) y desciende con concavidad hacia abajo hasta volver a 0 en B.</li>
+      </ul>
+    </section>
+  </div>
+
+</div>
+
+<script>
+(() => {
+  // === PARÁMETROS Y FUNCIONES EXACTAS ===
+  const L = 10;
+  const k = 200;
+  const Feq = (k * Math.pow(L, 3)) / 3;          // 200000 / 3 = 66666.6667 N
+  const xBar = (k * Math.pow(L, 4) / 4) / Feq;   // 7.5 m
+  const By = (Feq * xBar) / L;                   // 50000 N
+  const Ay = Feq - By;                           // 16666.6667 N
+
+  const q = x => k * x * x;
+  const V = x => Ay - (k / 3) * Math.pow(x, 3);
+  const M = x => Ay * x - (k / 12) * Math.pow(x, 4);
+
+  // Solución errónea reconstruida del PDF
+  const AyErr = 66650.67;
+  const Verr = x => AyErr - (k / 3) * Math.pow(x, 3);
+  const Merr = x => AyErr * x - 50 * Math.pow(x, 4);
+
+  const xZero = Math.cbrt(Ay / (k / 3)); // cbrt(250) ≈ 6.299605 m
+  const Mmax = M(xZero);                 // ≈ 78745.065 N·m
+
+  // Máximo de la curva errónea de momento: dM_err/dx = 66650.67 - 200*x^3 = 0
+  const xErrMax = Math.cbrt(AyErr / 200);
+  const MerrMax = Merr(xErrMax);
+
+  // Estado UI
+  let currentX = xZero;
+  let showCorrect = true;
+  let showError = true;
+  let animId = null;
+
+  // Utilidad de formato numérico (espacio para miles)
+  const fmt = (n, dec = 0) => {
+    const fixed = Number(Math.abs(n) < 1e-8 ? 0 : n).toFixed(dec);
+    const parts = fixed.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return parts.join('.');
+  };
+
+  // Utilidad SVG
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, text = '') => {
+    const node = document.createElementNS(NS, tag);
+    for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+    if (text) node.textContent = text;
+    return node;
+  };
+
+  // === 1. DIBUJO DEL ESQUEMA DE LA VIGA ===
+  function drawBeam(xPos) {
+    const svg = document.getElementById('svg-beam');
+    svg.innerHTML = '';
+    const x0 = 90, x1 = 830, beamY = 175;
+    const sx = x => x0 + (x / L) * (x1 - x0);
+    const maxLoadH = 115;
+
+    // Curva de carga parabólica (área rellena)
+    let areaD = `M ${x0} ${beamY}`;
+    for (let i = 0; i <= 100; i++) {
+      const xi = (i / 100) * L;
+      const yi = beamY - (q(xi) / q(L)) * maxLoadH;
+      areaD += ` L ${sx(xi).toFixed(2)} ${yi.toFixed(2)}`;
+    }
+    areaD += ` L ${x1} ${beamY} Z`;
+    svg.appendChild(el('path', { d: areaD, fill: '#dbeafe', stroke: 'none', opacity: '0.85' }));
+
+    // Borde superior parabólico
+    let curveD = '';
+    for (let i = 0; i <= 100; i++) {
+      const xi = (i / 100) * L;
+      const yi = beamY - (q(xi) / q(L)) * maxLoadH;
+      curveD += (i === 0 ? 'M ' : 'L ') + `${sx(xi).toFixed(2)} ${yi.toFixed(2)} `;
+    }
+    svg.appendChild(el('path', { d: curveD, fill: 'none', stroke: '#1d4ed8', 'stroke-width': '2.5' }));
+
+    // Flechas de carga distribuida
+    for (let xi = 1; xi <= 10; xi += 1) {
+      const px = sx(xi);
+      const topY = beamY - (q(xi) / q(L)) * maxLoadH;
+      if (beamY - topY > 8) {
+        svg.appendChild(el('line', { x1: px, y1: topY, x2: px, y2: beamY - 6, stroke: '#2563eb', 'stroke-width': '1.6' }));
+        svg.appendChild(el('polygon', { points: `${px - 4},${beamY - 9} ${px + 4},${beamY - 9} ${px},${beamY - 1}`, fill: '#2563eb' }));
+      }
+    }
+
+    // Viga
+    svg.appendChild(el('rect', { x: x0, y: beamY, width: x1 - x0, height: 14, fill: '#e2e8f0', stroke: '#0f172a', 'stroke-width': '2' }));
+
+    // Apoyo A (articulado)
+    svg.appendChild(el('polygon', { points: `${x0},${beamY + 14} ${x0 - 14},${beamY + 34} ${x0 + 14},${beamY + 34}`, fill: '#94a3b8', stroke: '#0f172a', 'stroke-width': '1.8' }));
+    svg.appendChild(el('text', { x: x0, y: beamY + 52, 'text-anchor': 'middle', 'font-weight': '700', 'font-size': '14', fill: '#0f172a' }, 'A'));
+
+    // Apoyo B (rodillo)
+    svg.appendChild(el('polygon', { points: `${x1},${beamY + 14} ${x1 - 12},${beamY + 28} ${x1 + 12},${beamY + 28}`, fill: '#94a3b8', stroke: '#0f172a', 'stroke-width': '1.8' }));
+    svg.appendChild(el('circle', { cx: x1 - 6, cy: beamY + 32, r: 4, fill: '#fff', stroke: '#0f172a', 'stroke-width': '1.5' }));
+    svg.appendChild(el('circle', { cx: x1 + 6, cy: beamY + 32, r: 4, fill: '#fff', stroke: '#0f172a', 'stroke-width': '1.5' }));
+    svg.appendChild(el('text', { x: x1, y: beamY + 52, 'text-anchor': 'middle', 'font-weight': '700', 'font-size': '14', fill: '#0f172a' }, 'B'));
+
+    // Etiquetas de carga
+    svg.appendChild(el('text', { x: x1, y: beamY - maxLoadH - 12, 'text-anchor': 'end', 'font-size': '13', 'font-weight': '700', fill: '#1e3a8a' }, 'q(10) = 20 000 N/m'));
+    svg.appendChild(el('text', { x: sx(5.6), y: beamY - 56, 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '700', fill: '#1d4ed8' }, 'q(x) = 200·x² N/m'));
+
+    // Cota de longitud 10 m
+    const dimY = beamY + 66;
+    svg.appendChild(el('line', { x1: x0, y1: dimY, x2: x1, y2: dimY, stroke: '#475569', 'stroke-width': '1.4' }));
+    svg.appendChild(el('line', { x1: x0, y1: dimY - 5, x2: x0, y2: dimY + 5, stroke: '#475569', 'stroke-width': '1.4' }));
+    svg.appendChild(el('line', { x1: x1, y1: dimY - 5, x2: x1, y2: dimY + 5, stroke: '#475569', 'stroke-width': '1.4' }));
+    svg.appendChild(el('text', { x: (x0 + x1) / 2, y: dimY - 6, 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '600', fill: '#334155' }, 'L = 10 m'));
+
+    // Marcador interactivo x
+    const mx = sx(xPos);
+    const my = beamY - (q(xPos) / q(L)) * maxLoadH;
+    svg.appendChild(el('line', { x1: mx, y1: my, x2: mx, y2: beamY + 14, stroke: '#059669', 'stroke-width': '2.4', 'stroke-dasharray': '5,4' }));
+    svg.appendChild(el('circle', { cx: mx, cy: my, r: 5.5, fill: '#059669', stroke: '#fff', 'stroke-width': '2' }));
+    svg.appendChild(el('text', { x: mx, y: Math.max(22, my - 10), 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: '#059669' }, `x = ${xPos.toFixed(xPos === xZero ? 6 : 2)} m`));
+
+    // Reacciones esquemáticas
+    svg.appendChild(el('text', { x: x0 - 8, y: beamY - 12, 'text-anchor': 'end', 'font-size': '12', 'font-weight': '700', fill: '#0f172a' }, `Ay = ${fmt(Ay, 1)} N ↑`));
+    svg.appendChild(el('text', { x: x1 + 8, y: beamY + 6, 'text-anchor': 'start', 'font-size': '12', 'font-weight': '700', fill: '#0f172a' }, `By = ${fmt(By)} N ↑`));
+  }
+
+  // === 2. GENERADOR GENÉRICO DE GRÁFICAS SVG ===
+  function drawChart(cfg) {
+    const svg = document.getElementById(cfg.svgId);
+    svg.innerHTML = '';
+    const W = 920, H = cfg.height;
+    const pad = { l: 82, r: 36, t: 28, b: 48 };
+    const pw = W - pad.l - pad.r;
+    const ph = H - pad.t - pad.b;
+
+    const sx = x => pad.l + (x / L) * pw;
+    const sy = y => pad.t + ((cfg.yMax - y) / (cfg.yMax - cfg.yMin)) * ph;
+
+    // Fondo y cuadrícula Y
+    cfg.yTicks.forEach(yv => {
+      const py = sy(yv);
+      svg.appendChild(el('line', {
+        x1: pad.l, y1: py, x2: W - pad.r, y2: py,
+        stroke: yv === 0 ? '#0f172a' : '#e2e8f0',
+        'stroke-width': yv === 0 ? '1.8' : '1'
+      }));
+      svg.appendChild(el('text', {
+        x: pad.l - 10, y: py + 4, 'text-anchor': 'end',
+        'font-size': '12', fill: '#475569'
+      }, fmt(yv)));
+    });
+
+    // Cuadrícula X
+    for (let xv = 0; xv <= 10; xv += 1) {
+      const px = sx(xv);
+      svg.appendChild(el('line', { x1: px, y1: pad.t, x2: px, y2: H - pad.b, stroke: '#f1f5f9', 'stroke-width': '1' }));
+      svg.appendChild(el('text', { x: px, y: H - pad.b + 20, 'text-anchor': 'middle', 'font-size': '12', fill: '#475569' }, xv));
+    }
+
+    // Ejes y etiquetas
+    svg.appendChild(el('text', { x: (pad.l + W - pad.r) / 2, y: H - 10, 'text-anchor': 'middle', 'font-size': '13', 'font-weight': '700', fill: '#1e293b' }, 'x (m)'));
+    svg.appendChild(el('text', {
+      x: 20, y: (pad.t + H - pad.b) / 2, 'text-anchor': 'middle',
+      'font-size': '13', 'font-weight': '700', fill: '#1e293b',
+      transform: `rotate(-90 20 ${(pad.t + H - pad.b) / 2})`
+    }, cfg.yLabel));
+
+    // Línea vertical de referencia en V = 0 (x ≈ 6.30 m)
+    const xZ = sx(xZero);
+    svg.appendChild(el('line', { x1: xZ, y1: pad.t, x2: xZ, y2: H - pad.b, stroke: '#64748b', 'stroke-width': '1.2', 'stroke-dasharray': '4,4' }));
+
+    // Curva errónea
+    if (showError) {
+      let dErr = '';
+      for (let i = 0; i <= 200; i++) {
+        const xi = (i / 200) * L;
+        dErr += (i === 0 ? 'M ' : 'L ') + `${sx(xi).toFixed(2)} ${sy(cfg.fnErr(xi)).toFixed(2)} `;
+      }
+      svg.appendChild(el('path', { d: dErr, fill: 'none', stroke: '#dc2626', 'stroke-width': '2.4', 'stroke-dasharray': '7,5' }));
+      cfg.errLabels.forEach(lbl => {
+        svg.appendChild(el('circle', { cx: sx(lbl.x), cy: sy(lbl.y), r: 4, fill: '#dc2626' }));
+        svg.appendChild(el('text', { x: sx(lbl.x) + (lbl.dx || 0), y: sy(lbl.y) + (lbl.dy || -10), 'text-anchor': lbl.anchor || 'middle', 'font-size': '11.5', 'font-weight': '700', fill: '#b91c1c' }, lbl.text));
+      });
+    }
+
+    // Curva correcta
+    if (showCorrect) {
+      let d = '';
+      for (let i = 0; i <= 200; i++) {
+        const xi = (i / 200) * L;
+        d += (i === 0 ? 'M ' : 'L ') + `${sx(xi).toFixed(2)} ${sy(cfg.fnOk(xi)).toFixed(2)} `;
+      }
+      svg.appendChild(el('path', { d, fill: 'none', stroke: '#1d4ed8', 'stroke-width': '3' }));
+      cfg.okLabels.forEach(lbl => {
+        svg.appendChild(el('circle', { cx: sx(lbl.x), cy: sy(lbl.y), r: 4.5, fill: '#1d4ed8', stroke: '#fff', 'stroke-width': '1.5' }));
+        svg.appendChild(el('text', { x: sx(lbl.x) + (lbl.dx || 0), y: sy(lbl.y) + (lbl.dy || -10), 'text-anchor': lbl.anchor || 'middle', 'font-size': '11.5', 'font-weight': '700', fill: '#1e3a8a' }, lbl.text));
+      });
+    }
+
+    // Marcador móvil x
+    const mx = sx(currentX);
+    svg.appendChild(el('line', { x1: mx, y1: pad.t, x2: mx, y2: H - pad.b, stroke: '#059669', 'stroke-width': '2' }));
+    if (showCorrect) {
+      svg.appendChild(el('circle', { cx: mx, cy: sy(cfg.fnOk(currentX)), r: 6, fill: '#059669', stroke: '#fff', 'stroke-width': '2' }));
+    }
+    if (showError) {
+      svg.appendChild(el('circle', { cx: mx, cy: sy(cfg.fnErr(currentX)), r: 5.5, fill: '#dc2626', stroke: '#fff', 'stroke-width': '2' }));
+    }
+  }
+
+  // === 3. ACTUALIZACIÓN GLOBAL ===
+  function renderAll() {
+    document.getElementById('xReadout').textContent = `${currentX.toFixed(currentX === xZero ? 6 : 2)} m`;
+    document.getElementById('kpiQ').textContent = `${fmt(q(currentX), 0)} N/m`;
+    document.getElementById('kpiV').textContent = `${fmt(V(currentX), 1)} N`;
+    document.getElementById('kpiM').textContent = `${fmt(M(currentX), 1)} N·m`;
+    document.getElementById('kpiVerr').textContent = `${fmt(Verr(currentX), 1)} N`;
+    document.getElementById('kpiMerr').textContent = `${fmt(Merr(currentX), 1)} N·m`;
+
+    drawBeam(currentX);
+
+    drawChart({
+      svgId: 'svg-shear',
+      height: 320,
+      yMin: showError ? -55000 : -55000,
+      yMax: showError ? 75000 : 25000,
+      yTicks: showError
+        ? [-50000, -25000, 0, 25000, 50000, 70000]
+        : [-50000, -40000, -30000, -20000, -10000, 0, 10000, 20000],
+      yLabel: 'V (N)',
+      fnOk: V,
+      fnErr: Verr,
+      okLabels: [
+        { x: 0, y: Ay, text: `V(0) = ${fmt(Ay, 1)} N`, anchor: 'start', dx: 6, dy: -10 },
+        { x: xZero, y: 0, text: `V = 0 en x ≈ 6.30 m`, anchor: 'middle', dy: -12 },
+        { x: 10, y: -By, text: `V(10) = −50 000 N = −By`, anchor: 'end', dx: -6, dy: 16 }
+      ],
+      errLabels: [
+        { x: 0, y: AyErr, text: `Ay_err ≈ 66 651 N`, anchor: 'start', dx: 6, dy: 16 },
+        { x: 10, y: Verr(10), text: `V_err(10) ≈ ${fmt(Verr(10), 0)} N (error)`, anchor: 'end', dx: -6, dy: -10 }
+      ]
+    });
+
+    drawChart({
+      svgId: 'svg-moment',
+      height: 340,
+      yMin: -15000,
+      yMax: showError ? 370000 : 90000,
+      yTicks: showError
+        ? [0, 50000, 100000, 150000, 200000, 250000, 300000, 350000]
+        : [0, 20000, 40000, 60000, 80000],
+      yLabel: 'M (N·m)',
+      fnOk: M,
+      fnErr: Merr,
+      okLabels: [
+        { x: 0, y: 0, text: 'M(0) = 0', anchor: 'start', dx: 6, dy: -10 },
+        { x: xZero, y: Mmax, text: `Máx ≈ ${fmt(Mmax)} N·m`, anchor: 'middle', dy: -12 },
+        { x: 10, y: 0, text: 'M(10) = 0', anchor: 'end', dx: -6, dy: -10 }
+      ],
+      errLabels: [
+        { x: xErrMax, y: MerrMax, text: `Máx_err ≈ ${fmt(MerrMax)} N·m`, anchor: 'middle', dy: -10 },
+        { x: 10, y: Merr(10), text: `M_err(10) ≈ ${fmt(Merr(10))} N·m`, anchor: 'end', dx: -6, dy: 16 }
+      ]
+    });
+  }
+
+  // === 4. TABLAS DE REFERENCIA Y COMPROBACIONES ===
+  function populateTables() {
+    const xs = [0, 2, 4, 6, xZero, 8, 10];
+    const tbody = document.querySelector('#tblValues tbody');
+    tbody.innerHTML = xs.map(x => `
+      <tr class="${x === xZero ? 'highlight' : ''}">
+        <td>${x.toFixed(x === xZero ? 6 : 0)}</td>
+        <td>${fmt(q(x), 0)}</td>
+        <td>${fmt(V(x), 0)}</td>
+        <td>${fmt(M(x), 0)}</td>
+        <td>${fmt(Verr(x), 0)}</td>
+        <td>${fmt(Merr(x), 0)}</td>
+      </tr>
+    `).join('');
+
+    const checksBody = document.querySelector('#tblChecks tbody');
+    const checks = [
+      ['Feq = ∫₀¹⁰ 200·x² dx', `${fmt(Feq, 1)} N`, '66 667 N', true],
+      ['Centroide x̄', `${xBar.toFixed(2)} m`, '3.072 m (límite 0 a 8)', false],
+      ['V(0) = Ay', `${fmt(V(0), 1)} N`, `${fmt(Verr(0), 1)} N`, false],
+      ['V(10) = −By', `${fmt(V(10), 0)} N`, `${fmt(Verr(10), 1)} N`, false],
+      ['M(0)', `${fmt(M(0), 0)} N·m`, `${fmt(Merr(0), 0)} N·m`, true],
+      ['M(10)', `${fmt(M(10), 0)} N·m`, `${fmt(Merr(10), 0)} N·m`, false],
+      ['Máximo de cada curva M(x)', `${fmt(Mmax)} N·m (x=${xZero.toFixed(6)} m)`, `${fmt(MerrMax)} N·m (x=${xErrMax.toFixed(3)} m)`, false]
+    ];
+    checksBody.innerHTML = checks.map(([cond, okVal, errVal, errIsOk]) => `
+      <tr>
+        <td style="text-align:left">${cond}</td>
+        <td class="status-ok">${okVal}</td>
+        <td class="${errIsOk ? 'status-ok' : 'status-bad'}">${errVal}</td>
+        <td style="text-align:center">${errIsOk ? '✓' : '✗ Error'}</td>
+      </tr>
+    `).join('');
+  }
+
+  // === 5. EVENTOS ===
+  const slider = document.getElementById('xSlider');
+  slider.addEventListener('input', e => {
+    currentX = parseFloat(e.target.value);
+    renderAll();
+  });
+
+  document.getElementById('btnToggleCorrect').addEventListener('click', e => {
+    showCorrect = !showCorrect;
+    e.target.classList.toggle('active-primary', showCorrect);
+    renderAll();
+  });
+
+  document.getElementById('btnToggleError').addEventListener('click', e => {
+    showError = !showError;
+    e.target.classList.toggle('active-error', showError);
+    renderAll();
+  });
+
+  document.getElementById('btnGoZero').addEventListener('click', () => {
+    if (animId) {
+      cancelAnimationFrame(animId);
+      animId = null;
+      document.getElementById('btnAnimate').textContent = '▶ Animar recorrido';
+    }
+    currentX = xZero;
+    slider.value = currentX;
+    renderAll();
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if (animId) { cancelAnimationFrame(animId); animId = null; document.getElementById('btnAnimate').textContent = '▶ Animar recorrido'; }
+    showCorrect = true;
+    showError = true;
+    document.getElementById('btnToggleCorrect').classList.add('active-primary');
+    document.getElementById('btnToggleError').classList.add('active-error');
+    currentX = xZero;
+    slider.value = currentX;
+    renderAll();
+  });
+
+  document.getElementById('btnAnimate').addEventListener('click', e => {
+    if (animId) {
+      cancelAnimationFrame(animId);
+      animId = null;
+      e.target.textContent = '▶ Animar recorrido';
+      return;
+    }
+    e.target.textContent = '⏸ Pausar';
+    const step = () => {
+      currentX += 0.05;
+      if (currentX > L) currentX = 0;
+      slider.value = currentX.toFixed(2);
+      renderAll();
+      animId = requestAnimationFrame(step);
+    };
+    animId = requestAnimationFrame(step);
+  });
+
+  populateTables();
+  renderAll();
+})();
+</script>
+</body>
+</html>

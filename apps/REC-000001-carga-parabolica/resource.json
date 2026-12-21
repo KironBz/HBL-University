@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000001",
+  "nombre": "Tarea Carga Parabólica",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "EJE",
+  "descripcion": "Problema 3 · Viga simplemente apoyada de 10 m. Compara la solución de Mathcad con la deducción por secciones y explora los diagramas V(x) y M(x).",
+  "etiquetas": ["vigas", "carga distribuida", "cortante", "momento flector", "Mathcad", "diagramas interactivos"],
+  "destinos": ["FI-MEC-2016-1540-6.2"],
+  "ubicacion": { "origen": "local", "ruta": "index.html" },
+  "apertura": { "modo": "integrada", "anchoMinimo": 760, "altoMinimo": 420 }
+}
