@@ -9,10 +9,10 @@ El repositorio contiene el índice compartido de Mecatrónica FI-UNAM 2016, el i
 | `src/main.ts` | Inicio, índice, mapa, búsqueda, enlaces de subtema y navegación entre secciones |
 | `src/catalog.ts` | Tipos curriculares y utilidades de presentación |
 | `src/resources.ts` | Explorador, filtros, ventanas y copiado de prompts |
-| `src/demo.ts` | Material ilustrativo de la clave 1540, separado del currículo |
+| `src/library.ts` | Índice de materiales activos, agrupación por destino y visor |
 | `src/styles.css` | Identidad y disposición adaptable |
 
-El generador de `scripts/resources.mjs` y el complemento de Vite comparten la misma validación. `src/library.ts` consulta el índice real y separa la visualización de HTML local del renderizador de demostración. Cada página se carga en un iframe con permisos de scripts y origen opaco, también en una pestaña independiente. Solo se admiten paquetes revisados. Quedan pendientes las integraciones y la gestión del historial personal.
+El generador de `scripts/resources.mjs` y el complemento de Vite comparten la misma validación. `src/library.ts` consulta el índice generado incluso cuando no hay fichas activas. Cada página se carga en un iframe con permisos de scripts y origen opaco, también en una pestaña independiente. Solo se admiten paquetes revisados. Quedan pendientes las integraciones y la gestión del historial personal.
 
 HBL-Suite abre Universidad mediante un enlace configurable. HBL-University debe funcionar también por sí solo, bajo una subruta y sin servidor de aplicación. No acoplar su arranque a Drive, Tsukinome ni a una cuenta personal.
 

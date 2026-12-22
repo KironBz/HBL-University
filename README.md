@@ -27,9 +27,9 @@ La pantalla inicial lee el catálogo compartido. Busca 1540, despliega Mecánica
 
 1. En **Mapa curricular**, selecciona Mecánica de Sólidos en quinto semestre. Abre el tema 8 y pulsa el número **8.3**. Guarda la URL para volver directamente a ese subtema.
 2. En **Tarjetas**, busca «transformacion de esfuerzos». Comprueba que aparezca el mismo contenido. Para revisar las 106 asignaturas elige **Todo el plan**.
-3. Pulsa **Probar tema 8**. En 8.2 se abre un ejercicio, en 8.3 aparece un selector y en 8.4 se abre el explorador. Prueba las categorías plegables, la copia de prompts y el filtro de bibliografía.
+3. En Mecánica de Sólidos, abre **Explorar recursos →** y selecciona **Generales** para consultar el examen y copiar los dos prompts completos.
 
-El plan procede de curriculum/catalog.json. Los 20 recursos y 14 prompts de Mecánica de Sólidos son ejemplos locales en src/demo.ts. Vida académica solo muestra las vistas previstas. La conexión con Tsukinome está pendiente. No subir dist ni node_modules.
+El plan procede de curriculum/catalog.json. Vida académica solo muestra las vistas previstas. La conexión con Tsukinome está pendiente. No subir dist ni node_modules.
 
 ## Añadir material sin editar la interfaz
 
@@ -37,7 +37,7 @@ El plan procede de curriculum/catalog.json. Los 20 recursos y 14 prompts de Mec�
 2. Ejecuta `npm run resources`. Cero fichas activas es normal antes del primer registro. Revisa el material, cambia su estado a `activo` y comprueba de nuevo los conteos.
 3. Con `npm run dev`, Vite reconstruye el catálogo al guardar. `npm run build` lo vuelve a generar en `dist/resource-data/`. Versiona únicamente la ficha y sus archivos fuente autorizados.
 
-Sin fichas activas se conserva el recorrido de demostración. Cuando se registra la primera, la navegación normal muestra solo materiales activos. **Probar tema 8** abre la demostración separada y **Volver al catálogo real** restaura el modo normal.
+El explorador solo muestra fichas activas. Si una selección está vacía, muestra «Sin materiales para esta selección».
 
 ## Diseño técnico
 

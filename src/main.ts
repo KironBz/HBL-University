@@ -397,14 +397,7 @@ async function load() {
   $('results').addEventListener('click', (e) => {
     if (e.target instanceof HTMLElement && e.target.hasAttribute('data-toggle')) toggleAll(e.target)
   })
-  const resources = initResources(
-    library,
-    courses,
-    cls('1540'),
-    cls,
-    () => openCourse(4, '1540'),
-    () => switchTo(mapMode),
-  )
+  const resources = initResources(library, courses, cls, () => switchTo(mapMode))
   function deepLink() {
     const parts = location.hash.split('/')
     if (parts.length !== 7 || parts[1] !== 'materia' || parts[3] !== 'tema' || parts[5] !== 'subtema')

@@ -788,21 +788,6 @@ main.wrap {
   background: radial-gradient(#f6cd76 1.25px, transparent 1.45px) 0 0/3px 3px;
   background-clip: text;
 }
-#pilot {
-  margin-left: auto;
-  color: #165e59;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-#pilot:before {
-  content: '3.1';
-  background: #f7eac8;
-  color: #815409;
-  border-radius: 4px;
-  font: bold 12px monospace;
-  padding: 4px 6px;
-}
 .actions,
 .bar3,
 .filters,
@@ -1081,10 +1066,6 @@ body:has(dialog[open]) {
   z-index: 8;
 }
 @media (max-width: 810px) {
-  #pilot {
-    margin: 0;
-    font-size: 13px;
-  }
   .views {
     flex-wrap: wrap;
     gap: 8px;
