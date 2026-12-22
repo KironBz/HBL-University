@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "PRM-000008",
+  "nombre": "Parcial 3 · 2. Diagramación · Transformación de esfuerzos y deformaciones, cargas combinadas y Mohr",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "PRM",
+  "descripcion": "Usa el enunciado y la resolución del primer paso para crear los diagramas.",
+  "etiquetas": [
+    "Parcial 3",
+    "Vigas, cargas combinadas y círculo de Mohr",
+    "Diagramación"
+  ],
+  "destinos": [
+    "FI-MEC-2016-1540-8",
+    "FI-MEC-2016-1540-8.1",
+    "FI-MEC-2016-1540-8.2",
+    "FI-MEC-2016-1540-8.3",
+    "FI-MEC-2016-1540-8.4"
+  ],
+  "archivo": "prompt.md"
+}

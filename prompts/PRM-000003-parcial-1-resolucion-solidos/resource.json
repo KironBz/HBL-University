@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "PRM-000003",
+  "nombre": "Parcial 1 · 1. Resolución · Fundamentos, materiales, esfuerzos y deformaciones",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "PRM",
+  "descripcion": "Adjunta el enunciado y conserva el desarrollo para el segundo paso.",
+  "etiquetas": [
+    "Parcial 1",
+    "Pinzas, unión de madera y ménsula",
+    "Resolución"
+  ],
+  "destinos": [
+    "FI-MEC-2016-1540-1",
+    "FI-MEC-2016-1540-2",
+    "FI-MEC-2016-1540-3",
+    "FI-MEC-2016-1540-4",
+    "FI-MEC-2016-1540-2.1",
+    "FI-MEC-2016-1540-2.2",
+    "FI-MEC-2016-1540-2.5",
+    "FI-MEC-2016-1540-3.6",
+    "FI-MEC-2016-1540-4.1",
+    "FI-MEC-2016-1540-4.2",
+    "FI-MEC-2016-1540-4.4",
+    "FI-MEC-2016-1540-4.7"
+  ],
+  "archivo": "prompt.md"
+}

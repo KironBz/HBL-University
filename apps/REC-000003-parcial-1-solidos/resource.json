@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000003",
+  "nombre": "Parcial 1 · Pinzas, unión de madera y ménsula",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "EXA",
+  "descripcion": "Ejercicios 4, 5 y 6 de la hoja original. Equilibrio, esfuerzos en un plano inclinado, cortante en el adhesivo y esfuerzos en barras y pasadores.",
+  "etiquetas": [
+    "Parcial 1",
+    "Mecánica de Sólidos",
+    "Fundamentos, materiales, esfuerzos y deformaciones"
+  ],
+  "destinos": [
+    "FI-MEC-2016-1540",
+    "FI-MEC-2016-1540-2",
+    "FI-MEC-2016-1540-4",
+    "FI-MEC-2016-1540-2.1",
+    "FI-MEC-2016-1540-2.2",
+    "FI-MEC-2016-1540-2.5",
+    "FI-MEC-2016-1540-4.1",
+    "FI-MEC-2016-1540-4.2",
+    "FI-MEC-2016-1540-8.3"
+  ],
+  "componentes": [
+    {
+      "titulo": "Enunciado original",
+      "ruta": "enunciado.jpeg"
+    },
+    {
+      "titulo": "Resolución y diagramas",
+      "ruta": "index.html"
+    }
+  ],
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 760,
+    "altoMinimo": 420
+  }
+}

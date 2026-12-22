@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000004",
+  "nombre": "Parcial 2 · Vigas y engranes",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "EXA",
+  "descripcion": "Viga laminada, viga de sección I y flechas acopladas por engranes. El parcial 3 retoma las dos vigas y cambia el tercer ejercicio.",
+  "etiquetas": [
+    "Parcial 2",
+    "Mecánica de Sólidos",
+    "Torsión, engranes y vigas"
+  ],
+  "destinos": [
+    "FI-MEC-2016-1540",
+    "FI-MEC-2016-1540-5",
+    "FI-MEC-2016-1540-6",
+    "FI-MEC-2016-1540-7",
+    "FI-MEC-2016-1540-5.1",
+    "FI-MEC-2016-1540-6.2",
+    "FI-MEC-2016-1540-7.2",
+    "FI-MEC-2016-1540-7.3"
+  ],
+  "componentes": [
+    {
+      "titulo": "Enunciado original",
+      "ruta": "enunciado.jpeg"
+    },
+    {
+      "titulo": "Resolución y diagramas",
+      "ruta": "index.html"
+    },
+    {
+      "titulo": "Desarrollo detallado",
+      "ruta": "desarrollo.md"
+    }
+  ],
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 760,
+    "altoMinimo": 420
+  },
+  "complementarios": [
+    "REC-000005"
+  ]
+}

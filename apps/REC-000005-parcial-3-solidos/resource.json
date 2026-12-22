@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000005",
+  "nombre": "Parcial 3 · Vigas, cargas combinadas y círculo de Mohr",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "EXA",
+  "descripcion": "El profesor pidió ampliar el análisis de las dos vigas del parcial 2. Los desarrollos escritos de ambos ejercicios coinciden con los anteriores. Queda por verificar la ampliación. El ejercicio 3 estudia una flecha en voladizo en los puntos A y B.",
+  "etiquetas": [
+    "Parcial 3",
+    "Mecánica de Sólidos",
+    "Transformación de esfuerzos y deformaciones, cargas combinadas y Mohr"
+  ],
+  "destinos": [
+    "FI-MEC-2016-1540",
+    "FI-MEC-2016-1540-7",
+    "FI-MEC-2016-1540-8",
+    "FI-MEC-2016-1540-6.2",
+    "FI-MEC-2016-1540-7.2",
+    "FI-MEC-2016-1540-7.3",
+    "FI-MEC-2016-1540-8.1",
+    "FI-MEC-2016-1540-8.2",
+    "FI-MEC-2016-1540-8.3",
+    "FI-MEC-2016-1540-8.4"
+  ],
+  "componentes": [
+    {
+      "titulo": "Enunciado original",
+      "ruta": "enunciado.jpeg"
+    },
+    {
+      "titulo": "Resolución y diagramas",
+      "ruta": "index.html"
+    },
+    {
+      "titulo": "Desarrollo detallado",
+      "ruta": "desarrollo.md"
+    }
+  ],
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 760,
+    "altoMinimo": 420
+  },
+  "complementarios": [
+    "REC-000004"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "PRM-000006",
+  "nombre": "Parcial 2 · 2. Diagramación · Torsión, engranes y vigas",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "PRM",
+  "descripcion": "Usa el enunciado y la resolución del primer paso para crear los diagramas.",
+  "etiquetas": [
+    "Parcial 2",
+    "Vigas y engranes",
+    "Diagramación"
+  ],
+  "destinos": [
+    "FI-MEC-2016-1540-5",
+    "FI-MEC-2016-1540-6",
+    "FI-MEC-2016-1540-7",
+    "FI-MEC-2016-1540-5.1",
+    "FI-MEC-2016-1540-6.2",
+    "FI-MEC-2016-1540-7.2",
+    "FI-MEC-2016-1540-7.3"
+  ],
+  "archivo": "prompt.md"
+}
