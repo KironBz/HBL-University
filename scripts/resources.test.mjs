@@ -157,3 +157,15 @@ test('bibliografía y enlaces no generan páginas locales', (t) => {
   assert.equal(index.porId['BIB-000001'].tsukinome.libroId, '01')
   assert.equal(files.size, 1)
 })
+
+test('un simulacro ligado a varios subtemas conserva una ficha y excluye las fuentes auxiliares', (t) => {
+  const { add, read } = fixture(t)
+  add({ ...card, categoria: 'SMC' }, undefined, {
+    'index.html': '<h1>Simulacro</h1>',
+    'desarrollo.md': 'Texto de respaldo',
+  })
+  const { index, files } = read()
+  assert.deepEqual(Object.keys(index.porId), [card.id])
+  for (const id of [a, b]) assert.deepEqual(index.porDestino[id], [card.id])
+  assert.doesNotMatch([...files.values()].join(''), /Texto de respaldo/)
+})

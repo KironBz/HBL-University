@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000011",
+  "nombre": "Diagrama de fases binario",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "SIM",
+  "descripcion": "Cambia la composición y la temperatura, aplica la regla de la palanca y observa la microestructura al enfriar.",
+  "destinos": [
+    "FI-MEC-2016-1570-5.1",
+    "FI-MEC-2016-1570-5.2"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 1100,
+    "altoMinimo": 420
+  }
+}

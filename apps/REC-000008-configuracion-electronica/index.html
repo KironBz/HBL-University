@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Átomo 1.3 - Configuración electrónica</title>
+<style>
+  :root{
+    --bg:#eef2f1;
+    --surface:#ffffff;
+    --surface2:#e3ebe9;
+    --ink:#17211f;
+    --muted:#4d5f5b;
+    --line:#c3d2ce;
+    --teal:#0d6e63;
+    --teal-soft:#d3ebe6;
+    --amber:#c2570b;
+    --amber-soft:#fbe7d3;
+    --ok:#177245;
+    --ok-soft:#d7f0e0;
+    --warn-soft:#fdf0d5;
+    --slot:#f2f5f4;
+    --shadow:0 2px 10px rgba(20,40,36,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101614;
+      --surface:#1a2320;
+      --surface2:#232f2b;
+      --ink:#e8f0ee;
+      --muted:#a7bab5;
+      --line:#37473f;
+      --teal:#3ec9b6;
+      --teal-soft:#173f39;
+      --amber:#f0954a;
+      --amber-soft:#453019;
+      --ok:#5ed598;
+      --ok-soft:#173a28;
+      --warn-soft:#3d3417;
+      --slot:#141b19;
+      --shadow:0 2px 10px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.45;
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:960px;margin:0 auto;padding:16px 14px 48px}
+  h1{font-size:1.55rem;line-height:1.2;margin:6px 0 4px;letter-spacing:-.01em}
+  h2{font-size:1.18rem;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+  h2 .num{
+    background:var(--teal);color:#fff;font-size:.85rem;font-weight:800;
+    width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  @media (prefers-color-scheme: dark){ h2 .num{color:#0b1512} }
+  h3{font-size:1rem;margin:16px 0 6px}
+  p{margin:0 0 8px}
+  .sub{color:var(--muted);margin-bottom:14px}
+  section{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:18px 16px;margin:0 0 16px;box-shadow:var(--shadow);
+  }
+  .tag{
+    display:inline-block;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:var(--teal-soft);color:var(--teal);margin:0 4px 6px 0;
+  }
+  .tag.frozen{background:var(--warn-soft);color:var(--amber)}
+  ul.tight{margin:6px 0 10px;padding-left:20px}
+  ul.tight li{margin-bottom:6px}
+  .bb{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:10px;
+  }
+  .bb .cell{
+    flex:1 1 150px;background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:.95rem;
+  }
+  .bb .cell b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);margin-bottom:3px}
+  .bb .arrow{align-self:center;font-size:1.2rem;color:var(--muted);flex:none}
+  /* ---------- Sandbox ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+  .chip{
+    border:2px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:8px 14px;font-size:.95rem;font-weight:700;cursor:pointer;min-height:44px;
+  }
+  .chip:hover{border-color:var(--teal)}
+  .chip.on{border-color:var(--teal);background:var(--teal-soft)}
+  .chip small{font-weight:500;color:var(--muted)}
+  .element-head{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+    background:var(--surface2);border-radius:12px;padding:12px 14px;margin-bottom:14px;
+  }
+  .symbol{
+    font-size:2.6rem;font-weight:800;line-height:1;color:var(--teal);
+    font-family:Georgia,"Times New Roman",serif;min-width:74px;text-align:center;
+  }
+  .element-head .who{flex:1 1 180px}
+  .element-head .who .name{font-size:1.15rem;font-weight:800}
+  .config{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:1.12rem;font-weight:700;word-break:break-word;
+  }
+  .config sup{font-size:.68em;color:var(--amber)}
+  .stat-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:7px 11px;font-size:.9rem;
+  }
+  .stat b{color:var(--teal);font-size:1.05rem}
+  /* Hotel */
+  .hotel{border:2px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:6px}
+  .floor{display:flex;gap:0;border-bottom:1px dashed var(--line)}
+  .floor:last-child{border-bottom:none}
+  .floor.sel{background:var(--teal-soft)}
+  .floor-label{
+    flex:none;width:64px;padding:10px 6px;text-align:center;
+    background:var(--surface2);font-weight:800;font-size:.85rem;
+    display:flex;flex-direction:column;justify-content:center;gap:2px;
+  }
+  .floor-label span{font-weight:500;font-size:.72rem;color:var(--muted)}
+  .floor.sel .floor-label{background:var(--teal);color:#fff}
+  .floor.sel .floor-label span{color:inherit;opacity:.85}
+  .rooms{flex:1;display:flex;flex-wrap:wrap;gap:10px;padding:10px;align-items:flex-start}
+  .subgroup{display:flex;flex-direction:column;gap:4px}
+  .subgroup .subname{font-size:.78rem;font-weight:800;color:var(--muted)}
+  .subgroup .subname b{color:var(--ink)}
+  .subgroup.inspected .subname{color:var(--amber)}
+  .orbs{display:flex;flex-wrap:wrap;gap:5px}
+  .orb{
+    width:52px;height:46px;border:2px solid var(--line);border-radius:8px;background:var(--slot);
+    display:flex;align-items:center;justify-content:center;gap:2px;position:relative;
+  }
+  .subgroup.inspected .orb{border-color:var(--amber)}
+  .orb .bed{font-size:1.25rem;line-height:1;width:20px;text-align:center}
+  .orb .bed.up{color:var(--teal);font-weight:900}
+  .orb .bed.down{color:var(--amber);font-weight:900}
+  .orb .bed.empty{color:var(--muted);opacity:.35;font-size:.9rem}
+  .orb.frozen{opacity:.45;border-style:dashed}
+  .hotel-note{font-size:.85rem;color:var(--muted);margin:6px 2px 14px}
+  .order-strip{
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px;font-size:.9rem;
+  }
+  .order-strip .step{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;
+    border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:var(--slot);
+  }
+  .order-strip .step.done{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+  .order-strip .step.now{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+  .order-strip .arr{color:var(--muted)}
+  /* Controls */
+  .controls{display:grid;gap:14px}
+  @media (min-width:720px){ .controls{grid-template-columns:1fr 1fr 1fr} }
+  .ctl{background:var(--surface2);border-radius:12px;padding:12px 14px}
+  .ctl label{display:block;font-weight:700;font-size:.95rem;margin-bottom:2px}
+  .ctl .val{font-weight:800;color:var(--teal);font-size:1.05rem}
+  .ctl input[type="range"]{width:100%;min-height:44px;accent-color:var(--teal);cursor:pointer}
+  .ctl .scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:-4px}
+  .qn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+  @media (min-width:720px){ .qn-grid{grid-template-columns:repeat(4,1fr)} }
+  .qn{
+    border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);
+  }
+  .qn .qn-val{font-size:1.5rem;font-weight:800;color:var(--teal);line-height:1.1}
+  .qn .qn-what{font-size:.82rem;color:var(--muted)}
+  .qn .qn-what b{color:var(--ink)}
+  .inspector{
+    margin-top:12px;border:1px solid var(--line);border-left:5px solid var(--amber);
+    border-radius:10px;padding:10px 12px;background:var(--surface);font-size:.95rem;
+  }
+  .regla{
+    margin-top:14px;background:var(--warn-soft);border-radius:12px;padding:12px 14px;
+  }
+  .regla b{color:var(--amber);display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+  .regla p{margin:0;font-size:1rem}
+  .reto{margin-top:14px;border:2px dashed var(--teal);border-radius:12px;padding:12px 14px}
+  .reto-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .btn{
+    background:var(--teal);color:#fff;border:none;border-radius:10px;
+    padding:10px 18px;font-size:1rem;font-weight:800;cursor:pointer;min-height:48px;
+  }
+  @media (prefers-color-scheme: dark){ .btn{color:#0b1512} }
+  .btn:active{transform:scale(.98)}
+  .reto-text{font-size:1.02rem;margin-top:8px}
+  .reto-status{font-weight:800;margin-top:6px}
+  .reto-status.ok{color:var(--ok)}
+  .reto-status.wait{color:var(--muted)}
+  .progress{font-size:.85rem;color:var(--muted)}
+  .limit{
+    margin-top:14px;font-size:.9rem;background:var(--amber-soft);border-radius:10px;padding:9px 12px;
+  }
+  .exc{
+    margin-top:10px;border:1px solid var(--amber);background:var(--amber-soft);
+    border-radius:10px;padding:9px 12px;font-size:.93rem;display:none;
+  }
+  .exc.show{display:block}
+  /* ml visual */
+  .ml-box{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+  .ml-box h3{margin-top:0}
+  .ml-grid{display:grid;gap:10px;margin-top:10px}
+  @media (min-width:720px){ .ml-grid{grid-template-columns:1fr 1fr 1fr} }
+  .ml-card{background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:.93rem}
+  .ml-card b{color:var(--teal)}
+  .p-diagram{width:100%;height:auto;display:block;margin-top:6px}
+  .p-diagram text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .p-diagram .axis{stroke:var(--muted);stroke-width:1.5}
+  .p-diagram .lobe{fill:var(--teal-soft);stroke:var(--teal);stroke-width:2}
+  .p-diagram .lobe2{fill:var(--amber-soft);stroke:var(--amber);stroke-width:2}
+  .p-diagram .nuc{fill:var(--amber)}
+  /* Receta */
+  ol.steps{margin:8px 0;padding-left:22px}
+  ol.steps li{margin-bottom:9px}
+  .example{
+    background:var(--surface2);border-radius:12px;padding:12px 14px;margin-top:10px;
+    font-size:.97rem;
+  }
+  .example .calc{
+    font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surface);
+    border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;overflow-x:auto;white-space:nowrap;
+  }
+  .maxima{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .maxima span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-family:ui-monospace,Menlo,monospace;font-weight:700;background:var(--slot)}
+  .small{font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>1.3 · Repartir huéspedes en el hotel (Configuración electrónica)</h1>
+  <p class="sub">Ingeniería de Materiales · Tema 1 · Material IM_03</p>
+
+  <!-- 0. ADUANA -->
+  <section aria-labelledby="s0">
+    <h2 id="s0"><span class="num">0</span> Aduana del temario y limpieza de ruido viejo</h2>
+    <p><b>Ubicación exacta:</b> Tema 1, subtema <b>1.3 Configuración electrónica</b>, programa oficial UNAM. El 1.1 y el 1.2 ya quedaron cerrados.</p>
+    <p><b>Qué tirar a la basura:</b> memorizar la lista de configuraciones de memoria y memorizar nombres de reglas sin ver qué hacen. Aquí las vas a <i>ver</i> llenarse.</p>
+    <p><b>Esto es de otro tema (lo congelamos para después):</b></p>
+    <p>
+      <span class="tag frozen">1.4 Tabla periódica y cómo cambia el jalón a los electrones (electronegatividad)</span>
+      <span class="tag frozen">Enlaces primarios y secundarios</span>
+      <span class="tag frozen">Curvas de fuerza y energía</span>
+    </p>
+    <p><b>Dónde encaja lo útil:</b> en 1.1 contaste bolitas y en 1.2 viste que viven en pistas. Ahora toca repartirlas en pisos y cuartos en orden, porque las de la capa de afuera son las que luego deciden el enlace.</p>
+    <p><b>Novedad:</b> el hotel ya está desbloqueado hasta Z = 36 (kriptón). El 3d ya no tiene candado: se llena después del 4s, y luego entra el 4p.</p>
+    <p><b>Lo que trae el profe en IM_03 para este subtema:</b></p>
+    <p>
+      <span class="tag">[piso donde vive] (n)</span>
+      <span class="tag">[forma del cuarto] (l)</span>
+      <span class="tag">[hacia dónde apunta la nube en el espacio] (m<sub>l</sub>)</span>
+      <span class="tag">[hacia dónde gira] (m<sub>s</sub>)</span>
+      <span class="tag">[dos en un cuarto nunca giran igual] (Principio de exclusión de Pauli)</span>
+      <span class="tag">[tipos de cuarto] (subniveles s, p, d, f)</span>
+      <span class="tag">Formas de los cuartos S y P</span>
+      <span class="tag">Energías relativas</span>
+      <span class="tag">Estructura energética del sodio</span>
+      <span class="tag">[capa de afuera llena con 8 = átomo tranquilo] (Regla del octeto)</span>
+    </p>
+  </section>
+
+  <!-- 1. OBJETO REAL -->
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="num">1</span> El objeto real y la caja negra</h2>
+    <p><b>Objeto:</b> un hotel. Piso = nivel donde vive el huésped, tipo de cuarto = forma del cuarto, cada cuarto es una cama con 2 lugares, y los 2 de una cama duermen girados al revés uno del otro.</p>
+    <div class="bb">
+      <div class="cell"><b>Entrada</b>Huéspedes que llegan (electrones)</div>
+      <div class="arrow">→</div>
+      <div class="cell"><b>Palanca</b>Cuántos huéspedes hay en total (Número atómico Z)</div>
+      <div class="arrow">→</div>
+      <div class="cell"><b>Salida</b>El reparto por pisos y cuartos, y cuántos quedan en el piso de afuera</div>
+    </div>
+  </section>
+
+  <!-- 2. SANDBOX -->
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="num">2</span> Sandbox interactivo: el hotel</h2>
+
+    <div class="chips" id="chips" role="group" aria-label="Elementos rápidos"></div>
+
+    <div class="element-head">
+      <div class="symbol" id="elSymbol">Na</div>
+      <div class="who">
+        <div class="name"><span id="elName">Sodio</span> · <span class="small">[cuántos huéspedes hay en total] (Z) = <span id="elZ">11</span></span></div>
+        <div class="config" id="elConfig"></div>
+        <div class="stat-row">
+          <div class="stat">En el piso de afuera: <b id="elOuter">1</b></div>
+          <div class="stat">Piso de afuera: <b id="elOuterN">n = 3</b></div>
+          <div class="stat" id="elMood"></div>
+        </div>
+        <div class="exc" id="excNote" role="status"></div>
+      </div>
+    </div>
+
+    <div class="hotel" id="hotel" aria-label="Hotel de electrones, pisos 4 a 1"></div>
+    <p class="hotel-note">Cada cuarto = [espacio donde puede vivir un huésped] (orbital), con 1 cama de 2 lugares. ↑ y ↓ = [hacia dónde gira el huésped] (espín): los 2 de una cama siempre giran al revés. En cuartos iguales, cada quien duerme solo primero y comparte cama hasta que no queda cuarto vacío.</p>
+
+    <div class="order-strip" id="orderStrip" aria-label="Orden de llenado"></div>
+
+    <div class="controls">
+      <div class="ctl">
+        <label for="rngZ">Añadir huéspedes en total <span class="small">(Número atómico Z)</span></label>
+        <div>Valor: <span class="val" id="valZ">11</span></div>
+        <input type="range" id="rngZ" min="1" max="36" step="1" value="11" />
+        <div class="scale"><span>1 · H</span><span>36 · Kr</span></div>
+      </div>
+      <div class="ctl">
+        <label for="rngN">Subir o bajar de piso a mirar <span class="small">(Número cuántico principal n)</span></label>
+        <div>Valor: <span class="val" id="valN">Piso 3</span></div>
+        <input type="range" id="rngN" min="1" max="4" step="1" value="3" />
+        <div class="scale"><span>Piso 1</span><span>Piso 4</span></div>
+      </div>
+      <div class="ctl">
+        <label for="rngL">Cambiar la forma del cuarto a mirar <span class="small">(Número cuántico azimutal l)</span></label>
+        <div>Valor: <span class="val" id="valL">s (l = 0)</span></div>
+        <input type="range" id="rngL" min="0" max="3" step="1" value="0" />
+        <div class="scale"><span>s</span><span>p</span><span>d</span><span>f</span></div>
+      </div>
+    </div>
+
+    <div class="inspector" id="inspector"></div>
+
+    <h3>El último huésped que entró: sus 4 números</h3>
+    <div class="qn-grid">
+      <div class="qn"><div class="qn-val" id="qnN">3</div><div class="qn-what"><b>n</b> · [piso donde quedó] (número cuántico principal)</div></div>
+      <div class="qn"><div class="qn-val" id="qnL">0 · s</div><div class="qn-what"><b>l</b> · [forma del cuarto donde quedó] (número cuántico azimutal)</div></div>
+      <div class="qn"><div class="qn-val" id="qnMl">0</div><div class="qn-what"><b>m<sub>l</sub></b> · [hacia dónde apunta la nube: cuál orientación de esa forma] (número cuántico magnético)</div></div>
+      <div class="qn"><div class="qn-val" id="qnMs">+½</div><div class="qn-what"><b>m<sub>s</sub></b> · [hacia dónde gira: ↑ es +½, ↓ es −½] (número cuántico de espín)</div></div>
+    </div>
+
+    <div class="ml-box">
+      <h3>m<sub>l</sub> de otra forma: ¿hacia dónde apunta la nube?</h3>
+      <p>La forma del cuarto (l) te dice cómo es la nube. m<sub>l</sub> dice <b>hacia dónde apunta esa nube en el espacio</b>: [hacia dónde apunta la nube] (orientación).</p>
+      <p>Cambiar m<sub>l</sub> no cambia ni el piso ni la forma: la misma nube solo <b>gira</b> y apunta a otra dirección.</p>
+
+      <svg class="p-diagram" viewBox="0 0 360 196" role="img" aria-label="Los tres orbitales p como cacahuates que apuntan en los ejes x, y y z">
+        <!-- px : izquierda-derecha -->
+        <line class="axis" x1="8" y1="82" x2="112" y2="82" />
+        <ellipse class="lobe" cx="36" cy="82" rx="21" ry="13" />
+        <ellipse class="lobe" cx="84" cy="82" rx="21" ry="13" />
+        <circle class="nuc" cx="60" cy="82" r="4" />
+        <text x="60" y="128" text-anchor="middle" font-size="13" font-weight="700">eje x</text>
+        <text x="60" y="148" text-anchor="middle" font-size="12">izquierda–derecha</text>
+        <text x="60" y="168" text-anchor="middle" font-size="12" font-weight="700">m<tspan baseline-shift="sub" font-size="9">l</tspan> = −1</text>
+        <!-- py : frente-atras (diagonal) -->
+        <g transform="rotate(-32 180 82)">
+          <line class="axis" x1="128" y1="82" x2="232" y2="82" />
+          <ellipse class="lobe2" cx="156" cy="82" rx="21" ry="13" />
+          <ellipse class="lobe2" cx="204" cy="82" rx="21" ry="13" />
+        </g>
+        <circle class="nuc" cx="180" cy="82" r="4" />
+        <text x="180" y="128" text-anchor="middle" font-size="13" font-weight="700">eje y</text>
+        <text x="180" y="148" text-anchor="middle" font-size="12">frente–atrás</text>
+        <text x="180" y="168" text-anchor="middle" font-size="12" font-weight="700">m<tspan baseline-shift="sub" font-size="9">l</tspan> = 0</text>
+        <!-- pz : arriba-abajo -->
+        <line class="axis" x1="300" y1="8" x2="300" y2="124" />
+        <ellipse class="lobe" cx="300" cy="47" rx="13" ry="21" />
+        <ellipse class="lobe" cx="300" cy="103" rx="13" ry="21" />
+        <circle class="nuc" cx="300" cy="75" r="4" />
+        <text x="300" y="128" text-anchor="middle" font-size="13" font-weight="700">eje z</text>
+        <text x="300" y="148" text-anchor="middle" font-size="12">arriba–abajo</text>
+        <text x="300" y="168" text-anchor="middle" font-size="12" font-weight="700">m<tspan baseline-shift="sub" font-size="9">l</tspan> = +1</text>
+      </svg>
+
+      <div class="ml-grid">
+        <div class="ml-card"><b>s (l = 0):</b> una pelota redonda. Una pelota no apunta a ningún lado: solo hay 1 orientación, <b>m<sub>l</sub> = 0</b>. Por eso s tiene 1 solo cuarto.</div>
+        <div class="ml-card"><b>p (l = 1):</b> un cacahuate de 2 bolas. El mismo cacahuate puede apuntar en 3 direcciones: x, y, z. Son 3 orientaciones, <b>m<sub>l</sub> = −1, 0, +1</b>. Por eso p tiene 3 cuartos.</div>
+        <div class="ml-card"><b>d (l = 2):</b> la nube puede apuntar de 5 maneras distintas. Son 5 orientaciones, <b>m<sub>l</sub> = −2, −1, 0, +1, +2</b>. Por eso d tiene 5 cuartos.</div>
+      </div>
+      <p style="margin-top:10px"><b>Regla corta:</b> m<sub>l</sub> va de −l a +l. Contar las orientaciones posibles te da cuántos cuartos hay de esa forma.</p>
+    </div>
+
+    <div class="regla">
+      <b>Regla de dedo</b>
+      <p id="reglaText">Al aumentar los huéspedes en total, se ocupa el siguiente cuarto libre en el orden de llenado porque los cuartos de menor energía se llenan primero.</p>
+    </div>
+
+    <div class="reto">
+      <div class="reto-head">
+        <div><b>Reto rápido</b> <span class="progress" id="retoProgress">0 de 9 logrados</span></div>
+        <button class="btn" id="btnReto" type="button">Reto rápido</button>
+      </div>
+      <p class="reto-text" id="retoText">Pulsa el botón y arma con el deslizador de huéspedes (Z) lo que te pida. Se verifica solo.</p>
+      <p class="reto-status wait" id="retoStatus"></p>
+    </div>
+
+    <div class="limit"><b>Alcance de esta página:</b> hasta Z = 36 (kriptón), con el 3d desbloqueado. Ojo: el 4s se llena <b>antes</b> que el 3d, y el 4p va después del 3d. Dos excepciones: Cr (Z = 24) queda 4s¹ 3d⁵ y Cu (Z = 29) queda 4s¹ 3d¹⁰, porque medio lleno y lleno aguantan mejor.</div>
+  </section>
+
+  <!-- 3. RECETA -->
+  <section aria-labelledby="s3">
+    <h2 id="s3"><span class="num">3</span> La receta de lápiz (para examen)</h2>
+    <p>Para escribir a mano la [reparto de huéspedes por pisos y cuartos] (configuración electrónica) de un átomo neutro con Z hasta 36:</p>
+    <ol class="steps">
+      <li><b>Paso 1:</b> Cuenta los huéspedes: en un átomo neutro, [huéspedes] (electrones) = [huéspedes + del centro] (protones) = Z.</li>
+      <li><b>Paso 2:</b> Llena en este orden, sin saltarte ninguno: <b>1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p</b>. Ojo: el 4s entra <i>antes</i> que el 3d, aunque sea de un piso más alto.</li>
+      <li><b>Paso 3:</b> Respeta el máximo de cada tipo de cuarto:
+        <div class="maxima"><span>s = 2</span><span>p = 6</span><span>d = 10</span><span>f = 14</span></div>
+        Esos máximos salen de los cuartos: s tiene 1 cuarto, p tiene 3, d tiene 5, f tiene 7, y cada cuarto aguanta 2.</li>
+      <li><b>Paso 4:</b> En cuartos iguales, reparte primero uno solo por cuarto (todos girando ↑) y empareja después, el segundo girando ↓: [dos en un cuarto nunca giran igual] (exclusión de Pauli) y [primero solos, luego compartir] (regla de Hund).</li>
+      <li><b>Paso 5:</b> Al terminar, suma los numeritos de arriba de cada subnivel. La suma tiene que dar exactamente Z. Si no da, te comiste o te sobró un huésped.</li>
+      <li><b>Paso 6:</b> Lee los de la capa de afuera: suma solo los del piso (n) más alto que tenga huéspedes. Esos son los que luego deciden el enlace.</li>
+      <li><b>Paso 7:</b> Revisa las dos excepciones antes de entregar: <b>Cr (Z = 24)</b> queda <b>4s¹ 3d⁵</b> y no 4s² 3d⁴, y <b>Cu (Z = 29)</b> queda <b>4s¹ 3d¹⁰</b> y no 4s² 3d⁹. En los dos, un huésped del 4s se pasa al 3d porque medio lleno y lleno aguantan mejor.</li>
+    </ol>
+
+    <div class="example">
+      <b>Ejemplo resuelto del profe: el sodio, Na</b>
+      <p>Dato: Z = 11. O sea, hay que repartir <b>11 huéspedes</b> (electrones = protones, porque el átomo es neutro).</p>
+      <p><b>Paso A:</b> 1s aguanta 2. Entran 2, quedan 11 − 2 = 9. → <b>1s²</b></p>
+      <p><b>Paso B:</b> 2s aguanta 2. Entran 2, quedan 9 − 2 = 7. → <b>2s²</b></p>
+      <p><b>Paso C:</b> 2p aguanta 6. Entran 6, quedan 7 − 6 = 1. → <b>2p⁶</b></p>
+      <p><b>Paso D:</b> 3s aguanta 2, pero solo queda 1. Entra 1, quedan 1 − 1 = 0. → <b>3s¹</b></p>
+      <p><b>Paso E:</b> Junta todo en orden:</p>
+      <div class="calc">Na: 1s² 2s² 2p⁶ 3s¹</div>
+      <p><b>Paso F:</b> Comprueba con la suma de los numeritos de arriba:</p>
+      <div class="calc">2 + 2 + 6 + 1 = 11 = Z ✓</div>
+      <p><b>Paso G:</b> Capa de afuera = piso más alto con huéspedes = piso 3, con solo el 3s¹: <b>1 electrón en la capa de afuera</b>. Su último huésped quedó en n = 3, l = 0, m<sub>l</sub> = 0, m<sub>s</sub> = +½.</p>
+    </div>
+
+    <div class="example">
+      <b>Segundo ejemplo resuelto: el zinc, Zn</b>
+      <p>Dato: Z = 30. O sea, hay que repartir <b>30 huéspedes</b> (electrones = protones, porque el átomo es neutro).</p>
+      <p><b>Paso A:</b> 1s aguanta 2. Entran 2, quedan 30 − 2 = 28. → <b>1s²</b></p>
+      <p><b>Paso B:</b> 2s aguanta 2. Entran 2, quedan 28 − 2 = 26. → <b>2s²</b></p>
+      <p><b>Paso C:</b> 2p aguanta 6. Entran 6, quedan 26 − 6 = 20. → <b>2p⁶</b></p>
+      <p><b>Paso D:</b> 3s aguanta 2. Entran 2, quedan 20 − 2 = 18. → <b>3s²</b></p>
+      <p><b>Paso E:</b> 3p aguanta 6. Entran 6, quedan 18 − 6 = 12. → <b>3p⁶</b></p>
+      <p><b>Paso F:</b> 4s aguanta 2 y entra <i>antes</i> que el 3d. Entran 2, quedan 12 − 2 = 10. → <b>4s²</b></p>
+      <p><b>Paso G:</b> 3d aguanta 10. Entran los 10 que quedan, quedan 10 − 10 = 0. → <b>3d¹⁰</b></p>
+      <p><b>Paso H:</b> Junta todo en el orden en que se llenó:</p>
+      <div class="calc">Zn: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰</div>
+      <p><b>Paso I:</b> Comprueba con la suma de los numeritos de arriba:</p>
+      <div class="calc">2 + 2 + 6 + 2 + 6 + 2 + 10 = 30 = Z ✓</div>
+      <p><b>Paso J:</b> Capa de afuera = piso más alto con huéspedes = piso 4, con solo el 4s²: <b>2 electrones en la capa de afuera</b>. El 3d quedó lleno (10), pero vive en el piso 3, por dentro. Su último huésped quedó en n = 3, l = 2, m<sub>l</sub> = +2, m<sub>s</sub> = −½.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ELEMENTS = ["","Hidrógeno","Helio","Litio","Berilio","Boro","Carbono","Nitrógeno","Oxígeno","Flúor","Neón","Sodio","Magnesio","Aluminio","Silicio","Fósforo","Azufre","Cloro","Argón","Potasio","Calcio","Escandio","Titanio","Vanadio","Cromo","Manganeso","Hierro","Cobalto","Níquel","Cobre","Zinc","Galio","Germanio","Arsénico","Selenio","Bromo","Kriptón"];
+  var SYMBOLS  = ["","H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca","Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ga","Ge","As","Se","Br","Kr"];
+  var LNAME = ["s","p","d","f"];
+  var ORDER = [
+    {n:1,l:0},{n:2,l:0},{n:2,l:1},{n:3,l:0},{n:3,l:1},{n:4,l:0},{n:3,l:2},{n:4,l:1}
+  ];
+  function orbitalsFor(l){ return 2*l+1; }
+  function capFor(l){ return 2*orbitalsFor(l); }
+  // Effective capacity of a sublevel for a given Z: Cr (24) and Cu (29)
+  // keep only 1 electron in 4s; the other one moves to 3d.
+  function capEff(Z,s){
+    if ((Z===24||Z===29) && s.n===4 && s.l===0) return 1;
+    return capFor(s.l);
+  }
+  function key(n,l){ return n+","+l; }
+
+  // Build the electron placement for a given Z.
+  // Returns: counts per sublevel, orbitals detail, outer info, last electron quantum numbers.
+  function buildState(Z){
+    var counts = {};       // key -> electrons in sublevel
+    var orbs = {};         // key -> array of [up,down] booleans per orbital
+    var remaining = Z, last = null;
+    for (var i=0;i<ORDER.length && remaining>0;i++){
+      var s = ORDER[i], k = key(s.n,s.l);
+      var take = Math.min(capEff(Z,s), remaining);
+      counts[k]=take;
+      var arr=[];
+      var norb = orbitalsFor(s.l);
+      for (var o=0;o<norb;o++) arr.push([false,false]);
+      // Hund: one up in each orbital first (ml from -l to +l), then pair with down.
+      var placed=0, idx;
+      for (idx=0; idx<norb && placed<take; idx++){ arr[idx][0]=true; placed++; last={n:s.n,l:s.l,ml:-s.l+idx,ms:"+½"}; }
+      for (idx=0; idx<norb && placed<take; idx++){ arr[idx][1]=true; placed++; last={n:s.n,l:s.l,ml:-s.l+idx,ms:"−½"}; }
+      orbs[k]=arr;
+      remaining-=take;
+    }
+    // Outer shell: highest n with electrons
+    var outerN=0, outerCount=0;
+    for (var k2 in counts){
+      var parts=k2.split(","), nn=parseInt(parts[0],10);
+      if (nn>outerN){ outerN=nn; outerCount=counts[k2]; }
+      else if (nn===outerN){ outerCount+=counts[k2]; }
+    }
+    return {counts:counts, orbs:orbs, outerN:outerN, outerCount:outerCount, last:last};
+  }
+
+  function configHTML(Z, state){
+    var parts=[];
+    for (var i=0;i<ORDER.length;i++){
+      var s=ORDER[i], c=state.counts[key(s.n,s.l)]||0;
+      if (c>0) parts.push(s.n+LNAME[s.l]+"<sup>"+c+"</sup>");
+    }
+    return parts.join(" ");
+  }
+
+  var state = { Z:11, n:3, l:0, lastAction:"z" };
+  var els = {};
+  ["chips","elSymbol","elName","elZ","elConfig","elOuter","elOuterN","elMood","excNote","hotel","orderStrip",
+   "rngZ","rngN","rngL","valZ","valN","valL","inspector","qnN","qnL","qnMl","qnMs","reglaText",
+   "btnReto","retoText","retoStatus","retoProgress"].forEach(function(id){ els[id]=document.getElementById(id); });
+
+  // Chips
+  var CHIPZ = [1,6,8,11,17,20,21,30,31,36];
+  CHIPZ.forEach(function(z){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.dataset.z=z;
+    b.innerHTML = SYMBOLS[z]+" <small>"+ELEMENTS[z]+" · Z="+z+"</small>";
+    b.addEventListener("click",function(){
+      state.Z=z; state.lastAction="z"; els.rngZ.value=z; render();
+    });
+    els.chips.appendChild(b);
+  });
+
+  // Hotel: floors 4..1, sublevels valid for that n (l < n)
+  function renderHotel(st){
+    var html="";
+    for (var n=4;n>=1;n--){
+      html += '<div class="floor'+(state.n===n?' sel':'')+'">';
+      html += '<div class="floor-label">Piso '+n+'<span>n = '+n+'</span></div>';
+      html += '<div class="rooms">';
+      for (var l=0;l<n;l++){
+        var k=key(n,l), c=st.counts[k]||0;
+        var inspected = (state.n===n && state.l===l);
+        html += '<div class="subgroup'+(inspected?' inspected':'')+'">';
+        html += '<div class="subname"><b>'+n+LNAME[l]+'</b> · '+orbitalsFor(l)+' cuarto'+(orbitalsFor(l)>1?'s':'')+'</div>';
+        html += '<div class="orbs">';
+        var arr = st.orbs[k];
+        for (var o=0;o<orbitalsFor(l);o++){
+          var up = arr && arr[o][0], down = arr && arr[o][1];
+          html += '<div class="orb" title="'+n+LNAME[l]+' cuarto '+(o+1)+'">';
+          html += '<span class="bed '+(up?'up':'empty')+'">'+(up?'↑':'·')+'</span>';
+          html += '<span class="bed '+(down?'down':'empty')+'">'+(down?'↓':'·')+'</span>';
+          html += '</div>';
+        }
+        html += '</div></div>';
+      }
+      html += '</div></div>';
+    }
+    els.hotel.innerHTML = html;
+  }
+
+  function renderOrder(st){
+    // find current (partially filled) sublevel index
+    var html='<span><b>Orden de llenado:</b></span>';
+    var cum=0, nowIdx=-1;
+    for (var i=0;i<ORDER.length;i++){
+      var c=st.counts[key(ORDER[i].n,ORDER[i].l)]||0;
+      cum+=c;
+      if (c>0 && c<capEff(state.Z,ORDER[i])) nowIdx=i;
+    }
+    if (nowIdx===-1 && cum<36){
+      // next empty sublevel is "now"
+      for (var j=0;j<ORDER.length;j++){ if (!(st.counts[key(ORDER[j].n,ORDER[j].l)]>0)){ nowIdx=j; break; } }
+    }
+    for (var i2=0;i2<ORDER.length;i2++){
+      var s=ORDER[i2], cc=st.counts[key(s.n,s.l)]||0;
+      var cls = cc>=capEff(state.Z,s) ? "done" : (i2===nowIdx ? "now" : "");
+      html += '<span class="step '+cls+'">'+s.n+LNAME[s.l]+'</span>';
+      if (i2<ORDER.length-1) html += '<span class="arr">→</span>';
+    }
+    els.orderStrip.innerHTML = html;
+  }
+
+  function renderInspector(st){
+    var n=state.n, l=state.l;
+    if (l>=n){
+      els.inspector.innerHTML = "<b>Piso "+n+", forma "+LNAME[l]+":</b> ese cuarto no existe en este piso. En el piso n solo hay formas con l menor que n: el piso 1 solo tiene s, el 2 tiene s y p, el 3 suma d y el 4 suma f.";
+      return;
+    }
+    var c = st.counts[key(n,l)]||0;
+    els.inspector.innerHTML = "<b>Piso "+n+", forma "+LNAME[l]+" ("+n+LNAME[l]+"):</b> tiene "+orbitalsFor(l)+" cuarto"+(orbitalsFor(l)>1?"s":"")+
+      ", aguanta hasta "+capFor(l)+" huéspedes y en este átomo hay <b>"+c+"</b>."+
+      (n===3&&l===2 ? " Ojo con el orden: el 3d se llena después del 4s, no antes." : "")+
+      (n===4&&l>=2 ? " En esta página queda vacío: hasta Z = 36 solo se alcanzan a llenar el 4s y el 4p del piso 4." : "");
+  }
+
+  var REGLAS = {
+    zUp:"Al aumentar los huéspedes en total, se ocupa el siguiente cuarto libre en el orden 1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p porque los cuartos de menor energía se llenan primero.",
+    zDown:"Al quitar huéspedes en total, se vacía el último cuarto que se llenó porque ese huésped era el de mayor energía de los que entraron.",
+    n:"Al cambiar el piso a mirar, ves cuartos más lejos del centro y con más energía porque el piso (n) marca qué tan lejos vive el huésped del núcleo.",
+    l:"Al cambiar la forma del cuarto a mirar, cambia cuántos cuartos hay de esa forma (s = 1, p = 3, d = 5, f = 7) porque la forma (l) fija cuántas orientaciones caben en el piso."
+  };
+  var prevZ = state.Z;
+
+  function renderRegla(){
+    var t;
+    if (state.lastAction==="n") t=REGLAS.n;
+    else if (state.lastAction==="l") t=REGLAS.l;
+    else t = state.Z>=prevZ ? REGLAS.zUp : REGLAS.zDown;
+    els.reglaText.textContent=t;
+    prevZ=state.Z;
+  }
+
+  /* ---------- Retos ---------- */
+  var RETOS = [
+    { text:"Arma el sodio: Na con Z = 11. Debe quedar 1s² 2s² 2p⁶ 3s¹.",
+      test:function(Z,st){ return Z===11; }, done:"¡Logrado! Na: 1s² 2s² 2p⁶ 3s¹, con 1 huésped en el piso de afuera." },
+    { text:"Arma el oxígeno: O con Z = 8. Debe quedar 1s² 2s² 2p⁴. Fíjate en el 2p: primero solos, luego se emparejan.",
+      test:function(Z,st){ return Z===8; }, done:"¡Logrado! O: 1s² 2s² 2p⁴. En el 2p van 3 solos (↑ ↑ ↑) y el 4.º comparte cama (↓)." },
+    { text:"Arma un gas noble con la capa de afuera llena con 8: el neón, Ne con Z = 10.",
+      test:function(Z,st){ return Z===10; }, done:"¡Logrado! Ne: capa de afuera (piso 2) llena con 8. Átomo tranquilo: [capa de afuera llena con 8] (regla del octeto)." },
+    { text:"Arma el calcio: Ca con Z = 20. Debe quedar 1s² 2s² 2p⁶ 3s² 3p⁶ 4s². Ojo: se llena 4s antes que 3d.",
+      test:function(Z,st){ return Z===20; }, done:"¡Logrado! Ca: el último cuarto llenado es el 4s, y el 3d todavía va vacío: se llena después del 4s." },
+    { text:"Encuentra cuántos quedan en la capa de afuera del cloro: pon el cloro, Cl con Z = 17, y léelo en la salida.",
+      test:function(Z,st){ return Z===17; }, done:"¡Logrado! Cl: en el piso de afuera (piso 3) quedan 7: 3s² + 3p⁵. Le falta 1 para llenar el octeto." },
+    { text:"Arma un átomo con un solo huésped en la capa de afuera. Vale cualquiera: H, Li, Na o K.",
+      test:function(Z,st){ return st.outerCount===1; }, done:"¡Logrado! Este átomo tiene exactamente 1 huésped en el piso de afuera, como el Na del profe." },
+    { text:"Arma el zinc: Zn con Z = 30. Debe quedar 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰, con el 3d lleno.",
+      test:function(Z,st){ return Z===30 && (st.counts["3,2"]||0)===10; }, done:"¡Logrado! Zn: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰. El 3d se llenó después del 4s y quedó lleno con 10." },
+    { text:"Arma el kriptón: Kr con Z = 36, el gas noble con la capa de afuera llena con 8.",
+      test:function(Z,st){ return Z===36 && st.outerCount===8; }, done:"¡Logrado! Kr: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶. Capa de afuera (piso 4) llena con 8: átomo tranquilo." },
+    { text:"Arma el cromo con su excepción: Cr con Z = 24. Debe quedar 4s¹ 3d⁵, no 4s² 3d⁴.",
+      test:function(Z,st){ return Z===24 && (st.counts["4,0"]||0)===1 && (st.counts["3,2"]||0)===5; }, done:"¡Logrado! Cr: …4s¹ 3d⁵. Un huésped del 4s se pasó al 3d y el 3d quedó medio lleno: medio lleno aguanta mejor." }
+  ];
+  var retoIdx=-1, retoDone={};
+  function retoCount(){ return Object.keys(retoDone).length; }
+  function checkReto(st){
+    if (retoIdx<0) return;
+    var r=RETOS[retoIdx];
+    if (retoDone[retoIdx]){
+      els.retoStatus.textContent="✔ "+r.done+" Pulsa «Reto rápido» para el siguiente.";
+      els.retoStatus.className="reto-status ok";
+    }
+    else if (r.test(state.Z, st)){
+      retoDone[retoIdx]=true;
+      els.retoStatus.textContent="✔ "+r.done;
+      els.retoStatus.className="reto-status ok";
+    } else {
+      els.retoStatus.textContent="Todavía no. Mueve el deslizador de huéspedes (Z) y mira el hotel.";
+      els.retoStatus.className="reto-status wait";
+    }
+    els.retoProgress.textContent = retoCount()+" de "+RETOS.length+" logrados";
+  }
+  els.btnReto.addEventListener("click",function(){
+    // next uncompleted challenge, cycling
+    var start=retoIdx;
+    for (var step=1; step<=RETOS.length; step++){
+      var cand=(start+step)%RETOS.length;
+      if (!retoDone[cand]){ retoIdx=cand; break; }
+      if (step===RETOS.length) retoIdx=cand;
+    }
+    if (retoCount()===RETOS.length){ retoDone={}; retoIdx=0; els.retoText.textContent="Ya lograste los "+RETOS.length+". Empezamos otra vuelta."; }
+    els.retoText.textContent="Reto "+(retoIdx+1)+" de "+RETOS.length+": "+RETOS[retoIdx].text;
+    render();
+  });
+
+  function render(){
+    var st=buildState(state.Z);
+    els.elSymbol.textContent=SYMBOLS[state.Z];
+    els.elName.textContent=ELEMENTS[state.Z];
+    els.elZ.textContent=state.Z;
+    els.elConfig.innerHTML=configHTML(state.Z, st);
+    if (state.Z===24){
+      els.excNote.innerHTML="<b>Excepción:</b> Cr queda <b>4s¹ 3d⁵</b> y no 4s² 3d⁴. Un huésped del 4s se pasa al 3d porque medio lleno aguanta mejor: el 3d queda con 5, uno solo por cuarto.";
+      els.excNote.className="exc show";
+    } else if (state.Z===29){
+      els.excNote.innerHTML="<b>Excepción:</b> Cu queda <b>4s¹ 3d¹⁰</b> y no 4s² 3d⁹. Un huésped del 4s se pasa al 3d porque lleno aguanta mejor: el 3d queda completo con 10.";
+      els.excNote.className="exc show";
+    } else {
+      els.excNote.innerHTML="";
+      els.excNote.className="exc";
+    }
+    els.elOuter.textContent=st.outerCount;
+    els.elOuterN.textContent="n = "+st.outerN;
+    els.elMood.innerHTML = st.outerCount===8 ? "Capa de afuera llena con 8: <b>tranquilo</b>" :
+      (state.Z===2 || state.Z===10 || state.Z===18) ? "Capa de afuera llena: <b>tranquilo</b>" :
+      "Capa de afuera sin llenar: <b>busca enlace</b>";
+    els.valZ.textContent=state.Z+" · "+SYMBOLS[state.Z];
+    els.valN.textContent="Piso "+state.n;
+    els.valL.textContent=LNAME[state.l]+" (l = "+state.l+")";
+    renderHotel(st);
+    renderOrder(st);
+    renderInspector(st);
+    if (st.last){
+      els.qnN.textContent=st.last.n;
+      els.qnL.textContent=st.last.l+" · "+LNAME[st.last.l];
+      els.qnMl.textContent=(st.last.ml>0?"+"+st.last.ml:""+st.last.ml);
+      els.qnMs.textContent=st.last.ms;
+    }
+    // chips highlight
+    var chips=els.chips.children;
+    for (var i=0;i<chips.length;i++){
+      chips[i].classList.toggle("on", parseInt(chips[i].dataset.z,10)===state.Z);
+    }
+    renderRegla();
+    checkReto(st);
+  }
+
+  els.rngZ.addEventListener("input",function(){ state.Z=parseInt(this.value,10); state.lastAction="z"; render(); });
+  els.rngN.addEventListener("input",function(){ state.n=parseInt(this.value,10); state.lastAction="n"; render(); });
+  els.rngL.addEventListener("input",function(){ state.l=parseInt(this.value,10); state.lastAction="l"; render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

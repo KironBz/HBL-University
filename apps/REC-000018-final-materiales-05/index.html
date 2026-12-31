@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Simulacro · Examen final · Práctico 05 · Plata y cobre</title>
+<style>
+  :root{
+    --bg:#edf1f4; --surface:#ffffff; --surface2:#f4f7f9; --ink:#15242f; --muted:#4d6373;
+    --line:#c9d6de; --blue:#0b5fa5; --blue-soft:#dcecf7; --orange:#d95d0f; --orange-soft:#fdeadb;
+    --green:#177245; --green-soft:#ddf2e6; --red:#b3261e; --red-soft:#fbe7e5;
+    --mono:'IBM Plex Mono',ui-monospace,monospace; --sans:'Libre Franklin',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d161d; --surface:#15242f; --surface2:#1a2d3b; --ink:#e9f2f7; --muted:#a7bfcc;
+      --line:#2e4757; --blue:#5db2f0; --blue-soft:#17384f; --orange:#ffa25e; --orange-soft:#452a12;
+      --green:#5fd598; --green-soft:#143626; --red:#ff8a80; --red-soft:#4a1d1a; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+  h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900;line-height:1.08;margin:6px 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:1.02rem;max-width:62ch;margin:0 0 18px}
+  .route{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 34px}
+  .route a{display:block;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--blue);
+    border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+  .route a.wild{border-top-color:var(--orange)}
+  .route b{display:block;font-size:1rem}
+  .route span{color:var(--muted);font-size:.86rem;font-family:var(--mono)}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px 26px;margin:0 0 30px}
+  section.wild{border:2px dashed var(--orange)}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+  .num{flex:0 0 auto;width:46px;height:46px;border-radius:10px;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.35rem}
+  .wild .num{background:var(--orange)}
+  .sec-head h2{margin:0;font-size:clamp(1.3rem,4vw,1.7rem);font-weight:900;line-height:1.15}
+  .tag{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:3px}
+  .enunciado{background:var(--surface2);border-left:5px solid var(--blue);border-radius:0 8px 8px 0;
+    padding:14px 16px;margin:14px 0;font-size:1rem}
+  .wild .enunciado{border-left-color:var(--orange)}
+  .enunciado p{margin:0 0 8px}.enunciado p:last-child{margin:0}
+  h3.blk{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
+    margin:24px 0 8px;font-weight:800}
+  .wild h3.blk{color:var(--orange)}
+  .ancla{display:flex;gap:12px;align-items:flex-start}
+  .ancla .obj{font-size:1.6rem;line-height:1.2}
+  .ancla p{margin:0;max-width:64ch}
+  .caja{background:var(--blue-soft);border-radius:8px;padding:10px 14px;font-family:var(--mono);
+    font-size:.92rem;margin-top:10px;line-height:1.7}
+  .wild .caja{background:var(--orange-soft)}
+  .formulas{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+  .formulas p{font-family:var(--mono);font-size:1rem;margin:6px 0;line-height:1.65}
+  .formulas .note{font-family:var(--sans);font-size:.88rem;color:var(--muted);white-space:normal}
+  ol.steps{margin:8px 0 0;padding-left:1.4rem}
+  ol.steps>li{margin:0 0 16px;padding-left:4px}
+  ol.steps>li::marker{font-weight:800;color:var(--blue)}
+  .wild ol.steps>li::marker{color:var(--orange)}
+  .calc{font-family:var(--mono);font-size:.94rem;background:var(--surface2);border-radius:8px;
+    padding:10px 14px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+  .result{background:var(--green-soft);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-top:14px}
+  .result b{font-family:var(--mono)}
+  .result p{margin:4px 0}
+  .dedo{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;font-size:.95rem}
+  .dedo b{color:var(--orange)}
+  .viz{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+  .viz canvas{width:100%;height:auto;display:block}
+  .viz svg.diagram{width:100%;height:auto;display:block}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .btnrow button{font-family:var(--sans);font-weight:700;font-size:.9rem;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-width:44px}
+  .btnrow button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .wild .btnrow button.on{background:var(--orange);border-color:var(--orange)}
+  .readout{font-family:var(--mono);font-size:.95rem;background:var(--surface);border:1px solid var(--line);
+    border-radius:8px;padding:10px 14px;margin-top:10px;line-height:1.8;overflow-wrap:anywhere}
+  .readout b{color:var(--blue)} .wild .readout b{color:var(--orange)}
+  input[type=range]{width:100%;accent-color:var(--blue);min-height:2.25rem}
+  .rangelab{font-family:var(--mono);font-size:.9rem;display:flex;justify-content:space-between;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.9rem;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:right}
+  th{background:var(--surface2);text-align:right}
+  td:first-child,th:first-child{text-align:left}
+  .pbar{display:flex;height:44px;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0 4px}
+  .pbar div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);
+    font-size:.8rem;font-weight:700;color:#fff;min-width:0;overflow:hidden;white-space:nowrap;padding:0 4px}
+  .pbar .segA{background:var(--blue)} .pbar .segB{background:var(--orange)}
+  .lever{font-family:var(--mono);font-size:.92rem;background:var(--surface);border:1px solid var(--line);
+    border-radius:8px;padding:10px 14px;line-height:1.9;overflow-wrap:anywhere}
+  .ok{color:var(--green);font-weight:700} .no{color:var(--red);font-weight:700}
+  .cheat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .cheat h2{margin:0 0 10px;font-size:1.25rem;font-weight:900}
+  .cheat li{margin-bottom:8px}
+  .warn{background:var(--orange-soft);border-radius:8px;padding:10px 14px;font-size:.95rem;margin-top:12px}
+  svg .region{fill:var(--blue);fill-opacity:.06}
+  svg .region.on{fill-opacity:.34}
+  svg .bnd{stroke:var(--muted);stroke-width:1.8;fill:none}
+  svg .lbl{font-family:var(--mono);font-size:14px;font-weight:700;fill:var(--ink)}
+  svg .lblsm{font-family:var(--mono);font-size:11.5px;fill:var(--muted)}
+  svg .overlay{display:none}
+  svg .overlay.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Simulacro · Examen final · Práctico 05 · Plata y cobre</h1>
+  <p class="sub">El segundo juego de P2: <b>ningún ejercicio se repite</b> con los del sábado. Mismos 4 métodos,
+  otros datos y otros metales. Las secciones 1 y 2 salen del <b>archivo de Diagramas de fases del profesor</b> (Ej. 4, 6 y 7);
+  el Hall-Petch es de <b>latón α</b>, como el que salió en tu reposición; el K_Ic trae datos nuevos y hoy el ganador cambia.
+  Cada sección: pregunta + visualización, ancla física corta, fórmulas generales y desarrollo paso a paso.</p>
+
+  <nav class="route">
+    <a href="#s1"><b>1 · Diagrama Ag-Cu</b><span>isoterma a 800 °C · 20 min</span></a>
+    <a href="#s2"><b>2 · Palanca al revés</b><span>te dan los %, tú das el %C · 15 min</span></a>
+    <a href="#s3"><b>3 · Hall-Petch latón</b><span>d directo, sin ASTM · 15 min</span></a>
+    <a href="#s4" class="wild"><b>4 · K_Ic ⚠ comodín</b><span>hoy NO gana el acero · solo formulazo</span></a>
+  </nav>
+
+  <!-- ============ SECCIÓN 1 · DIAGRAMA Ag-Cu ============ -->
+  <section id="s1">
+    <div class="sec-head">
+      <div class="num">1</div>
+      <div>
+        <h2>El mismo mapa, otros metales: el diagrama Ag-Cu</h2>
+        <div class="tag">Archivo de Diagramas del profesor · Ej. 4 — aleación 85 %Ag – 15 %Cu a 800 °C</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p>De la aleación <b>85 % Ag – 15 % Cu</b> a <b>800 °C</b>, usando el diagrama de equilibrio Ag-Cu:</p>
+      <p>Indique las <b>fases presentes</b> y determine las <b>cantidades relativas (fracciones de masa)</b> de las fases presentes.</p>
+    </div>
+
+    <h3 class="blk">Visualización — toca cada zona del mapa</h3>
+    <div class="viz">
+      <svg class="diagram" id="agSvg" viewBox="0 0 640 470" role="img" aria-label="Diagrama de fases Ag-Cu eutéctico con solubilidad parcial">
+        <polygon class="region" data-r="L"    points="60,30 600,30 600,194 448,352 60,86"/>
+        <polygon class="region" data-r="Lb"   points="60,86 448,352 103,352"/>
+        <polygon class="region" data-r="La"   points="448,352 600,194 552,352"/>
+        <polygon class="region" data-r="beta" points="60,86 103,352 82,412 60,412"/>
+        <polygon class="region" data-r="alfa" points="600,194 552,352 578,412 600,412"/>
+        <polygon class="region" data-r="ab"   points="103,352 552,352 578,412 82,412"/>
+        <polyline class="bnd" points="60,86 448,352 600,194"/>
+        <polyline class="bnd" points="60,86 103,352"/>
+        <polyline class="bnd" points="600,194 552,352"/>
+        <line class="bnd" x1="103" y1="352" x2="552" y2="352"/>
+        <polyline class="bnd" points="103,352 82,412"/>
+        <polyline class="bnd" points="552,352 578,412"/>
+        <line class="bnd" x1="60" y1="30" x2="60" y2="420"/>
+        <line class="bnd" x1="60" y1="420" x2="600" y2="420"/>
+        <text class="lbl" x="320" y="70">L</text>
+        <text class="lbl" x="168" y="238">L+β</text>
+        <text class="lbl" x="512" y="238">L+α</text>
+        <text class="lbl" x="66" y="330">β</text>
+        <text class="lbl" x="580" y="330">α</text>
+        <text class="lbl" x="306" y="392">α+β</text>
+        <circle cx="448" cy="352" r="5" fill="var(--orange)"/>
+        <text class="lblsm" x="282" y="340">E · 71.9 %Ag · 779 °C</text>
+        <text class="lblsm" x="66" y="76">Cu · 1085 °C</text>
+        <text class="lblsm" x="516" y="184">Ag · 961 °C</text>
+        <text class="lblsm" x="66" y="440">0 %Ag (Cu puro)</text>
+        <text class="lblsm" x="486" y="440">% en peso de Ag →</text>
+        <text class="lblsm" x="0" y="0" text-anchor="middle" transform="translate(18,230) rotate(-90)">Temperatura (°C)</text>
+        <g class="overlay" id="ovAg">
+          <line x1="481" y1="333" x2="562" y2="333" stroke="var(--orange)" stroke-width="3"/>
+          <circle cx="481" cy="333" r="5" fill="var(--orange)"/>
+          <circle cx="519" cy="333" r="6" fill="var(--ink)"/>
+          <circle cx="562" cy="333" r="5" fill="var(--orange)"/>
+          <text class="lblsm" x="428" y="318">C_L = 78 %Ag</text>
+          <text class="lblsm" x="492" y="358">C₀ = 85 %Ag</text>
+          <text class="lblsm" x="520" y="318">C_α = 93 %Ag</text>
+          <text class="lblsm" x="330" y="328">isoterma a 800 °C →</text>
+        </g>
+      </svg>
+      <div class="btnrow" id="agBtns">
+        <button data-r="L">Zona L</button>
+        <button data-r="Lb">Zona L+β</button>
+        <button data-r="La" class="on">Zona L+α</button>
+        <button data-r="beta">Zona β</button>
+        <button data-r="ab">Zona α+β</button>
+        <button data-r="alfa">Zona α</button>
+        <button data-ov="ovAg">Isoterma 800 °C</button>
+      </div>
+      <div class="readout" id="agOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real</h3>
+    <div class="ancla">
+      <div class="obj">🗺️</div>
+      <p>El mismo <b>mapa de climas</b> del sábado, pero de otro país: Ag-Cu es la aleación de la <b>soldadura fuerte</b>
+      (la que une tuberías de cobre). Cambian los metales, las temperaturas y dónde cae el eutéctico (71.9 %Ag, 779 °C);
+      el procedimiento de lectura es idéntico: ubica el punto, lee la zona, isoterma, palanca.</p>
+    </div>
+    <div class="caja">ENTRADA: C₀ = 85 %Ag + T = 800 °C → ubica el punto → SALIDA: fases L + α; la isoterma da C_L y C_α; la palanca da los %</div>
+
+    <h3 class="blk">Fórmulas generales</h3>
+    <div class="formulas">
+      <p>Regla de fases de Gibbs (presión constante): F = C − P + 1</p>
+      <p>Isoterma: línea horizontal a la T pedida; donde corta las fronteras, ahí están las composiciones de cada fase</p>
+      <p>Palanca: W_fase = brazo opuesto / brazo total (sobre esa misma isoterma)</p>
+      <p class="note">Ojo con el eje: aquí x es % de Ag, no de Cu. El 85 %Ag – 15 %Cu es UN solo punto: x = 85. Leer el eje equivocado es el error clásico de este ejercicio.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>Identifica el diagrama.</b> Ag-Cu: eutéctico con solubilidad parcial en estado sólido.
+        α = solución sólida de Cu en Ag (lado rico en Ag); β = solución sólida de Ag en Cu (lado rico en Cu).
+        <div class="calc">Eutéctico E: 71.9 %Ag a 779 °C · Ag puro funde a 961 °C · Cu puro a 1085 °C</div>
+      </li>
+      <li><b>Ubica el punto.</b> C₀ = 85 %Ag y T = 800 °C. Como 800 &gt; 779 (estás ARRIBA del eutéctico) y 85 está
+        a la derecha de 71.9, el punto cae en la zona <b>L + α</b>: hay líquido y sólido α conviviendo.
+        <div class="calc">Fases presentes: L + α (2 fases)</div>
+      </li>
+      <li><b>Traza la isoterma a 800 °C.</b> La horizontal corta el liquidus del lado de la plata y el solidus de α:
+        <div class="calc">C_L = 78 %Ag (el líquido es más pobre en Ag que tu aleación)
+C_α = 93 %Ag (el sólido α es más rico en Ag)</div>
+      </li>
+      <li><b>Palanca con C₀ = 85.</b> El % de cada fase usa el brazo del lado contrario:
+        <div class="calc">WL  = (C_α − C₀)/(C_α − C_L) = (93 − 85)/(93 − 78) = 8/15 = 53.3 %
+Wα  = (C₀ − C_L)/(C_α − C_L) = (85 − 78)/(93 − 78) = 7/15 = 46.7 %</div>
+      </li>
+      <li><b>Chequeo de dedo:</b> C₀ = 85 está un poco más cerca de C_L = 78 que de C_α = 93… no: distancias 7 y 8,
+        casi al centro, por eso los % salen casi mitad y mitad, con un poco más de líquido. ✓
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>Fases presentes: L + α</b></p>
+      <p><b>C_L = 78 %Ag · C_α = 93 %Ag → W_L = 53.3 % · W_α = 46.7 %</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> el método no cambia con los metales: punto → zona → isoterma → palanca. Lo único nuevo aquí es el eje en %Ag: antes de calcular, subraya en el enunciado qué metal manda en el eje x.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 2 · PALANCA AL REVÉS ============ -->
+  <section id="s2">
+    <div class="sec-head">
+      <div class="num">2</div>
+      <div>
+        <h2>La palanca al revés: te dan los % y tú entregas el %C</h2>
+        <div class="tag">Archivo de Diagramas del profesor · Ej. 7 (fases) y Ej. 6 (microconstituyentes)</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p><b>Ej. 7:</b> Las fracciones másicas de la <b>ferrita</b> y de la <b>cementita</b> de un acero al carbono son
+      <b>0.91 y 0.09</b> respectivamente (91 % y 9 %). Justifique si se trata de un acero <b>hipo</b> o <b>hipereutectoide</b>.</p>
+      <p><b>Ej. 6:</b> La microestructura de un acero al carbono consta de <b>perlita</b> y de <b>ferrita proeutectoide</b>;
+      las fracciones másicas de estos dos constituyentes son <b>0.174 y 0.826</b>, respectivamente.
+      Determine la <b>concentración de carbono</b> de esta aleación.</p>
+    </div>
+
+    <h3 class="blk">Visualización — cambia el problema, cambia la incógnita</h3>
+    <div class="viz">
+      <div class="btnrow" id="levBtns">
+        <button data-l="fases" class="on">Ej. 7 · FASES dadas (α 91 % / Fe₃C 9 %)</button>
+        <button data-l="micro">Ej. 6 · MICRO dados (α pro 82.6 % / perlita 17.4 %)</button>
+      </div>
+      <div class="pbar" id="levBar">
+        <div class="segA" id="levSegA"></div>
+        <div class="segB" id="levSegB"></div>
+      </div>
+      <div class="lever" id="levOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real</h3>
+    <div class="ancla">
+      <div class="obj">⚖️</div>
+      <p>La misma <b>balanza</b> del sábado, pero ahora te enseñan <b>cómo quedó repartido el peso</b> y te preguntan
+      <b>dónde estaba el punto de apoyo</b>. La palanca al revés no es otra fórmula: C₀ es simplemente el
+      <b>promedio pesado</b> de las composiciones de los extremos, pesado por los % que te dieron.</p>
+    </div>
+    <div class="caja">ENTRADA: los % de cada fase o microconstituyente → VARIABLE: qué par de extremos usas → SALIDA: C₀ = promedio pesado → comparas con 0.77 para decir hipo o hiper</div>
+
+    <h3 class="blk">Fórmulas generales</h3>
+    <div class="formulas">
+      <p>Palanca al revés: C₀ = W₁·C₁ + W₂·C₂ (promedio pesado de los extremos)</p>
+      <p>O despejada: si te dan W de un microconstituyente, C₀ = C_izq + W_der · (C_der − C_izq)</p>
+      <p>Datos del Fe-Fe₃C: Cα = 0.022 %C · Cγ eutectoide = 0.77 %C · C_Fe₃C = 6.67 %C</p>
+      <p class="note">La regla de extremos NO cambia: si los datos son FASES, los extremos son 0.022 y 6.67; si son MICROCONSTITUYENTES, son 0.022 y 0.77. Lo que cambia es solo la dirección del cálculo.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>Ej. 7 — decide los extremos.</b> Los datos son <b>fases</b> (ferrita y cementita puras como fases),
+        así que los extremos son Cα = 0.022 y C_Fe₃C = 6.67. Promedio pesado:
+        <div class="calc">C₀ = 0.91 × 0.022 + 0.09 × 6.67
+   = 0.020 + 0.600
+   = 0.62 %C</div>
+      </li>
+      <li><b>Ej. 7 — el veredicto.</b> Comparas contra el eutectoide:
+        <div class="calc">0.62 %C &lt; 0.77 %C → acero HIPOEUTECTOIDE
+(además cuadra: un hipoeutectoide es casi todo ferrita, y aquí la ferrita es el 91 %)</div>
+      </li>
+      <li><b>Ej. 6 — decide los extremos.</b> Los datos son <b>microconstituyentes</b> (perlita y ferrita proeutectoide),
+        así que los extremos son Cα = 0.022 y la γ eutectoide que se volvió perlita: 0.77.
+        La perlita es la fase "derecha": W_perlita = (C₀ − 0.022)/(0.77 − 0.022) = 0.174. Despejas C₀:
+        <div class="calc">C₀ = 0.022 + 0.174 × (0.77 − 0.022)
+   = 0.022 + 0.174 × 0.748
+   = 0.022 + 0.130
+   = 0.152 %C → hipoeutectoide</div>
+      </li>
+      <li><b>Chequeo cruzado entre los dos:</b> en el Ej. 6 la ferrita proeutectoide es 82.6 % y C₀ salió bajito (0.152);
+        en el Ej. 7 la ferrita total es 91 % pero C₀ salió más alto (0.62), porque el 9 % de cementita pura
+        (6.67 %C) jala el promedio mucho más que la perlita (0.77 %C). Si te sale al revés, mezclaste los extremos.
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>Ej. 7: C₀ = 0.62 %C → acero hipoeutectoide</b></p>
+      <p><b>Ej. 6: C₀ = 0.152 %C → acero hipoeutectoide</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> "te dan los %" = palanca al revés = promedio pesado. Y el veredicto hipo/hiper sale de UNA comparación: C₀ contra 0.77. Nunca de los % solos: 91 % de ferrita suena a muy poco carbono, pero la cementita pesa 6.67 y manda.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 3 · HALL-PETCH LATÓN ============ -->
+  <section id="s3">
+    <div class="sec-head">
+      <div class="num">3</div>
+      <div>
+        <h2>Hall-Petch sin ASTM: ahora el dato ya es d (latón α)</h2>
+        <div class="tag">Ejercicio nuevo, estilo Serie 2 Ej. 6 — el mismo método que traía tu reposición, con latón</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p>Para un <b>latón α (70 Cu – 30 Zn)</b> se midió el esfuerzo de cedencia a dos tamaños de grano:
+      <b>σy = 168 MPa</b> con <b>d = 0.025 mm</b> y <b>σy = 140 MPa</b> con <b>d = 0.100 mm</b>.</p>
+      <p><b>a)</b> Determine las constantes σ₀ y k de Hall-Petch. <b>b)</b> ¿Cuál será σy si el grano se refina a
+      <b>d = 0.010 mm</b>? <b>c)</b> ¿Qué tamaño de grano se necesita para llegar a σy = 180 MPa?</p>
+    </div>
+
+    <h3 class="blk">Visualización — mueve el tamaño de grano</h3>
+    <div class="viz">
+      <canvas id="hpCanvas" width="640" height="380" aria-label="Gráfica de Hall-Petch del latón: esfuerzo de cedencia contra d a la menos un medio, con los dos datos del problema"></canvas>
+      <div class="rangelab"><span>d = 0.005 mm (muy fino)</span><span>d = 0.160 mm (muy grueso)</span></div>
+      <input type="range" id="hpSlider" min="5" max="160" step="1" value="25" aria-label="Tamaño de grano en micrómetros" />
+      <div class="readout" id="hpOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real (versión corta, ya lo viste)</h3>
+    <div class="ancla">
+      <div class="obj">🚪</div>
+      <p>El cuarto con puertas: grano chico = puertas más seguido = la dislocación se atora antes = σy sube.
+      La diferencia con el sábado: <b>nadie te da el ASTM</b>; el dato ya viene en d, así que te ahorras la conversión
+      y vas directo a la recta. Es el formato que traía tu <b>reposición</b> con el latón α.</p>
+    </div>
+    <div class="caja">ENTRADA: dos parejas (d, σ) → d^(−1/2) → SALIDA: σ₀ y k; con la recta respondes σ para cualquier d, o d para cualquier σ</div>
+
+    <h3 class="blk">Fórmulas generales</h3>
+    <div class="formulas">
+      <p>σy = σ₀ + k · d^(−1/2)</p>
+      <p>k = (σ₂ − σ₁) / ( d₂^(−1/2) − d₁^(−1/2) ) · σ₀ = σ₁ − k · d₁^(−1/2)</p>
+      <p>Al revés: d = [ k / (σy − σ₀) ]²</p>
+      <p class="note">Sin paso ASTM hoy: nada de N = 2^(n−1) ni dividir entre 100. Si empiezas convirtiendo, estás resolviendo el problema del sábado, no este.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>Convierte cada d a d^(−1/2)</b> (raíz primero, luego 1 entre):
+        <div class="calc">d = 0.025 mm → √d = 0.1581 → d^(−1/2) = 6.325 mm^(−1/2)
+d = 0.100 mm → √d = 0.3162 → d^(−1/2) = 3.162 mm^(−1/2)</div>
+      </li>
+      <li><b>Las dos ecuaciones y la resta</b> (σ₀ se cancela):
+        <div class="calc">168 = σ₀ + k · 6.325
+140 = σ₀ + k · 3.162
+168 − 140 = k · (6.325 − 3.162) → k = 28/3.162 = 8.85 MPa√mm</div>
+      </li>
+      <li><b>Despeja σ₀</b> con cualquiera de las dos (usa la de números chicos):
+        <div class="calc">σ₀ = 140 − 8.85 × 3.162 = 140 − 28.0 = 112 MPa</div>
+      </li>
+      <li><b>Inciso b) — el d pedido a la recta.</b> d = 0.010 mm → d^(−1/2) = 1/√0.010 = 10.0:
+        <div class="calc">σy = 112 + 8.85 × 10.0 = 112 + 88.5 = 200.5 ≈ 201 MPa</div>
+      </li>
+      <li><b>Inciso c) — la recta al revés.</b> Te dan σy = 180 y te piden d: despeja d^(−1/2) y luego eleva al cuadrado:
+        <div class="calc">d^(−1/2) = (180 − 112)/8.85 = 68/8.85 = 7.68 mm^(−1/2)
+d = 1/(7.68)² = 1/58.98 = 0.017 mm</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>σ₀ = 112 MPa · k = 8.85 MPa√mm</b></p>
+      <p><b>b) d = 0.010 mm → σy ≈ 201 MPa · c) σy = 180 MPa → d ≈ 0.017 mm</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> grano a la cuarta parte (0.100 → 0.025) NO cuadruplica σy: d^(−1/2) solo se duplica (3.16 → 6.32) y σy sube 28 MPa. Si tu k sale negativo, pusiste las parejas cruzadas: d chico va con σ grande, siempre.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 4 · K_Ic (FORMULAZO) ============ -->
+  <section id="s4" class="wild">
+    <div class="sec-head">
+      <div class="num">4</div>
+      <div>
+        <h2>K_Ic: el comodín, mismos 3 chequeos, otro ganador</h2>
+        <div class="tag">Datos nuevos — NO se aprende: se copian las 3 fórmulas y se tacha. Hoy el acero cae en el chequeo 1</div>
+      </div>
+    </div>
+
+    <div class="warn"><b>Regla de esta sección:</b> es el cuarto problema, el de emergencia. Tu único trabajo hoy es verlo resuelto una vez y notar el cambio: el sábado ganó el acero por rígido; hoy el acero de la tabla trae un σy bajo y <b>muere en el primer chequeo</b>. El formulazo es el mismo, el ganador no está garantizado.</div>
+
+    <div class="enunciado">
+      <p>Una barra cilíndrica de <b>16 mm de diámetro</b> y <b>400 mm de longitud</b> soporta una carga de tracción de
+      <b>60 000 N</b>. La barra tiene una grieta interna de <b>a = 4 mm</b> (factor geométrico Y = 1.0).
+      La elongación máxima permitida es <b>1.20 mm</b>. ¿Qué material cumple los tres requisitos sin fallar?</p>
+      <table>
+        <tr><th>Material</th><th>σy (MPa)</th><th>E (GPa)</th><th>K_Ic (MPa√m)</th></tr>
+        <tr><td>Aleación de Al 7075-T6</td><td>500</td><td>71</td><td>26</td></tr>
+        <tr><td>Acero de bajo carbono</td><td>280</td><td>200</td><td>50</td></tr>
+        <tr><td>Aleación de Ti-6Al-4V</td><td>880</td><td>114</td><td>55</td></tr>
+        <tr><td>Aleación de Mg</td><td>200</td><td>45</td><td>16</td></tr>
+      </table>
+    </div>
+
+    <h3 class="blk">Visualización — toca cada material y mira dónde cae</h3>
+    <div class="viz">
+      <div class="btnrow" id="kBtns">
+        <button data-k="al">Al 7075-T6</button>
+        <button data-k="ac">Acero bajo C</button>
+        <button data-k="ti" class="on">Ti-6Al-4V</button>
+        <button data-k="mg">Aleación de Mg</button>
+      </div>
+      <div class="readout" id="kOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real (versión mínima, es comodín)</h3>
+    <div class="ancla">
+      <div class="obj">🔍</div>
+      <p>La punta de una grieta es una <b>lupa de esfuerzo</b>: concentra todo en un punto. El K_Ic [tenacidad a la fractura]
+      es cuánto aguanta esa punta antes de que la grieta se dispare y parta la pieza de golpe, sin avisar ni deformarse.</p>
+    </div>
+    <div class="caja">ENTRADA: F, d, L, a y la tabla → FORMULAZO: σ y K una vez → 3 chequeos por material → SALIDA: el que pase los 3</div>
+
+    <h3 class="blk">Las fórmulas, tal cual se copian</h3>
+    <div class="formulas">
+      <p>A = π·d²/4</p>
+      <p>σ = F / A &nbsp;&nbsp;→ chequeo 1: σ &lt; σy (si no, fluye)</p>
+      <p>ΔL = σ·L / E &nbsp;→ chequeo 2: ΔL ≤ ΔL_máx (si no, se estira de más)</p>
+      <p>K = Y · σ · √(π·a) &nbsp;→ chequeo 3: K &lt; K_Ic (si no, la grieta corre)</p>
+      <p class="note">a SIEMPRE en metros dentro de la raíz, para que K salga en MPa√m. Con a en mm el K sale disparado y tachas al material equivocado.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso — lo común primero, la tabla después</h3>
+    <ol class="steps">
+      <li><b>El esfuerzo es del componente, no del material</b> — se calcula UNA vez:
+        <div class="calc">A = π × (16 mm)²/4 = 201.06 mm²
+σ = 60 000 N / 201.06 mm² = 298.4 MPa</div>
+      </li>
+      <li><b>El K también es uno solo</b> (depende de σ y de la grieta, no del material):
+        <div class="calc">K = 1.0 × 298.4 × √(π × 0.004 m) = 298.4 × 0.11210 = 33.5 MPa√m</div>
+      </li>
+      <li><b>Lo único que cambia por material es ΔL</b>, porque depende de E: ΔL = σ·L/E = 298.4 × 400 / E:
+        <div class="calc">Al:    298.4 × 400 / 71 000  = 1.68 mm
+Acero: 298.4 × 400 / 200 000 = 0.60 mm
+Ti:    298.4 × 400 / 114 000 = 1.05 mm
+Mg:    298.4 × 400 / 45 000  = 2.65 mm</div>
+      </li>
+      <li><b>La tabla de chequeos.</b> Cada material contra los mismos tres números: σ = 298.4, ΔL ≤ 1.20, K = 33.5:
+        <div class="calc">Al 7075:  σ 298.4 &lt; 500 ✓ · ΔL 1.68 &gt; 1.20 ✗ · K 33.5 &gt; K_Ic 26 ✗  → NO
+Acero bC: σ 298.4 &gt; σy 280 ✗ (fluye: muere en el chequeo 1)              → NO
+Ti-6Al4V: σ 298.4 &lt; 880 ✓ · ΔL 1.05 ≤ 1.20 ✓ · K 33.5 &lt; K_Ic 55 ✓  → SÍ
+Mg:       σ 298.4 &gt; σy 200 ✗ (y además K_Ic 16 &lt; 33.5)               → NO</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>σ = 298.4 MPa · K = 33.5 MPa√m (una sola vez, para todos)</b></p>
+      <p><b>Solo el Ti-6Al-4V pasa los 3 chequeos: ΔL = 1.05 mm ≤ 1.20 mm</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> NO memorices "gana el acero": gana el que pase los 3, y hoy el acero traía σy = 280, menor que el σ de trabajo. El orden σ → ΔL → K te ahorra trabajo: acero y Mg caen en el chequeo 1 y ya no calculas su ΔL ni comparas su K.</p>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+  <div class="cheat">
+    <h2>Resumen de métodos — los 4 en una línea cada uno</h2>
+    <ol>
+      <li><b>Diagrama:</b> punto → zona → si hay 2 fases, isoterma para composiciones y palanca para %. Subraya qué metal manda en el eje x antes de leer.</li>
+      <li><b>Palanca al revés:</b> C₀ = promedio pesado de los extremos. Fases: 0.022–6.67 · Microconstituyentes: 0.022–0.77. Veredicto: C₀ contra 0.77.</li>
+      <li><b>Hall-Petch:</b> d → d^(−1/2) → dos puntos → restar → k → σ₀ → directo al inciso (y al revés: d = [k/(σ−σ₀)]²).</li>
+      <li><b>K_Ic (comodín):</b> A, σ y K una sola vez → por material: σ &lt; σy, ΔL = σL/E ≤ máx, K &lt; K_Ic. Gana el que pase los 3, sea quien sea.</li>
+    </ol>
+    <p style="color:var(--muted);margin-bottom:0">Con esto quedan los dos juegos del fin de semana: el sábado estrenas los métodos y el domingo los repites con otros datos, que es justo donde se ve si el método quedó o solo quedó el número. En el examen la teoría va primero: estos 4 son el bloque de problemas que sigue.</p>
+  </div>
+
+</div>
+
+<script>
+// ---------- Utilidades ----------
+function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+// ---------- Sección 1: Diagrama Ag-Cu ----------
+(function(){
+  var infos = {
+    L:'<b>Zona L</b> — todo líquido, 1 fase. Gibbs: F = 2 − 1 + 1 = 2. Aquí no hay palanca: no hay nada que repartir.',
+    Lb:'<b>Zona L+β</b> — líquido y sólido β (Ag disuelto en Cu). Es el espejo de la zona del ejercicio: cae del lado pobre en Ag.',
+    La:'<b>Zona L+α</b> — líquido y sólido α conviviendo. <b>Aquí cae el ejercicio:</b> 85 %Ag a 800 °C, con C_L = 78 %Ag y C_α = 93 %Ag → L 53.3 % / α 46.7 %.',
+    beta:'<b>Zona β</b> — 1 sola fase: solución sólida de Ag en Cu, rica en Cu. Su frontera es la solvus: al cruzarla enfriando, β expulsa el Ag que ya no puede disolver y precipita α.',
+    alfa:'<b>Zona α</b> — 1 sola fase: solución sólida de Cu en Ag, rica en Ag. Es la fase que a 800 °C ya está sólida en la aleación del ejercicio.',
+    ab:'<b>Zona α+β</b> — dos sólidos, sin líquido. Debajo de 779 °C todo el diagrama termina aquí o en α/β puros; la mezcla eutéctica vive en esta zona.'
+  };
+  var out = document.getElementById('agOut');
+  var regions = document.querySelectorAll('#agSvg .region');
+  var rBtns = document.querySelectorAll('#agBtns [data-r]');
+  var oBtns = document.querySelectorAll('#agBtns [data-ov]');
+  function showRegion(key){
+    regions.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-r')===key); });
+    rBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-r')===key); });
+    out.innerHTML = infos[key];
+  }
+  rBtns.forEach(function(b){ b.addEventListener('click', function(){ showRegion(b.getAttribute('data-r')); }); });
+  oBtns.forEach(function(b){ b.addEventListener('click', function(){
+    var ov = document.getElementById(b.getAttribute('data-ov'));
+    var on = ov.classList.toggle('show');
+    b.classList.toggle('on', on);
+    if(on){
+      out.innerHTML = '<b>El ejercicio — 85 %Ag a 800 °C:</b> la isoterma corta el liquidus en C_L = 78 %Ag y el solidus de α en C_α = 93 %Ag. Palanca: WL = (93−85)/(93−78) = <b>53.3 %</b> · Wα = (85−78)/(93−78) = <b>46.7 %</b>.';
+    }
+  }); });
+  showRegion('La');
+})();
+
+// ---------- Sección 2: Palanca al revés ----------
+(function(){
+  var datos = {
+    fases:{ a:91, b:9, la:'α · 91 %', lb:'9 %',
+      txt:'Datos = <b>FASES</b> → extremos: <b>Cα = 0.022</b> y <b>C_Fe₃C = 6.67</b><br>C₀ = 0.91 × 0.022 + 0.09 × 6.67 = 0.020 + 0.600 = <b>0.62 %C</b><br>0.62 &lt; 0.77 → <b>acero HIPOEUTECTOIDE</b>. La cementita es solo 9 %, pero su 6.67 %C jala el promedio hasta 0.62.'},
+    micro:{ a:82.6, b:17.4, la:'α pro · 82.6 %', lb:'17.4 %',
+      txt:'Datos = <b>MICROCONSTITUYENTES</b> → extremos: <b>Cα = 0.022</b> y <b>Cγ eutectoide = 0.77</b> (¡no 6.67!)<br>W_perlita = (C₀ − 0.022)/(0.77 − 0.022) = 0.174 → C₀ = 0.022 + 0.174 × 0.748 = <b>0.152 %C</b><br>0.152 &lt; 0.77 → <b>acero HIPOEUTECTOIDE</b>, de muy bajo carbono: casi todo es ferrita proeutectoide.'}
+  };
+  var segA = document.getElementById('levSegA'), segB = document.getElementById('levSegB');
+  var out = document.getElementById('levOut');
+  var btns = document.querySelectorAll('#levBtns button');
+  function show(k){
+    var d = datos[k];
+    segA.style.width = d.a + '%'; segB.style.width = d.b + '%';
+    segA.textContent = d.la; segB.textContent = d.lb;
+    out.innerHTML = d.txt + '<br><span style="color:var(--muted)">La barra está a escala en % de masa dado por el problema, no en composición.</span>';
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-l')===k); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-l')); }); });
+  show('fases');
+})();
+
+// ---------- Sección 3: Hall-Petch latón ----------
+(function(){
+  var cv = document.getElementById('hpCanvas'); if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var S0 = 112, K = 8.854;
+  var pts = [[3.162,140,'d = 0.100'],[6.325,168,'d = 0.025']];
+  var X0=64, X1=616, Y0=330, Y1=26, XMIN=0, XMAX=15, YMIN=100, YMAX=245;
+  function X(v){ return X0 + ((v-XMIN)/(XMAX-XMIN))*(X1-X0); }
+  function Y(v){ return Y0 - ((v-YMIN)/(YMAX-YMIN))*(Y0-Y1); }
+  function draw(dmm){
+    var ink=cssVar('--ink'), muted=cssVar('--muted'), blue=cssVar('--blue'), orange=cssVar('--orange'), line=cssVar('--line');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle=line; ctx.lineWidth=1;
+    for(var g=110; g<=240; g+=20){ ctx.beginPath(); ctx.moveTo(X0,Y(g)); ctx.lineTo(X1,Y(g)); ctx.stroke(); }
+    ctx.strokeStyle=muted; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X1,Y0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.stroke();
+    ctx.fillStyle=muted; ctx.font='600 13px IBM Plex Mono, monospace';
+    ctx.fillText('d^(−1/2)  (mm^(−1/2))', X1-190, Y0+26);
+    ctx.save(); ctx.translate(20,(Y0+Y1)/2); ctx.rotate(-Math.PI/2); ctx.textAlign='center'; ctx.fillText('σy (MPa)',0,0); ctx.restore();
+    for(var t=120;t<=240;t+=40){ ctx.fillText(String(t), X0-38, Y(t)+4); }
+    ctx.strokeStyle=blue; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(X(0),Y(S0)); ctx.lineTo(X(XMAX),Y(S0+K*XMAX)); ctx.stroke();
+    ctx.fillStyle=ink;
+    pts.forEach(function(p){
+      ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]),5,0,7); ctx.fill();
+      ctx.font='700 12px IBM Plex Mono, monospace'; ctx.fillText(p[2], X(p[0])-24, Y(p[1])-12);
+    });
+    var inv = 1/Math.sqrt(dmm), sy = S0 + K*inv;
+    ctx.fillStyle=orange; ctx.beginPath(); ctx.arc(X(inv),Y(sy),8,0,7); ctx.fill();
+    ctx.strokeStyle=orange; ctx.setLineDash([4,4]); ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.moveTo(X(inv),Y0); ctx.lineTo(X(inv),Y(sy)); ctx.lineTo(X0,Y(sy)); ctx.stroke();
+    ctx.setLineDash([]);
+    return { inv:inv, sy:sy };
+  }
+  var slider = document.getElementById('hpSlider'), out = document.getElementById('hpOut');
+  function fmtD(dmm){ return dmm.toFixed(3); }
+  function update(){
+    var um = parseInt(slider.value, 10);
+    var dmm = um/1000;
+    var r = draw(dmm);
+    var note = '';
+    if(um===10){ note = '<br>👉 Este es el inciso b): <b>σy ≈ 201 MPa</b>.'; }
+    if(um===25){ note = '<br>👉 Dato del problema: 168 MPa ✓ (la recta pasa por el punto).'; }
+    if(um===100){ note = '<br>👉 Dato del problema: 140 MPa ✓ (la recta pasa por el punto).'; }
+    if(um===17){ note = '<br>👉 Cerca del inciso c): para σy = 180 MPa se necesita d ≈ 0.017 mm.'; }
+    out.innerHTML = 'd = <b>'+fmtD(dmm)+' mm</b> · d^(−1/2) = '+r.inv.toFixed(3)+' mm^(−1/2)<br>σy = 112 + 8.85 × '+r.inv.toFixed(3)+' = <b>'+r.sy.toFixed(1)+' MPa</b>' + note;
+  }
+  slider.addEventListener('input', update);
+  update();
+})();
+
+// ---------- Sección 4: K_Ic ----------
+(function(){
+  var mats = {
+    al:{ nombre:'Aleación de Al 7075-T6', sy:500, E:71, kic:26, dl:1.68 },
+    ac:{ nombre:'Acero de bajo carbono', sy:280, E:200, kic:50, dl:0.60 },
+    ti:{ nombre:'Aleación de Ti-6Al-4V', sy:880, E:114, kic:55, dl:1.05 },
+    mg:{ nombre:'Aleación de Mg', sy:200, E:45, kic:16, dl:2.65 }
+  };
+  var SIG = 298.4, KK = 33.5, DLMAX = 1.20;
+  var out = document.getElementById('kOut');
+  var btns = document.querySelectorAll('#kBtns button');
+  function mark(ok){ return ok ? '<span class="ok">✓ PASA</span>' : '<span class="no">✗ FALLA</span>'; }
+  function show(k){
+    var m = mats[k];
+    var c1 = SIG < m.sy, c2 = m.dl <= DLMAX, c3 = KK < m.kic;
+    var veredicto = (c1 && c2 && c3)
+      ? '<b>VEREDICTO: CUMPLE los 3 → este es el material.</b>'
+      : '<b>VEREDICTO: NO cumple → descartado.</b>';
+    out.innerHTML = '<b>'+m.nombre+'</b> (σy = '+m.sy+' MPa · E = '+m.E+' GPa · K_Ic = '+m.kic+' MPa√m)<br>' +
+      '1) σ = '+SIG+' MPa &lt; σy = '+m.sy+' → '+mark(c1)+'<br>' +
+      '2) ΔL = σL/E = '+m.dl.toFixed(2)+' mm ≤ '+DLMAX.toFixed(2)+' mm → '+mark(c2)+'<br>' +
+      '3) K = '+KK+' MPa√m &lt; K_Ic = '+m.kic+' → '+mark(c3)+'<br>' + veredicto;
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-k')===k); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-k')); }); });
+  show('ti');
+})();
+</script>
+</body>
+</html>

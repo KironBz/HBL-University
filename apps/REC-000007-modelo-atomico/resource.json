@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000007",
+  "nombre": "Modelos atómicos",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "LAB",
+  "descripcion": "Compara los modelos de Dalton, Thomson, Rutherford y Bohr mediante disparos y trayectorias.",
+  "destinos": [
+    "FI-MEC-2016-1570-1.2"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 790,
+    "altoMinimo": 420
+  }
+}

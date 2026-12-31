@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador · Reacciones Invariantes</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:radial-gradient(1200px 700px at 15% -15%, #1c2942 0%, #0c111c 55%, #070a10 100%);
+    color:#e7eefb;
+    font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:18px; display:flex; gap:18px; align-items:flex-start;
+    justify-content:center; flex-wrap:wrap;
+  }
+  .panel{
+    background:linear-gradient(180deg,rgba(29,39,60,.94),rgba(17,24,38,.94));
+    border:1px solid #26314a; border-radius:16px;
+    box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.045);
+  }
+  /* ---------- Panel lateral ---------- */
+  #side{width:342px;padding:16px;flex:0 0 auto}
+  h1{font-size:16px;margin:0 0 2px;letter-spacing:.3px}
+  .sub{font-size:11.5px;color:#8fa2c4;margin:0 0 14px;line-height:1.5}
+  .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;color:#7f93b8;margin:14px 0 7px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .btn{
+    appearance:none;border:1px solid #2c3a58;background:#151d2e;color:#c9d8f0;
+    padding:9px 8px;border-radius:10px;font-size:11.5px;font-weight:600;cursor:pointer;
+    transition:.15s;line-height:1.25;text-align:left;
+  }
+  .btn:hover{background:#1c2740;border-color:#3c4f75;color:#fff}
+  .btn.on{background:linear-gradient(180deg,#2f6fe0,#2456b8);border-color:#4d8bff;color:#fff;
+          box-shadow:0 4px 16px rgba(60,130,255,.35)}
+  .checks{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .chk{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#c3d2ea;cursor:pointer;user-select:none}
+  .chk input{accent-color:#4d8bff;width:15px;height:15px;cursor:pointer}
+  /* ---------- Info ---------- */
+  #info{margin-top:14px;border-top:1px solid #253150;padding-top:12px}
+  .row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0}
+  .row span{color:#8fa2c4}
+  .row b{color:#fff;font-weight:600;text-align:right}
+  .lever{margin-top:9px;background:#111829;border:1px solid #24304b;border-radius:10px;
+         padding:9px 10px;font-size:12px;line-height:1.65;color:#b9c9e4}
+  .lever .f{color:#7fe3b8;font-weight:700}
+  .lever .g{color:#8fb2ff;font-weight:700}
+  .reac{margin-top:12px;background:linear-gradient(90deg,rgba(255,92,122,.13),rgba(255,92,122,0));
+        border-left:3px solid #ff5c7a;border-radius:0 10px 10px 0;padding:9px 11px;font-size:12px;
+        line-height:1.55;color:#ffd3dc}
+  .reac b{color:#fff;font-size:12.8px}
+  /* ---------- Lienzo ---------- */
+  #stage{padding:14px;flex:1 1 640px;min-width:320px;max-width:860px}
+  #cv{width:100%;height:auto;display:block;border-radius:12px;cursor:crosshair;
+      background:#0a0f18;touch-action:none}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:11px;font-size:11.5px;color:#9db0d0}
+  .legend i{display:inline-block;width:22px;height:3px;border-radius:2px;margin-right:6px;
+            vertical-align:middle}
+  @media(max-width:760px){ #side{width:100%} }
+</style>
+</head>
+<body>
+
+<aside id="side" class="panel">
+  <h1>⚗️ Reacciones Invariantes</h1>
+  <p class="sub">Mueve el cursor (o desliza el dedo) sobre el diagrama para inspeccionar cualquier punto: fase, regiones, línea de unión y regla de la palanca.</p>
+
+  <div class="lbl">Tipo de diagrama</div>
+  <div class="grid" id="btns"></div>
+
+  <div class="lbl">Visualización</div>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" id="cLab" checked> Nombres de regiones</label>
+    <label class="chk"><input type="checkbox" id="cLin" checked> Liquidus / solidus / solvus</label>
+    <label class="chk"><input type="checkbox" id="cPun" checked> Puntos invariantes</label>
+    <label class="chk"><input type="checkbox" id="cTie" checked> Línea de unión (tie-line)</label>
+  </div>
+
+  <div id="info">
+    <div class="row"><span>Composición</span><b id="iX">—</b></div>
+    <div class="row"><span>Temperatura</span><b id="iT">—</b></div>
+    <div class="row"><span>Región</span><b id="iR">—</b></div>
+    <div class="row"><span>Fases presentes</span><b id="iF">—</b></div>
+    <div id="iLever"></div>
+  </div>
+
+  <div class="reac" id="iReac"></div>
+</aside>
+
+<main id="stage" class="panel">
+  <canvas id="cv"></canvas>
+  <div class="legend">
+    <span><i style="background:#ffb547"></i>Liquidus</span>
+    <span><i style="background:#4ec9a0"></i>Solidus</span>
+    <span><i style="background:#7d9cff"></i>Solvus</span>
+    <span><i style="background:#ff5c7a"></i>Línea invariante</span>
+    <span><i style="background:#ffffff"></i>Punto de análisis</span>
+  </div>
+</main>
+
+<script>
+"use strict";
+/* ============================================================
+   UTILIDADES GEOMÉTRICAS
+   ============================================================ */
+const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+const rev=a=>a.slice().reverse();
+
+function bez(p0,p1,p2,n=28){
+  const out=[];
+  for(let i=0;i<=n;i++){
+    const t=i/n,u=1-t;
+    out.push([u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0],
+              u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1]]);
+  }
+  return out;
+}
+function pointInPoly(pt,poly){
+  let c=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+    if(((yi>pt[1])!==(yj>pt[1])) && (pt[0] < (xj-xi)*(pt[1]-yi)/(yj-yi)+xi)) c=!c;
+  }
+  return c;
+}
+function polyArea(poly){
+  let a=0;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    a += poly[j][0]*poly[i][1] - poly[i][0]*poly[j][1];
+  }
+  return a/2;
+}
+function polyCentroid(poly){
+  let a=0,cx=0,cy=0;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+    const f=xi*yj-xj*yi;
+    a+=f; cx+=(xi+xj)*f; cy+=(yi+yj)*f;
+  }
+  a*=0.5;
+  if(Math.abs(a)<1e-9){
+    let sx=0,sy=0; poly.forEach(p=>{sx+=p[0];sy+=p[1];});
+    return [sx/poly.length, sy/poly.length];
+  }
+  return [cx/(6*a), cy/(6*a)];
+}
+/* intersecciones de un polígono con la horizontal y */
+function hCross(poly,y){
+  const xs=[];
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+    if((yi>y)!==(yj>y)) xs.push(xi+(y-yi)*(xj-xi)/(yj-yi));
+  }
+  return xs.sort((a,b)=>a-b);
+}
+
+/* ============================================================
+   DEFINICIÓN DE LOS DIAGRAMAS  (x = %B ; y = 0..100 → 0..1000 °C)
+   ============================================================ */
+const DIAGRAMS={};
+
+/* ---------- 1. EUTÉCTICO con solubilidad parcial ---------- */
+(function(){
+  const A=[0,93], B=[100,84], E=[42,31];
+  const aM=[13,31], bM=[87,31], aL=[4,0], bL=[96,0];
+  const liqL=bez(A,[22,58],E,30);
+  const liqR=bez(E,[70,46],B,30);
+  const solL=bez(A,[6,62],aM,22);
+  const solR=bez(B,[95,60],bM,22);
+  const svL =bez(aM,[9,13],aL,18);
+  const svR =bez(bM,[91,13],bL,18);
+
+  DIAGRAMS.eutectico={
+    titulo:'Eutéctico',
+    formula:'L → α + β',
+    nota:'Al enfriar, el líquido de composición eutéctica (E) solidifica simultáneamente en dos soluciones sólidas distintas, α y β. Temperatura constante.',
+    regiones:[
+      {pts:[...liqL,...liqR,B,[100,100],[0,100]],
+       fill:'rgba(255,176,60,0.17)', nombre:'Líquido', fases:['L'], tipo:1},
+      {pts:[...liqL,E,aM,...rev(solL)],
+       fill:'rgba(150,200,120,0.20)', nombre:'L + α', fases:['L','α'], tipo:2},
+      {pts:[...rev(liqR),bM,...rev(solR)],
+       fill:'rgba(190,160,255,0.19)', nombre:'L + β', fases:['L','β'], tipo:2},
+      {pts:[[0,0],aL,...rev(svL),...rev(solL)],
+       fill:'rgba(70,210,160,0.22)', nombre:'α', fases:['α'], tipo:1},
+      {pts:[[100,0],bL,...rev(svR),...rev(solR)],
+       fill:'rgba(120,150,255,0.22)', nombre:'β', fases:['β'], tipo:1},
+      {pts:[aM,bM,...svR,...rev(svL)],
+       fill:'rgba(150,150,175,0.20)', nombre:'α + β', fases:['α','β'], tipo:2},
+    ],
+    curvas:[
+      {pts:[...liqL,...liqR], color:'#ffb547', w:2.4},
+      {pts:[...solL,...solR], color:'#4ec9a0', w:2.2},
+      {pts:[...svL,...svR],   color:'#7d9cff', w:2.2, dash:[6,4]},
+    ],
+    horizontales:[{y:31,x0:13,x1:87,label:'T eutéctica'}],
+    puntos:[
+      {x:0,y:93,  txt:'Tm(A)', dx:9,dy:-4, al:'left'},
+      {x:100,y:84,txt:'Tm(B)', dx:-9,dy:-4, al:'right'},
+      {x:42,y:31, txt:'E',     dx:0, dy:16, al:'center'},
+      {x:13,y:31, txt:'α máx', dx:-4,dy:-12, al:'right'},
+      {x:87,y:31, txt:'β máx', dx:4, dy:-12, al:'left'},
+    ]
+  };
+})();
+
+/* ---------- 2. EUTÉCTICO simple (sin solubilidad sólida) ---------- */
+(function(){
+  const A=[0,93], B=[100,84], E=[45,30];
+  const liqL=bez(A,[20,60],E,30);
+  const liqR=bez(E,[72,48],B,30);
+
+  DIAGRAMS.eutecticoSimple={
+    titulo:'Eutéctico simple',
+    formula:'L → A + B',
+    nota:'Los componentes son insolubles entre sí en estado sólido. Cada uno solidifica puro; la horizontal eutéctica une las dos composiciones puras.',
+    regiones:[
+      {pts:[...liqL,...liqR,B,[100,100],[0,100]],
+       fill:'rgba(255,176,60,0.17)', nombre:'Líquido', fases:['L'], tipo:1},
+      {pts:[[0,93],[2,93],[2,30],[45,30],...rev(liqL)],
+       fill:'rgba(150,200,120,0.20)', nombre:'L + A', fases:['L','A'], tipo:2},
+      {pts:[[100,84],[98,84],[98,30],[45,30],...liqR],
+       fill:'rgba(190,160,255,0.19)', nombre:'L + B', fases:['L','B'], tipo:2},
+      {pts:[[0,0],[2,0],[2,93],[0,93]],
+       fill:'rgba(70,210,160,0.22)', nombre:'A', fases:['A'], tipo:1},
+      {pts:[[98,0],[100,0],[100,84],[98,84]],
+       fill:'rgba(120,150,255,0.22)', nombre:'B', fases:['B'], tipo:1},
+      {pts:[[2,0],[98,0],[98,30],[2,30]],
+       fill:'rgba(150,150,175,0.20)', nombre:'A + B', fases:['A','B'], tipo:2},
+    ],
+    curvas:[
+      {pts:[...liqL,...liqR], color:'#ffb547', w:2.4},
+      {pts:[[2,93],[2,30]],   color:'#4ec9a0', w:2.2},
+      {pts:[[98,84],[98,30]], color:'#4ec9a0', w:2.2},
+    ],
+    horizontales:[{y:30,x0:0,x1:100,label:'T eutéctica'}],
+    puntos:[
+      {x:0,y:93,  txt:'Tm(A)', dx:9,dy:-4, al:'left'},
+      {x:100,y:84,txt:'Tm(B)', dx:-9,dy:-4, al:'right'},
+      {x:45,y:30, txt:'E',     dx:0, dy:16, al:'center'},
+    ]
+  };
+})();
+
+/* ---------- 3. PERITÉCTICO ---------- */
+(function(){
+  const A=[0,95], B=[100,30], P=[52,55];
+  const liqL=bez(A,[26,74],P,28);
+  const liqR=bez(P,[80,38],B,28);
+  const solL=bez(A,[7,74],[16,55],20);
+  const svL =bez([16,55],[9,24],[6,0],18);
+  const svBL=bez([32,55],[26,24],[24,0],18);
+  const svBR=bez([32,55],[60,18],[97,0],20);
+
+  DIAGRAMS.peritectico={
+    titulo:'Peritéctico',
+    formula:'L + α → β',
+    nota:'Al enfriar, el líquido reacciona con el sólido α ya formado para dar un nuevo sólido β. La horizontal peritéctica une las composiciones de L, α y β.',
+    regiones:[
+      {pts:[...liqL,...liqR,[100,100],[0,100]],
+       fill:'rgba(255,176,60,0.17)', nombre:'Líquido', fases:['L'], tipo:1},
+      {pts:[...liqL,[16,55],...rev(solL)],
+       fill:'rgba(150,200,120,0.20)', nombre:'L + α', fases:['L','α'], tipo:2},
+      {pts:[[0,0],[6,0],...rev(svL),...rev(solL)],
+       fill:'rgba(70,210,160,0.22)', nombre:'α', fases:['α'], tipo:1},
+      {pts:[[16,55],[32,55],...svBL,...rev(svL)],
+       fill:'rgba(150,150,175,0.20)', nombre:'α + β', fases:['α','β'], tipo:2},
+      {pts:[[32,55],...svBR,[100,0],...rev(svBL)],
+       fill:'rgba(120,150,255,0.22)', nombre:'β', fases:['β'], tipo:1},
+      {pts:[P,...liqR,[100,0],...rev(svBR)],
+       fill:'rgba(190,160,255,0.19)', nombre:'L + β', fases:['L','β'], tipo:2},
+    ],
+    curvas:[
+      {pts:[...liqL,...liqR], color:'#ffb547', w:2.4},
+      {pts:[...solL],         color:'#4ec9a0', w:2.2},
+      {pts:[...svL,...svBL,...svBR], color:'#7d9cff', w:2.2, dash:[6,4]},
+    ],
+    horizontales:[{y:55,x0:16,x1:52,label:'T peritéctica'}],
+    puntos:[
+      {x:0,y:95,  txt:'Tm(A)', dx:9,dy:-4, al:'left'},
+      {x:100,y:30,txt:'Tm(B)', dx:-9,dy:-6, al:'right'},
+      {x:52,y:55, txt:'P',     dx:8, dy:-8, al:'left'},
+      {x:16,y:55, txt:'α',     dx:-6,dy:-8, al:'right'},
+      {x:32,y:55, txt:'β',     dx:0, dy:-10,al:'center'},
+    ]
+  };
+})();
+
+/* ---------- 4. EUTECTOIDE ---------- */
+(function(){
+  const Te=45, aE=[18,45], bE=[82,45], eE=[50,45];
+  const aUp=bez(aE,[10,74],[4,100],22);
+  const gL =bez(eE,[40,72],[28,100],22);
+  const gR =bez(eE,[60,72],[72,100],22);
+  const bUp=bez(bE,[90,74],[96,100],22);
+  const svL=bez(aE,[10,18],[5,0],18);
+  const svR=bez(bE,[90,18],[95,0],18);
+
+  DIAGRAMS.eutectoide={
+    titulo:'Eutectoide',
+    formula:'γ → α + β',
+    nota:'Es un eutéctico en estado sólido: al enfriar, la fase γ de composición eutectoide se descompone simultáneamente en α y β. Típico del acero (perlita).',
+    regiones:[
+      {pts:[[0,0],[5,0],...rev(svL),...rev(aUp),[0,100]],
+       fill:'rgba(70,210,160,0.22)', nombre:'α', fases:['α'], tipo:1},
+      {pts:[aE,...aUp,[28,100],...rev(gL)],
+       fill:'rgba(160,215,125,0.20)', nombre:'α + γ', fases:['α','γ'], tipo:2},
+      {pts:[eE,...gL,[72,100],...rev(gR)],
+       fill:'rgba(250,215,90,0.20)', nombre:'γ', fases:['γ'], tipo:1},
+      {pts:[eE,...gR,[96,100],...rev(bUp)],
+       fill:'rgba(190,185,170,0.19)', nombre:'γ + β', fases:['γ','β'], tipo:2},
+      {pts:[[100,0],[95,0],...rev(svR),...rev(bUp),[100,100]],
+       fill:'rgba(120,150,255,0.22)', nombre:'β', fases:['β'], tipo:1},
+      {pts:[aE,bE,...svR,...rev(svL)],
+       fill:'rgba(150,150,175,0.20)', nombre:'α + β', fases:['α','β'], tipo:2},
+    ],
+    curvas:[
+      {pts:[...aUp,...gL,...gR,...bUp], color:'#4ec9a0', w:2.2},
+      {pts:[...svL,...svR], color:'#7d9cff', w:2.2, dash:[6,4]},
+    ],
+    horizontales:[{y:45,x0:18,x1:82,label:'T eutectoide'}],
+    puntos:[
+      {x:18,y:45, txt:'α', dx:-7,dy:-8, al:'right'},
+      {x:50,y:45, txt:'E', dx:0, dy:16, al:'center'},
+      {x:82,y:45, txt:'β', dx:7, dy:-8, al:'left'},
+    ]
+  };
+})();
+
+/* ---------- 5. PERITECTOIDE ---------- */
+(function(){
+  const Tp=55, a=[15,55], b=[45,55], g=[85,55];
+  const aUp=bez(a,[8,78],[3,100],20);
+  const gUp=bez(g,[92,78],[97,100],20);
+  const aSv=bez(a,[11,26],[7,0],18);
+  const gSv=bez(g,[89,26],[93,0],18);
+  const bL=bez(b,[36,26],[28,0],18);
+  const bR=bez(b,[54,26],[62,0],18);
+
+  DIAGRAMS.peritectoide={
+    titulo:'Peritectoide',
+    formula:'γ + α → β',
+    nota:'Peritéctico en estado sólido: al enfriar, dos fases sólidas reaccionan para dar una tercera fase sólida distinta. No interviene líquido.',
+    regiones:[
+      {pts:[[0,0],[7,0],...rev(aSv),...rev(aUp),[0,100]],
+       fill:'rgba(70,210,160,0.22)', nombre:'α', fases:['α'], tipo:1},
+      {pts:[a,...aUp,[97,100],...rev(gUp)],
+       fill:'rgba(160,215,125,0.20)', nombre:'α + γ', fases:['α','γ'], tipo:2},
+      {pts:[g,...gUp,[100,100],[100,0],...rev(gSv)],
+       fill:'rgba(250,215,90,0.20)', nombre:'γ', fases:['γ'], tipo:1},
+      {pts:[a,b,...bL,[7,0],...rev(aSv)],
+       fill:'rgba(150,150,175,0.20)', nombre:'α + β', fases:['α','β'], tipo:2},
+      {pts:[b,...bR,[62,0],...rev(bL)],
+       fill:'rgba(120,150,255,0.22)', nombre:'β', fases:['β'], tipo:1},
+      {pts:[b,...bR,[93,0],...rev(gSv)],
+       fill:'rgba(190,185,170,0.19)', nombre:'β + γ', fases:['β','γ'], tipo:2},
+    ],
+    curvas:[
+      {pts:[...aUp,...gUp], color:'#4ec9a0', w:2.2},
+      {pts:[...aSv,...gSv], color:'#7d9cff', w:2.2, dash:[6,4]},
+      {pts:[...bL,...bR],   color:'#7d9cff', w:2.2, dash:[6,4]},
+    ],
+    horizontales:[{y:55,x0:15,x1:85,label:'T peritectoide'}],
+    puntos:[
+      {x:15,y:55, txt:'α', dx:-7,dy:-8, al:'right'},
+      {x:45,y:55, txt:'β', dx:0, dy:-10,al:'center'},
+      {x:85,y:55, txt:'γ', dx:7, dy:-8, al:'left'},
+    ]
+  };
+})();
+
+/* ---------- 6. ISOMORFO (solución sólida total) ---------- */
+(function(){
+  const A=[0,95], B=[100,80];
+  const liq=bez(A,[50,66],B,40);
+  const sol=bez(A,[50,52],B,40);
+
+  DIAGRAMS.isomorfo={
+    titulo:'Isomorfo',
+    formula:'Sin reacción invariante',
+    nota:'Solubilidad total en estado líquido y sólido. La solidificación ocurre en un intervalo de temperaturas: hay liquidus y solidus, pero ningún punto invariante.',
+    regiones:[
+      {pts:[...liq,B,[100,100],[0,100]],
+       fill:'rgba(255,176,60,0.17)', nombre:'Líquido', fases:['L'], tipo:1},
+      {pts:[...liq,...rev(sol)],
+       fill:'rgba(150,200,120,0.20)', nombre:'L + α', fases:['L','α'], tipo:2},
+      {pts:[...sol,B,[100,0],[0,0]],
+       fill:'rgba(70,210,160,0.22)', nombre:'α', fases:['α'], tipo:1},
+    ],
+    curvas:[
+      {pts:liq, color:'#ffb547', w:2.4},
+      {pts:sol, color:'#4ec9a0', w:2.4},
+    ],
+    horizontales:[],
+    puntos:[
+      {x:0,y:95,  txt:'Tm(A)', dx:9,dy:-4, al:'left'},
+      {x:100,y:80,txt:'Tm(B)', dx:-9,dy:-4, al:'right'},
+    ]
+  };
+})();
+
+/* ============================================================
+   ESTADO Y LIENZO
+   ============================================================ */
+const ORDER=['eutectico','eutecticoSimple','peritectico','eutectoide','peritectoide','isomorfo'];
+const NOMBRES={
+  eutectico:'Eutéctico (sol. parcial)',
+  eutecticoSimple:'Eutéctico simple',
+  peritectico:'Peritéctico',
+  eutectoide:'Eutectoide',
+  peritectoide:'Peritectoide',
+  isomorfo:'Isomorfo'
+};
+const state={key:'eutectico',probe:[55,45],showLabels:true,showLines:true,showPoints:true,showTie:true};
+
+const canvas=document.getElementById('cv');
+const ctx=canvas.getContext('2d');
+const W=760, H=600;
+const M={l:78,r:36,t:34,b:64};
+const X0=M.l, X1=W-M.r, Y0=H-M.b, Y1=M.t;
+const px=v=>X0+(v/100)*(X1-X0);
+const py=v=>Y0-(v/100)*(Y0-Y1);
+
+const dpr=Math.min(window.devicePixelRatio||1,2);
+canvas.width=W*dpr; canvas.height=H*dpr;
+canvas.style.aspectRatio=W+'/'+H;
+ctx.setTransform(dpr,0,0,dpr,0,0);
+
+/* ============================================================
+   DIBUJO
+   ============================================================ */
+function pathPts(pts){
+  ctx.beginPath();
+  ctx.moveTo(px(pts[0][0]),py(pts[0][1]));
+  for(let i=1;i<pts.length;i++) ctx.lineTo(px(pts[i][0]),py(pts[i][1]));
+  ctx.closePath();
+}
+
+function drawAxes(){
+  ctx.save();
+  // marco
+  ctx.strokeStyle='rgba(120,150,200,.35)'; ctx.lineWidth=1.2;
+  ctx.strokeRect(X0,Y1,X1-X0,Y0-Y1);
+
+  ctx.font='11px ui-sans-serif,system-ui,sans-serif';
+  ctx.fillStyle='#8fa2c4';
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  for(let i=0;i<=10;i++){
+    const x=px(i*10);
+    ctx.strokeStyle='rgba(120,150,200,.45)';
+    ctx.beginPath(); ctx.moveTo(x,Y0); ctx.lineTo(x,Y0+5); ctx.stroke();
+    ctx.fillText(String(i*10),x,Y0+9);
+  }
+  ctx.textAlign='right'; ctx.textBaseline='middle';
+  for(let i=0;i<=10;i++){
+    const y=py(i*10);
+    ctx.strokeStyle='rgba(120,150,200,.45)';
+    ctx.beginPath(); ctx.moveTo(X0-5,y); ctx.lineTo(X0,y); ctx.stroke();
+    ctx.fillText(String(i*100),X0-9,y);
+  }
+  ctx.fillStyle='#9db0d0'; ctx.font='600 12px ui-sans-serif,system-ui,sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  ctx.fillText('Composición  (% B)',(X0+X1)/2, Y0+34);
+
+  ctx.save();
+  ctx.translate(20,(Y0+Y1)/2); ctx.rotate(-Math.PI/2);
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('Temperatura (°C)',0,0);
+  ctx.restore();
+  ctx.restore();
+}
+
+function draw(){
+  const d=DIAGRAMS[state.key];
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0a0f18';
+  ctx.fillRect(X0,Y1,X1-X0,Y0-Y1);
+
+  // rejilla
+  ctx.strokeStyle='rgba(120,150,200,.075)'; ctx.lineWidth=1;
+  for(let i=1;i<10;i++){
+    const x=px(i*10);
+    ctx.beginPath(); ctx.moveTo(x,Y1); ctx.lineTo(x,Y0); ctx.stroke();
+    const y=py(i*10);
+    ctx.beginPath(); ctx.moveTo(X0,y); ctx.lineTo(X1,y); ctx.stroke();
+  }
+
+  // regiones
+  for(const r of d.regiones){ pathPts(r.pts); ctx.fillStyle=r.fill; ctx.fill(); }
+  for(const r of d.regiones){
+    pathPts(r.pts);
+    ctx.strokeStyle='rgba(200,220,255,.10)'; ctx.lineWidth=1; ctx.stroke();
+  }
+
+  // curvas destacadas
+  if(state.showLines){
+    for(const c of d.curvas){
+      ctx.beginPath();
+      c.pts.forEach((p,i)=> i? ctx.lineTo(px(p[0]),py(p[1])) : ctx.moveTo(px(p[0]),py(p[1])));
+      ctx.strokeStyle=c.color; ctx.lineWidth=c.w||2.2;
+      ctx.setLineDash(c.dash||[]);
+      ctx.lineCap='round';
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  // horizontales invariantes
+  for(const h of d.horizontales){
+    const y=py(h.y);
+    ctx.beginPath(); ctx.moveTo(px(h.x0),y); ctx.lineTo(px(h.x1),y);
+    ctx.strokeStyle='#ff5c7a'; ctx.lineWidth=2.6; ctx.stroke();
+    // etiqueta
+    ctx.font='600 10.5px ui-sans-serif,system-ui,sans-serif';
+    const t=h.label+' · '+Math.round(h.y*10)+' °C';
+    const tw=ctx.measureText(t).width;
+    const cx=(px(h.x0)+px(h.x1))/2;
+    ctx.fillStyle='rgba(255,92,122,.16)';
+    ctx.fillRect(cx-tw/2-6,y-16,tw+12,14);
+    ctx.fillStyle='#ff9db0'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(t,cx,y-9);
+  }
+
+  // etiquetas de regiones
+  if(state.showLabels){
+    ctx.font='600 12px ui-sans-serif,system-ui,sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    for(const r of d.regiones){
+      if(Math.abs(polyArea(r.pts))<26) continue;
+      const c=polyCentroid(r.pts);
+      ctx.lineWidth=4; ctx.strokeStyle='rgba(6,10,18,.92)';
+      ctx.strokeText(r.nombre,px(c[0]),py(c[1]));
+      ctx.fillStyle='#e3ecff';
+      ctx.fillText(r.nombre,px(c[0]),py(c[1]));
+    }
+  }
+
+  // puntos clave
+  if(state.showPoints){
+    for(const p of d.puntos){
+      const X=px(p.x), Y=py(p.y);
+      ctx.beginPath(); ctx.arc(X,Y,4.2,0,Math.PI*2);
+      ctx.fillStyle='#ffffff'; ctx.fill();
+      ctx.strokeStyle='#ff5c7a'; ctx.lineWidth=2; ctx.stroke();
+      if(p.txt){
+        ctx.font='600 11px ui-sans-serif,system-ui,sans-serif';
+        ctx.textAlign=p.al||'center';
+        ctx.textBaseline='middle';
+        const tx=X+(p.dx||0), ty=Y+(p.dy||0);
+        ctx.lineWidth=3.5; ctx.strokeStyle='rgba(6,10,18,.92)';
+        ctx.strokeText(p.txt,tx,ty);
+        ctx.fillStyle='#cfe0ff';
+        ctx.fillText(p.txt,tx,ty);
+      }
+    }
+  }
+
+  // sonda
+  drawProbe(d);
+  drawAxes();
+}
+
+function drawProbe(d){
+  const [x,y]=state.probe;
+  const region=regionAt(d,[x,y]);
+
+  // tie line
+  if(state.showTie && region && region.tipo===2){
+    const xs=hCross(region.pts,y);
+    if(xs.length>=2){
+      const xl=xs[0], xr=xs[xs.length-1];
+      const Y=py(y);
+      ctx.save();
+      ctx.setLineDash([5,5]);
+      ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(px(xl),Y); ctx.lineTo(px(xr),Y); ctx.stroke();
+      ctx.restore();
+      // extremos
+      for(const xe of [xl,xr]){
+        ctx.beginPath(); ctx.arc(px(xe),Y,4,0,Math.PI*2);
+        ctx.fillStyle='rgba(255,255,255,.85)'; ctx.fill();
+      }
+      // etiquetas composición
+      ctx.font='600 10.5px ui-sans-serif,system-ui,sans-serif';
+      ctx.fillStyle='#cfe0ff'; ctx.textAlign='center'; ctx.textBaseline='bottom';
+      ctx.fillText(xl.toFixed(1)+'%',px(xl),Y-7);
+      ctx.fillText(xr.toFixed(1)+'%',px(xr),Y-7);
+    }
+  }
+
+  // crosshair
+  const X=px(x), Y=py(y);
+  ctx.save();
+  ctx.setLineDash([3,4]);
+  ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(X,Y1); ctx.lineTo(X,Y0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X0,Y); ctx.lineTo(X1,Y); ctx.stroke();
+  ctx.restore();
+
+  // punto
+  ctx.beginPath(); ctx.arc(X,Y,6.5,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,.16)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(X,Y,4.5,0,Math.PI*2);
+  ctx.fillStyle='#ffffff'; ctx.fill();
+  ctx.strokeStyle='#4d8bff'; ctx.lineWidth=2; ctx.stroke();
+}
+
+/* ============================================================
+   INFO + REGLA DE LA PALANCA
+   ============================================================ */
+function regionAt(d,pt){
+  for(const r of d.regiones){
+    if(pointInPoly(pt,r.pts)) return r;
+  }
+  return null;
+}
+
+function updateInfo(){
+  const d=DIAGRAMS[state.key];
+  const [x,y]=state.probe;
+  const region=regionAt(d,[x,y]);
+
+  document.getElementById('iX').textContent=x.toFixed(1)+' % B';
+  document.getElementById('iT').textContent=Math.round(y*10)+' °C';
+  document.getElementById('iR').textContent=region?region.nombre:'—';
+  document.getElementById('iF').textContent=region?region.fases.join(' + '):'—';
+
+  const lev=document.getElementById('iLever');
+  if(region && region.tipo===2){
+    const xs=hCross(region.pts,y);
+    if(xs.length>=2){
+      const xl=xs[0], xr=xs[xs.length-1];
+      const span=xr-xl;
+      if(Math.abs(span)>0.01){
+        const fR=(x-xl)/span;   // fracción de la fase "derecha"
+        const fL=1-fR;
+        const A=region.fases[0], Bp=region.fases[1];
+        lev.innerHTML =
+          '<div class="lever">'+
+          '<div style="color:#8fa2c4;margin-bottom:5px">Regla de la palanca · T='+Math.round(y*10)+' °C</div>'+
+          '<div>Extremos: <b style="color:#fff">'+xl.toFixed(1)+'%</b> y <b style="color:#fff">'+xr.toFixed(1)+'%</b></div>'+
+          '<div><span class="f">f('+A+')</span> = ('+xr.toFixed(1)+' − '+x.toFixed(1)+') / '+(xr-xl).toFixed(1)+
+          ' = <b>'+(fL*100).toFixed(1)+'%</b></div>'+
+          '<div><span class="g">f('+Bp+')</span> = ('+x.toFixed(1)+' − '+xl.toFixed(1)+') / '+(xr-xl).toFixed(1)+
+          ' = <b>'+(fR*100).toFixed(1)+'%</b></div>'+
+          '</div>';
+      } else lev.innerHTML='';
+    } else lev.innerHTML='';
+  } else if(region){
+    lev.innerHTML='<div class="lever" style="color:#8fa2c4">Fase única: 100 % <b style="color:#fff">'+
+                  region.fases[0]+'</b></div>';
+  } else {
+    lev.innerHTML='';
+  }
+
+  const reac=document.getElementById('iReac');
+  reac.innerHTML='<b>'+d.formula+'</b><br>'+d.nota;
+}
+
+/* ============================================================
+   INTERACCIÓN
+   ============================================================ */
+function setProbeFromEvent(e){
+  const r=canvas.getBoundingClientRect();
+  const cx=(e.touches?e.touches[0].clientX:e.clientX);
+  const cy=(e.touches?e.touches[0].clientY:e.clientY);
+  const lx=(cx-r.left)*(W/r.width);
+  const ly=(cy-r.top)*(H/r.height);
+  state.probe[0]=clamp((lx-X0)/(X1-X0)*100,0,100);
+  state.probe[1]=clamp((Y0-ly)/(Y0-Y1)*100,0,100);
+  draw(); updateInfo();
+}
+canvas.addEventListener('mousemove',setProbeFromEvent);
+canvas.addEventListener('mousedown',setProbeFromEvent);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();setProbeFromEvent(e);},{passive:false});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();setProbeFromEvent(e);},{passive:false});
+
+/* botones */
+const btns=document.getElementById('btns');
+ORDER.forEach(k=>{
+  const b=document.createElement('button');
+  b.className='btn'+(k===state.key?' on':'');
+  b.textContent=NOMBRES[k];
+  b.dataset.k=k;
+  b.onclick=()=>{
+    state.key=k;
+    [...btns.children].forEach(c=>c.classList.toggle('on',c.dataset.k===k));
+    draw(); updateInfo();
+  };
+  btns.appendChild(b);
+});
+
+/* checkboxes */
+document.getElementById('cLab').onchange=e=>{state.showLabels=e.target.checked;draw();};
+document.getElementById('cLin').onchange=e=>{state.showLines=e.target.checked;draw();};
+document.getElementById('cPun').onchange=e=>{state.showPoints=e.target.checked;draw();};
+document.getElementById('cTie').onchange=e=>{state.showTie=e.target.checked;draw();};
+
+/* arranque */
+draw();
+updateInfo();
+</script>
+</body>
+</html>

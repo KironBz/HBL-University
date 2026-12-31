@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Interactivo de Diagrama de Fases Binario</title>
+  <style>/*! MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-30{z-index:30}.order-1{order:1}.order-2{order:2}.order-3{order:3}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:.25rem;margin-bottom:.25rem}.my-1\.5{margin-top:.375rem;margin-bottom:.375rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mt-0\.5{margin-top:.125rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-1\.5{height:.375rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-\[145px\]{height:145px}.h-full{height:100%}.max-h-\[200px\]{max-height:200px}.min-h-screen{min-height:100vh}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[1600px\]{max-width:1600px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-sky-500\/20{border-color:rgba(14,165,233,.2)}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-slate-800\/60{border-color:rgba(30,41,59,.6)}.border-slate-800\/80{border-color:rgba(30,41,59,.8)}.border-slate-800\/90{border-color:rgba(30,41,59,.9)}.bg-\[\#060a14\]{--tw-bg-opacity:1;background-color:rgb(6 10 20/var(--tw-bg-opacity,1))}.bg-\[\#080d1a\]{--tw-bg-opacity:1;background-color:rgb(8 13 26/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-slate-950\/80{background-color:rgba(2,6,23,.8)}.bg-slate-950\/90{background-color:rgba(2,6,23,.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgba(14,165,233,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-3{padding-top:.75rem}.pb-3,.py-3{padding-bottom:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.font-mono{font-family:JetBrains Mono,monospace}.font-sans{font-family:Inter,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-300\/90{color:rgba(110,231,183,.9)}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-rose-500{accent-color:#f43f5e}.accent-sky-500{accent-color:#0ea5e9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-emerald-600\/20{--tw-shadow-color:rgba(5,150,105,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-sky-500\/20{--tw-shadow-color:rgba(14,165,233,.2);--tw-shadow:var(--tw-shadow-colored)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-sky-400{--tw-ring-opacity:1;--tw-ring-color:rgb(56 189 248/var(--tw-ring-opacity,1))}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-all{transition-duration:.15s}.selection\:bg-sky-500\/30 ::-moz-selection{background-color:rgba(14,165,233,.3)}.selection\:bg-sky-500\/30 ::selection{background-color:rgba(14,165,233,.3)}.selection\:text-sky-200 ::-moz-selection{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.selection\:text-sky-200 ::selection{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.selection\:bg-sky-500\/30::-moz-selection{background-color:rgba(14,165,233,.3)}.selection\:bg-sky-500\/30::selection{background-color:rgba(14,165,233,.3)}.selection\:text-sky-200::-moz-selection{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.selection\:text-sky-200::selection{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-sky-500\/25:hover{background-color:rgba(14,165,233,.25)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:inline-flex{display:inline-flex}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:p-4{padding:1rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1280px){.xl\:order-1{order:1}.xl\:order-2{order:2}.xl\:col-span-3{grid-column:span 3/span 3}.xl\:col-span-6{grid-column:span 6/span 6}.xl\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.xl\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}</style>
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    /* Barras de desplazamiento sutiles estilo laboratorio */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 360px;
+    }
+    @media (max-width: 768px) {
+      .canvas-container {
+        aspect-ratio: 4 / 3;
+        min-height: 300px;
+      }
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    .badge-glow {
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Encabezado Superior -->
+  <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
+            Simulador de Diagrama de Fases Binario (A – B)
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20">
+              Metalurgia & Ciencia de Materiales
+            </span>
+          </h1>
+          <p class="text-xs text-slate-400">Explorador interactivo de líneas límite, reacciones invariantes, regla de la palanca y microestructuras</p>
+        </div>
+      </div>
+
+      <!-- Controles rápidos superiores -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnResetHighlight" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+          <span>Limpiar Resaltado</span>
+        </button>
+        <button id="btnToggleLabels" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 transition">
+          Etiquetas: ON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+    <!-- Columna Izquierda: Selector de Líneas y Reacciones Invariantes (3 cols) -->
+    <aside class="xl:col-span-3 flex flex-col gap-4 order-2 xl:order-1">
+
+      <!-- Panel de Líneas Principales -->
+      <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 shadow-xl">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            Líneas y Puntos Críticos
+          </h2>
+          <span class="text-[11px] text-slate-500">Clic para enfocar</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2" id="linesButtonsContainer">
+          <!-- Generado por JS -->
+        </div>
+      </section>
+
+      <!-- Panel de Reacciones Invariantes -->
+      <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 shadow-xl flex-1 flex flex-col">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Reacciones Invariantes (3 Fases)
+          </h2>
+          <span class="text-[11px] font-mono text-slate-500">F = 0 (P=cte)</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2" id="reactionsButtonsContainer">
+          <!-- Generado por JS -->
+        </div>
+
+        <!-- Tarjeta de Explicación Didáctica -->
+        <div id="featureDetailCard" class="mt-3 p-3 rounded-lg bg-slate-950/90 border border-slate-800 text-xs leading-relaxed">
+          <div class="flex items-center justify-between mb-1">
+            <span id="detailTitle" class="font-bold text-sky-400 text-sm">Vista General del Sistema</span>
+            <span id="detailBadge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Sistema Completo</span>
+          </div>
+          <div id="detailEquation" class="font-mono text-amber-300 font-semibold my-1.5 text-xs bg-slate-900/90 px-2 py-1 rounded border border-slate-800/80 hidden"></div>
+          <p id="detailDesc" class="text-slate-300">
+            Mueve el cursor o haz clic sobre cualquier punto del diagrama para calcular la <strong>Regla de la Palanca</strong> en tiempo real, o selecciona una línea o reacción invariante para ver su firma gráfica característica.
+          </p>
+          <div id="detailVisualTip" class="mt-2 pt-2 border-t border-slate-800/80 text-[11px] text-emerald-300/90 flex items-start gap-1.5">
+            <span class="font-bold">Firma gráfica:</span>
+            <span id="detailTipText">Cada reacción invariante forma una isoterma horizontal donde convergen tres regiones de fase.</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Columna Central: Lienzo Principal del Diagrama de Fases (6 cols) -->
+    <section class="xl:col-span-6 flex flex-col gap-4 order-1 xl:order-2">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-2xl flex flex-col">
+        <!-- Barra de estado superior del diagrama -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <div class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 font-mono text-xs">
+              <span class="text-slate-400">T:</span>
+              <span id="readoutTemp" class="text-rose-400 font-bold">850 °C</span>
+            </div>
+            <div class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 font-mono text-xs">
+              <span class="text-slate-400">Comp:</span>
+              <span id="readoutComp" class="text-sky-400 font-bold">40.0% B</span>
+              <span id="readoutCompA" class="text-slate-500 text-[11px]">(60.0% A)</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">Estado:</span>
+            <span id="readoutRegion" class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold text-xs">
+              Región Bifásica (L + α)
+            </span>
+          </div>
+        </div>
+
+        <!-- Canvas Interactivo -->
+        <div class="canvas-container rounded-lg overflow-hidden border border-slate-800 bg-[#080d1a]">
+          <canvas id="phaseCanvas"></canvas>
+        </div>
+
+        <!-- Panel inferior: Regla de la Palanca (Tie-Line) -->
+        <div class="mt-3 p-3 rounded-lg bg-slate-950/90 border border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+              </svg>
+              Cálculo de Equilibrio y Regla de la Palanca (Línea de Reparto / Tie-Line)
+            </h3>
+            <span id="tieLineStatus" class="text-[11px] font-mono text-slate-400">Fija un punto con clic o mueve el cursor</span>
+          </div>
+
+          <div id="leverRuleContent" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <!-- Fase 1 -->
+            <div class="p-2.5 rounded bg-slate-900 border border-slate-800/90 flex flex-col justify-between">
+              <div class="flex justify-between items-center mb-1">
+                <span id="phase1Name" class="font-bold text-sky-300">Fase Izquierda (α)</span>
+                <span id="phase1Comp" class="font-mono text-slate-300">C<sub>α</sub> = 12.0% B</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden my-1">
+                <div id="phase1Bar" class="bg-sky-500 h-full transition-all duration-150" style="width: 45%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+                <span>Fracción másica (W<sub>1</sub>):</span>
+                <span id="phase1Frac" class="text-white font-bold">45.0%</span>
+              </div>
+            </div>
+
+            <!-- Fase 2 -->
+            <div class="p-2.5 rounded bg-slate-900 border border-slate-800/90 flex flex-col justify-between">
+              <div class="flex justify-between items-center mb-1">
+                <span id="phase2Name" class="font-bold text-amber-300">Fase Derecha (L)</span>
+                <span id="phase2Comp" class="font-mono text-slate-300">C<sub>L</sub> = 62.9% B</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden my-1">
+                <div id="phase2Bar" class="bg-amber-500 h-full transition-all duration-150" style="width: 55%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+                <span>Fracción másica (W<sub>2</sub>):</span>
+                <span id="phase2Frac" class="text-white font-bold">55.0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="leverFormulaBox" class="mt-2 text-[11px] font-mono text-slate-400 bg-slate-900/60 px-2.5 py-1.5 rounded border border-slate-800/60 overflow-x-auto whitespace-nowrap">
+            W<sub>α</sub> = (C<sub>L</sub> - C<sub>0</sub>) / (C<sub>L</sub> - C<sub>α</sub>) &nbsp;|&nbsp; W<sub>L</sub> = (C<sub>0</sub> - C<sub>α</sub>) / (C<sub>L</sub> - C<sub>α</sub>)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Columna Derecha: Simulación de Enfriamiento Vertical (Isopleta), Curva T-t y Microestructura (3 cols) -->
+    <aside class="xl:col-span-3 flex flex-col gap-4 order-3">
+      <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 shadow-xl flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Enfriamiento Isopleta & Microestructura
+          </h2>
+          <button id="btnPlayCool" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1 shadow-md shadow-emerald-600/20">
+            <span id="playIcon">▶</span>
+            <span id="playText">Enfriar</span>
+          </button>
+        </div>
+
+        <!-- Deslizadores de Aleación (C0) y Temperatura (T) -->
+        <div class="space-y-2.5 bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="sliderComp" class="text-slate-300 font-medium">Aleación Nominal (C<sub>0</sub>):</label>
+              <span id="labelSliderComp" class="font-mono font-bold text-sky-400">38.0% B</span>
+            </div>
+            <input id="sliderComp" type="range" min="0" max="100" step="0.5" value="38" class="w-full accent-sky-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg" />
+            <div class="flex justify-between text-[10px] text-slate-500 font-mono mt-0.5">
+              <span>0% B (A puro)</span>
+              <span>38% (Eutéc.)</span>
+              <span>100% B</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="sliderTemp" class="text-slate-300 font-medium">Temperatura Actual (T):</label>
+              <span id="labelSliderTemp" class="font-mono font-bold text-rose-400">1150 °C</span>
+            </div>
+            <input id="sliderTemp" type="range" min="200" max="1400" step="5" value="1150" class="w-full accent-rose-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg" />
+            <div class="flex justify-between text-[10px] text-slate-500 font-mono mt-0.5">
+              <span>200 °C</span>
+              <span>800 °C</span>
+              <span>1400 °C</span>
+            </div>
+          </div>
+
+          <!-- Presets rápidos de aleaciones interesantes -->
+          <div class="pt-1">
+            <span class="text-[10px] uppercase tracking-wider text-slate-500 block mb-1">Aleaciones de Prueba Rápida:</span>
+            <div class="grid grid-cols-3 gap-1">
+              <button data-comp="18" class="preset-comp-btn px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono text-slate-200 border border-slate-700 transition">18% B (Perit.)</button>
+              <button data-comp="38" class="preset-comp-btn px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono text-amber-300 border border-slate-700 transition">38% B (Eutéc.)</button>
+              <button data-comp="74" class="preset-comp-btn px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono text-purple-300 border border-slate-700 transition">74% B (Eutec.oid)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini-Canvas: Microestructura Esquemática -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-semibold text-slate-300">Microestructura Esquemática (Metalografía)</span>
+            <span id="microTag" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">100% Líquido</span>
+          </div>
+          <div class="w-full aspect-square max-h-[200px] mx-auto rounded-md overflow-hidden border border-slate-800 bg-[#060a14]">
+            <canvas id="microCanvas"></canvas>
+          </div>
+          <p id="microDescription" class="mt-2 text-[11px] text-slate-400 leading-snug">
+            Fundido homogéneo sin núcleos cristalinos. Movilidad atómica máxima.
+          </p>
+        </div>
+
+        <!-- Mini-Canvas: Curva de Enfriamiento (T vs Tiempo) -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-semibold text-slate-300">Curva de Enfriamiento (T vs. Tiempo)</span>
+            <span class="text-[10px] font-mono text-slate-500">Detenciones Térmicas</span>
+          </div>
+          <div class="w-full h-[145px] rounded-md overflow-hidden border border-slate-800 bg-[#060a14]">
+            <canvas id="coolingCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+  </main>
+
+  <script>
+    /**
+     * SIMULADOR INTERACTIVO DE DIAGRAMA DE FASES BINARIO (A - B)
+     * -----------------------------------------------------------
+     * Arquitectura matemática autocontenida que modela un diagrama de fases
+     * binario completo con:
+     *  - Líquido homogéneo (L) y laguna de inmiscibilidad líquida (L1 + L2)
+     *  - Soluciones sólidas terminales: α (rica en A), β (rica en B)
+     *  - Fase intermedia / solución sólida central: γ (alrededor de 74% B)
+     *  - Compuesto intermetálico estequiométrico / fase δ (en 52% B)
+     *  - Todas las reacciones invariantes:
+     *      1. Monotéctica (1120 °C, 12% B): L1 (12%) -> α (4%) + L2 (24%)
+     *      2. Peritéctica (980 °C, 22% B): L (28%) + α (11%) -> α' / β1 (22%) [modelado con fase η en 22% B para claridad pedagógica]
+     *      3. Sintéctica   (860 °C, 52% B): L1 (46%) + L2 (58%) -> δ (52%)
+     *      4. Eutéctica    (720 °C, 38% B): L (38%) -> η (26%) + δ (52%)
+     *      5. Eutectoide   (560 °C, 74% B): γ (74%) -> δ (52%) + β (91%)
+     *      6. Peritectoide (430 °C, 63% B): δ (52%) + γ (72%) -> ε (63%)
+     */
+
+    // =========================================================================
+    // 1. DEFINICIÓN GEOMÉTRICA Y TERMODINÁMICA DEL DIAGRAMA DE FASES
+    // =========================================================================
+    const T_MIN = 200;
+    const T_MAX = 1400;
+    const C_MIN = 0;
+    const C_MAX = 100;
+
+    // Puntos clave y líneas del diagrama (Coordenadas [Composición %B, Temperatura °C])
+    // Diseñado cuidadosamente para que todas las regiones y reacciones sean topológicamente
+    // consistentes, visualmente claras y pedagógicamente exactas.
+    const DIAGRAM_DATA = {
+      tmA: { c: 0, t: 1280, label: 'Tm(A) = 1280 °C' },
+      tmB: { c: 100, t: 1180, label: 'Tm(B) = 1180 °C' },
+
+      // Polígonos de regiones monofásicas (en orden horario)
+      // 1. Solución sólida α (izquierda, 0% a 11% B)
+      polyAlpha: [
+        [0, 200], [0, 1280], [4, 1120], [11, 980], [9, 720], [5, 200]
+      ],
+      // 2. Fase intermedia η (formada por peritéctica en 22% B, 980 °C)
+      polyEta: [
+        [18, 200], [18, 720], [22, 980], [26, 720], [24, 200]
+      ],
+      // 3. Fase intermedia δ (formada por sintéctica en 52% B, 860 °C)
+      polyDelta: [
+        [49, 200], [49, 430], [50, 560], [50, 720], [52, 860], [54, 720], [54, 560], [53, 430], [53, 200]
+      ],
+      // 4. Fase intermedia ε (formada por peritectoide en 63% B, 430 °C)
+      polyEpsilon: [
+        [60, 200], [63, 430], [66, 200]
+      ],
+      // 5. Solución sólida γ (alta temperatura a la derecha, eutectoide en 74% B, 560 °C)
+      polyGamma: [
+        [68, 720], [74, 1020], [82, 720], [74, 560], [72, 430], [70, 560]
+      ],
+      // 6. Solución sólida terminal β (extremo derecho, 88% a 100% B)
+      polyBeta: [
+        [93, 200], [91, 560], [88, 720], [95, 1020], [100, 1180], [100, 200]
+      ],
+      // 7. Laguna de miscibilidad líquida izquierda (Monotéctica: domo L1 + L2)
+      polyDomeMono: [
+        [12, 1120], [15, 1210], [18, 1245], [21, 1210], [24, 1120]
+      ],
+      // 8. Laguna de miscibilidad líquida central (Sintéctica: domo L1 + L2 sobre δ)
+      polyDomeSynt: [
+        [46, 860], [49, 960], [52, 995], [55, 960], [58, 860]
+      ],
+
+      // Líneas principales para resaltado interactivo
+      lines: {
+        liquidus: [
+          // Tramo A -> Monotéctica -> Peritéctica -> Eutéctica
+          [[0, 1280], [6, 1200], [12, 1120]],
+          [[24, 1120], [26, 1050], [28, 980], [33, 850], [38, 720]],
+          // Tramo Eutéctica -> Sintéctica
+          [[38, 720], [42, 790], [46, 860]],
+          // Tramo Sintéctica -> Eutéctica secundaria / congruente γ -> B
+          [[58, 860], [63, 940], [74, 1020], [85, 960], [95, 1020], [100, 1180]]
+        ],
+        solidus: [
+          [[0, 1280], [4, 1120], [11, 980]],
+          [[11, 980], [22, 980], [26, 720]],
+          [[26, 720], [38, 720], [50, 720]],
+          [[50, 720], [52, 860], [54, 720]],
+          [[54, 720], [68, 720], [74, 1020], [82, 720]],
+          [[82, 720], [88, 720], [95, 1020], [100, 1180]]
+        ],
+        solvus: [
+          [[11, 980], [9, 720], [5, 200]],
+          [[18, 720], [18, 200]],
+          [[26, 720], [24, 200]],
+          [[50, 720], [50, 560], [49, 430], [49, 200]],
+          [[54, 720], [54, 560], [53, 430], [53, 200]],
+          [[68, 720], [70, 560], [72, 430], [74, 560], [82, 720]],
+          [[88, 720], [91, 560], [93, 200]],
+          [[60, 200], [63, 430], [66, 200]]
+        ],
+        tm: [
+          [[0, 1280]],
+          [[100, 1180]]
+        ]
+      },
+
+      // Reacciones Invariantes
+      reactions: {
+        eutectica: {
+          id: 'eutectica',
+          name: 'Eutéctica',
+          symbol: 'E',
+          equation: 'L (38% B)  ⇄  η (26% B) + δ (52% B)',
+          temp: 720,
+          comp: 38,
+          leftComp: 26,
+          rightComp: 52,
+          color: '#f59e0b',
+          desc: 'Un líquido homogéneo se transforma isotérmicamente al enfriarse en dos fases sólidas distintas simultáneamente. Produce una microestructura laminar o globular muy fina.',
+          visualTip: 'Forma una "V" (valle) en la línea Liquidus que toca exactamente una meseta horizontal (isoterma eutéctica).'
+        },
+        eutectoide: {
+          id: 'eutectoide',
+          name: 'Eutectoide',
+          symbol: 'Ed',
+          equation: 'γ (74% B)  ⇄  δ (54% B) + β (91% B)',
+          temp: 560,
+          comp: 74,
+          leftComp: 54,
+          rightComp: 91,
+          color: '#a855f7',
+          desc: 'Análoga a la eutéctica pero ocurre 100% en estado sólido: una fase sólida (γ) se descompone en dos fases sólidas nuevas (δ + β), como la perlita en los aceros.',
+          visualTip: 'Forma una "V" hacia abajo delimitada por líneas Solvus sobre una horizontal, completamente dentro de la zona sólida.'
+        },
+        peritectica: {
+          id: 'peritectica',
+          name: 'Peritéctica',
+          symbol: 'P',
+          equation: 'L (28% B) + α (11% B)  ⇄  η (22% B)',
+          temp: 980,
+          comp: 22,
+          leftComp: 11,
+          rightComp: 28,
+          color: '#38bdf8',
+          desc: 'Al enfriar, una fase líquida reacciona con una fase sólida primaria existente (α) para formar una nueva fase sólida intermedia (η) que las separa.',
+          visualTip: 'Forma una "V" invertida (pico hacia arriba) apuntando hacia la línea horizontal desde abajo.'
+        },
+        peritectoide: {
+          id: 'peritectoide',
+          name: 'Peritectoide',
+          symbol: 'Pd',
+          equation: 'δ (53% B) + γ (72% B)  ⇄  ε (63% B)',
+          temp: 430,
+          comp: 63,
+          leftComp: 53,
+          rightComp: 72,
+          color: '#10b981',
+          desc: 'Reacción en estado sólido donde dos fases sólidas (δ + γ) reaccionan al enfriarse para generar una tercera fase sólida intermedia (ε).',
+          visualTip: 'Pico o domo en punta ("Λ") hacia arriba dentro del dominio sólido que toca la isoterma invariante desde abajo.'
+        },
+        monotectica: {
+          id: 'monotectica',
+          name: 'Monotéctica',
+          symbol: 'M',
+          equation: 'L₁ (12% B)  ⇄  α (4% B) + L₂ (24% B)',
+          temp: 1120,
+          comp: 12,
+          leftComp: 4,
+          rightComp: 24,
+          color: '#f43f5e',
+          desc: 'Un líquido (L₁) se descompone isotérmicamente en un sólido (α) y un segundo líquido (L₂) inmiscible de distinta composición.',
+          visualTip: 'Se distingue por un domo de inmiscibilidad líquida (L₁ + L₂) cuyo extremo inferior toca la horizontal junto al inicio del Solidus.'
+        },
+        sintectica: {
+          id: 'sintectica',
+          name: 'Sintéctica',
+          symbol: 'S',
+          equation: 'L₁ (46% B) + L₂ (58% B)  ⇄  δ (52% B)',
+          temp: 860,
+          comp: 52,
+          leftComp: 46,
+          rightComp: 58,
+          color: '#ec4899',
+          desc: 'Dos líquidos inmiscibles (L₁ y L₂) reaccionan al enfriarse para formar directamente un compuesto o fase sólida única (δ) entre ambos.',
+          visualTip: 'Un domo de dos líquidos (L₁ + L₂) descansa sobre la horizontal, y justo debajo nace un pico agudo hacia arriba de la fase sólida δ.'
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. MOTOR DE EVALUACIÓN DE FASES Y REGLA DE LA PALANCA
+    // =========================================================================
+
+    // Algoritmo ray-casting para verificar si un punto (c, t) está dentro de un polígono
+    function pointInPolygon(c, t, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], yi = poly[i][1];
+        const xj = poly[j][0], yj = poly[j][1];
+        const intersect = ((yi > t) !== (yj > t)) &&
+          (c < (xj - xi) * (t - yi) / (yj - yi + 1e-9) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    // Interpolación lineal en una polilínea respecto a T (devuelve C dado T)
+    function interpCAtT(segments, t) {
+      for (const seg of segments) {
+        for (let i = 0; i < seg.length - 1; i++) {
+          const [c1, t1] = seg[i];
+          const [c2, t2] = seg[i + 1];
+          if ((t >= t1 && t <= t2) || (t >= t2 && t <= t1)) {
+            if (Math.abs(t2 - t1) < 1e-6) return (c1 + c2) / 2;
+            return c1 + (c2 - c1) * ((t - t1) / (t2 - t1));
+          }
+        }
+      }
+      return null;
+    }
+
+    /**
+     * Determina el estado termodinámico completo en (c, t):
+     * - tipo: 'single' | 'two-phase'
+     * - regionName: Nombre legible (ej. "L + α", "Eutéctica η + δ", etc.)
+     * - phase1, phase2: Nombres de fases
+     * - c1, c2: Composiciones de equilibrio en los extremos de la línea de reparto
+     * - w1, w2: Fracciones másicas según la Regla de la Palanca
+     */
+    function evaluatePhaseState(c, t) {
+      c = Math.max(0, Math.min(100, c));
+      t = Math.max(T_MIN, Math.min(T_MAX, t));
+
+      // 1. Verificar regiones monofásicas sólidas
+      if (pointInPolygon(c, t, DIAGRAM_DATA.polyAlpha)) {
+        return { type: 'single', regionName: 'Solución Sólida α', phase1: 'α', c1: c, w1: 1, color: '#38bdf8' };
+      }
+      if (pointInPolygon(c, t, DIAGRAM_DATA.polyEta)) {
+        return { type: 'single', regionName: 'Fase Intermedia η', phase1: 'η', c1: c, w1: 1, color: '#22d3ee' };
+      }
+      if (pointInPolygon(c, t, DIAGRAM_DATA.polyDelta)) {
+        return { type: 'single', regionName: 'Compuesto / Fase δ', phase1: 'δ', c1: c, w1: 1, color: '#f59e0b' };
+      }
+      if (pointInPolygon(c, t, DIAGRAM_DATA.polyEpsilon)) {
+        return { type: 'single', regionName: 'Fase Intermedia ε', phase1: 'ε', c1: c, w1: 1, color: '#10b981' };
+      }
+      if (pointInPolygon(c, t, DIAGRAM_DATA.polyGamma)) {
+        return { type: 'single', regionName: 'Solución Sólida γ', phase1: 'γ', c1: c, w1: 1, color: '#a855f7' };
+      }
+      if (pointInPolygon(c, t, DIAGRAM_DATA.polyBeta)) {
+        return { type: 'single', regionName: 'Solución Sólida β', phase1: 'β', c1: c, w1: 1, color: '#fb7185' };
+      }
+
+      // 2. Verificar domos de inmiscibilidad líquida (L1 + L2)
+      if (pointInPolygon(c, t, DIAGRAM_DATA.polyDomeMono)) {
+        const cLeft = interpCAtT([[[12, 1120], [15, 1210], [18, 1245]]], t) ?? 12;
+        const cRight = interpCAtT([[[18, 1245], [21, 1210], [24, 1120]]], t) ?? 24;
+        return buildTwoPhase('L₁ + L₂ (Inmiscibles)', 'L₁', 'L₂', cLeft, cRight, c, t);
+      }
+      if (pointInPolygon(c, t, DIAGRAM_DATA.polyDomeSynt)) {
+        const cLeft = interpCAtT([[[46, 860], [49, 960], [52, 995]]], t) ?? 46;
+        const cRight = interpCAtT([[[52, 995], [55, 960], [58, 860]]], t) ?? 58;
+        return buildTwoPhase('L₁ + L₂ (Inmiscibles)', 'L₁', 'L₂', cLeft, cRight, c, t);
+      }
+
+      // 3. Regiones Bifásicas Sólido + Líquido o Sólido + Sólido por bandas de temperatura
+      // Bandas superiores (T > 980 °C)
+      if (t > 1120) {
+        const cLiqLeft = interpCAtT([[[0, 1280], [6, 1200], [12, 1120]]], t);
+        if (cLiqLeft !== null && c < cLiqLeft) {
+          const cAlpha = interpCAtT([[[0, 1280], [4, 1120]]], t) ?? 0;
+          return buildTwoPhase('α + L', 'α', 'L', cAlpha, cLiqLeft, c, t);
+        }
+        const cLiqRight = interpCAtT([[[95, 1020], [100, 1180]]], t);
+        if (cLiqRight !== null && c > cLiqRight) {
+          const cBeta = interpCAtT([[[95, 1020], [100, 1180]]], t) ?? 100;
+          // Límite sólido de beta en este tramo
+          const cSolidBeta = 95 + 5 * ((t - 1020) / (1180 - 1020));
+          const cLiquidBeta = 90 + 10 * ((t - 1020) / (1180 - 1020));
+          if (c > cLiquidBeta && c < cSolidBeta) {
+            return buildTwoPhase('L + β', 'L', 'β', cLiquidBeta, cSolidBeta, c, t);
+          }
+        }
+      }
+
+      // Banda 980 < T <= 1120 °C
+      if (t > 980 && t <= 1120) {
+        const cAlpha = interpCAtT([[[4, 1120], [11, 980]]], t) ?? 8;
+        const cLiq = interpCAtT([[[24, 1120], [26, 1050], [28, 980]]], t) ?? 26;
+        if (c >= cAlpha && c <= cLiq) {
+          return buildTwoPhase('α + L', 'α', 'L', cAlpha, cLiq, c, t);
+        }
+        if (t <= 1020 && c >= 68 && c <= 96) {
+          if (c < 74) {
+            const cL = interpCAtT([[[63, 940], [74, 1020]]], t) ?? 68;
+            const cG = interpCAtT([[[68, 720], [74, 1020]]], t) ?? 72;
+            if (c >= cL && c <= cG) return buildTwoPhase('L + γ', 'L', 'γ', cL, cG, c, t);
+          } else {
+            const cG = interpCAtT([[[74, 1020], [82, 720]]], t) ?? 76;
+            const cL = interpCAtT([[[74, 1020], [85, 960]]], t) ?? 80;
+            if (c >= cG && c <= cL) return buildTwoPhase('γ + L', 'γ', 'L', cG, cL, c, t);
+          }
+        }
+      }
+
+      // Banda 860 < T <= 980 °C
+      if (t > 860 && t <= 980) {
+        // Izquierda: α + η
+        const cAlpha = interpCAtT([[[11, 980], [9, 720]]], t) ?? 10;
+        const cEtaL = interpCAtT([[[22, 980], [18, 720]]], t) ?? 20;
+        if (c >= cAlpha && c <= cEtaL) {
+          return buildTwoPhase('α + η', 'α', 'η', cAlpha, cEtaL, c, t);
+        }
+        // Centro-izquierda: η + L
+        const cEtaR = interpCAtT([[[22, 980], [26, 720]]], t) ?? 24;
+        const cLiq1 = interpCAtT([[[28, 980], [33, 850], [38, 720]]], t) ?? 32;
+        if (c >= cEtaR && c <= cLiq1) {
+          return buildTwoPhase('η + L', 'η', 'L', cEtaR, cLiq1, c, t);
+        }
+        // Centro-derecha: L + γ y γ + L y L + β
+        const cLiq2 = interpCAtT([[[58, 860], [63, 940], [74, 1020]]], t) ?? 63;
+        const cGamL = interpCAtT([[[68, 720], [74, 1020]]], t) ?? 71;
+        if (c >= cLiq2 && c <= cGamL) {
+          return buildTwoPhase('L + γ', 'L', 'γ', cLiq2, cGamL, c, t);
+        }
+        const cGamR = interpCAtT([[[74, 1020], [82, 720]]], t) ?? 78;
+        const cLiq3 = interpCAtT([[[74, 1020], [85, 960], [95, 1020]]], t) ?? 85;
+        if (c >= cGamR && c <= cLiq3) {
+          return buildTwoPhase('γ + L', 'γ', 'L', cGamR, cLiq3, c, t);
+        }
+        const cBetaL = interpCAtT([[[88, 720], [95, 1020]]], t) ?? 92;
+        if (c >= cLiq3 && c <= cBetaL) {
+          return buildTwoPhase('L + β', 'L', 'β', cLiq3, cBetaL, c, t);
+        }
+      }
+
+      // Banda 720 < T <= 860 °C
+      if (t > 720 && t <= 860) {
+        const cAlpha = interpCAtT([[[11, 980], [9, 720]]], t) ?? 9.5;
+        const cEtaL = interpCAtT([[[22, 980], [18, 720]]], t) ?? 19;
+        if (c >= cAlpha && c <= cEtaL) {
+          return buildTwoPhase('α + η', 'α', 'η', cAlpha, cEtaL, c, t);
+        }
+        const cEtaR = interpCAtT([[[22, 980], [26, 720]]], t) ?? 25;
+        const cLiq1 = interpCAtT([[[33, 850], [38, 720]]], t) ?? 35;
+        if (c >= cEtaR && c <= cLiq1) {
+          return buildTwoPhase('η + L', 'η', 'L', cEtaR, cLiq1, c, t);
+        }
+        const cLiq2 = interpCAtT([[[38, 720], [42, 790], [46, 860]]], t) ?? 42;
+        const cDelL = interpCAtT([[[50, 720], [52, 860]]], t) ?? 51;
+        if (c >= cLiq2 && c <= cDelL) {
+          return buildTwoPhase('L + δ', 'L', 'δ', cLiq2, cDelL, c, t);
+        }
+        const cDelR = interpCAtT([[[52, 860], [54, 720]]], t) ?? 53;
+        const cLiq3 = interpCAtT([[[58, 860], [63, 940]]], t) ?? 60;
+        if (c >= cDelR && c <= cLiq3) {
+          return buildTwoPhase('δ + L', 'δ', 'L', cDelR, cLiq3, c, t);
+        }
+        const cGamL = interpCAtT([[[68, 720], [74, 1020]]], t) ?? 69;
+        if (c >= cLiq3 && c <= cGamL) {
+          return buildTwoPhase('L + γ', 'L', 'γ', cLiq3, cGamL, c, t);
+        }
+        const cGamR = interpCAtT([[[74, 1020], [82, 720]]], t) ?? 80;
+        const cBetaL = interpCAtT([[[88, 720], [95, 1020]]], t) ?? 90;
+        if (c >= cGamR && c <= cBetaL) {
+          return buildTwoPhase('γ + β', 'γ', 'β', cGamR, cBetaL, c, t);
+        }
+      }
+
+      // Banda 560 < T <= 720 °C (Todo sólido)
+      if (t > 560 && t <= 720) {
+        const cAlpha = interpCAtT([[[9, 720], [5, 200]]], t) ?? 8;
+        if (c >= cAlpha && c <= 18) return buildTwoPhase('α + η', 'α', 'η', cAlpha, 18, c, t);
+        const cEtaR = interpCAtT([[[26, 720], [24, 200]]], t) ?? 25;
+        if (c >= cEtaR && c <= 50) return buildTwoPhase('η + δ (Eutéctica)', 'η', 'δ', cEtaR, 50, c, t);
+        const cGamL = interpCAtT([[[68, 720], [70, 560]]], t) ?? 69;
+        if (c >= 54 && c <= cGamL) return buildTwoPhase('δ + γ', 'δ', 'γ', 54, cGamL, c, t);
+        const cGamR = interpCAtT([[[82, 720], [74, 560]]], t) ?? 78;
+        const cBetaL = interpCAtT([[[88, 720], [91, 560]]], t) ?? 89.5;
+        if (c >= cGamR && c <= cBetaL) return buildTwoPhase('γ + β', 'γ', 'β', cGamR, cBetaL, c, t);
+      }
+
+      // Banda 430 < T <= 560 °C (Debajo del eutectoide)
+      if (t > 430 && t <= 560) {
+        const cAlpha = interpCAtT([[[9, 720], [5, 200]]], t) ?? 7;
+        if (c >= cAlpha && c <= 18) return buildTwoPhase('α + η', 'α', 'η', cAlpha, 18, c, t);
+        const cEtaR = interpCAtT([[[26, 720], [24, 200]]], t) ?? 24.5;
+        if (c >= cEtaR && c <= 50) return buildTwoPhase('η + δ', 'η', 'δ', cEtaR, 50, c, t);
+        const cGamL = interpCAtT([[[70, 560], [72, 430]]], t) ?? 71;
+        if (c >= 54 && c <= cGamL) return buildTwoPhase('δ + γ', 'δ', 'γ', 54, cGamL, c, t);
+        const cGamR = interpCAtT([[[74, 560], [72, 430]]], t) ?? 73;
+        const cBetaL = interpCAtT([[[91, 560], [93, 200]]], t) ?? 91.5;
+        if (c >= cGamR && c <= cBetaL) return buildTwoPhase('δ + β (Eutectoide)', 'δ', 'β', 54, cBetaL, c, t);
+      }
+
+      // Banda 200 <= T <= 430 °C (Debajo del peritectoide)
+      if (t <= 430) {
+        const cAlpha = interpCAtT([[[9, 720], [5, 200]]], t) ?? 6;
+        if (c >= cAlpha && c <= 18) return buildTwoPhase('α + η', 'α', 'η', cAlpha, 18, c, t);
+        const cEtaR = interpCAtT([[[26, 720], [24, 200]]], t) ?? 24.2;
+        if (c >= cEtaR && c <= 49) return buildTwoPhase('η + δ', 'η', 'δ', cEtaR, 49, c, t);
+        const cEpsL = interpCAtT([[[63, 430], [60, 200]]], t) ?? 61.5;
+        if (c >= 53 && c <= cEpsL) return buildTwoPhase('δ + ε', 'δ', 'ε', 53, cEpsL, c, t);
+        const cEpsR = interpCAtT([[[63, 430], [66, 200]]], t) ?? 64.5;
+        const cBetaL = interpCAtT([[[91, 560], [93, 200]]], t) ?? 92.5;
+        if (c >= cEpsR && c <= cBetaL) return buildTwoPhase('ε + β', 'ε', 'β', cEpsR, cBetaL, c, t);
+      }
+
+      // Por defecto, toda la región superior abierta es Líquido homogéneo (L)
+      return { type: 'single', regionName: 'Líquido Homogéneo (L)', phase1: 'L', c1: c, w1: 1, color: '#0ea5e9' };
+    }
+
+    function buildTwoPhase(regionName, phase1, phase2, c1, c2, c0, t) {
+      const span = Math.max(0.01, c2 - c1);
+      const clampedC0 = Math.max(c1, Math.min(c2, c0));
+      // Regla de la palanca: brazos opuestos
+      const w1 = Math.max(0, Math.min(1, (c2 - clampedC0) / span));
+      const w2 = 1 - w1;
+      return {
+        type: 'two-phase',
+        regionName,
+        phase1,
+        phase2,
+        c1,
+        c2,
+        c0: clampedC0,
+        t,
+        w1,
+        w2
+      };
+    }
+
+    // =========================================================================
+    // 3. ESTADO GLOBAL DE LA APLICACIÓN Y REFERENCIAS DOM
+    // =========================================================================
+    const state = {
+      hoverC: 40,
+      hoverT: 850,
+      lockedPoint: null, // { c, t } si el usuario hace clic
+      activeHighlight: null, // clave en lines o reactions
+      showLabels: true,
+      isoComp: 38,
+      isoTemp: 1150,
+      isCooling: false,
+      animFrameId: null
+    };
+
+    const phaseCanvas = document.getElementById('phaseCanvas');
+    const ctx = phaseCanvas.getContext('2d');
+    const microCanvas = document.getElementById('microCanvas');
+    const mCtx = microCanvas.getContext('2d');
+    const coolingCanvas = document.getElementById('coolingCanvas');
+    const cCtx = coolingCanvas.getContext('2d');
+
+    // Márgenes internos del gráfico principal
+    const PAD = { top: 28, right: 28, bottom: 44, left: 54 };
+
+    function cToX(c, width) {
+      return PAD.left + ((c - C_MIN) / (C_MAX - C_MIN)) * (width - PAD.left - PAD.right);
+    }
+    function tToY(t, height) {
+      return height - PAD.bottom - ((t - T_MIN) / (T_MAX - T_MIN)) * (height - PAD.top - PAD.bottom);
+    }
+    function xToC(x, width) {
+      return C_MIN + ((x - PAD.left) / (width - PAD.left - PAD.right)) * (C_MAX - C_MIN);
+    }
+    function yToT(y, height) {
+      return T_MIN + ((height - PAD.bottom - y) / (height - PAD.top - PAD.bottom)) * (T_MAX - T_MIN);
+    }
+
+    // =========================================================================
+    // 4. CONSTRUCCIÓN DE BOTONES DE INTERFAZ Y TARJETA EXPLICATIVA
+    // =========================================================================
+    const LINES_META = [
+      {
+        id: 'liquidus',
+        title: 'Línea Liquidus',
+        badge: 'Límite Superior',
+        color: '#38bdf8',
+        equation: 'T > T_liquidus  ⇒  100% Fase Líquida (L)',
+        desc: 'Lugar geométrico de las temperaturas por encima de las cuales la aleación es completamente líquida. Al enfriar y cruzarla, comienza la solidificación (aparecen los primeros cristales).',
+        tip: 'Es la frontera continua más alta del diagrama que conecta Tm(A) con Tm(B) pasando por valles eutécticos y domos.'
+      },
+      {
+        id: 'solidus',
+        title: 'Línea Solidus',
+        badge: 'Fin Solidificación',
+        color: '#f43f5e',
+        equation: 'T < T_solidus  ⇒  100% Estado Sólido',
+        desc: 'Lugar geométrico de las temperaturas por debajo de las cuales toda la aleación está completamente solidificada. Entre Liquidus y Solidus coexisten líquido y sólido.',
+        tip: 'Incluye tramos inclinados bajo las soluciones sólidas y mesetas horizontales en las reacciones eutécticas/peritécticas.'
+      },
+      {
+        id: 'solvus',
+        title: 'Línea Solvus',
+        badge: 'Solubilidad Sólida',
+        color: '#10b981',
+        equation: 'Límite de solubilidad máxima en estado sólido',
+        desc: 'Separa una región de solución sólida homogénea (ej. α, γ, β) de una región bifásica sólida. Indica cómo varía la solubilidad máxima de un componente en otro con la temperatura.',
+        tip: 'Son curvas inclinadas exclusivamente dentro de la zona sólida que suelen converger en puntos eutectoides o peritectoides.'
+      },
+      {
+        id: 'tm',
+        title: 'Puntos Tm (A y B)',
+        badge: 'Fusión Componentes Puros',
+        color: '#fbbf24',
+        equation: 'Tm(A) = 1280 °C (0% B)  |  Tm(B) = 1180 °C (100% B)',
+        desc: 'Temperaturas de fusión congruente de los elementos puros A y B en los extremos izquierdo y derecho del diagrama. En estos puntos, Liquidus y Solidus se unen.',
+        tip: 'Se ubican exactamente sobre los ejes verticales en C = 0% B y C = 100% B.'
+      }
+    ];
+
+    function initUIControls() {
+      const linesContainer = document.getElementById('linesButtonsContainer');
+      LINES_META.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'feature-btn text-left p-2 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-slate-800 transition flex items-center justify-between gap-1.5';
+        btn.dataset.type = 'line';
+        btn.dataset.id = item.id;
+        btn.innerHTML = `
+          <span class="text-xs font-semibold text-slate-200 truncate">${item.title}</span>
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>
+        `;
+        btn.addEventListener('click', () => selectFeature('line', item.id));
+        linesContainer.appendChild(btn);
+      });
+
+      const reactionsContainer = document.getElementById('reactionsButtonsContainer');
+      Object.values(DIAGRAM_DATA.reactions).forEach(rx => {
+        const btn = document.createElement('button');
+        btn.className = 'feature-btn text-left p-2 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-slate-800 transition flex items-center justify-between gap-2';
+        btn.dataset.type = 'reaction';
+        btn.dataset.id = rx.id;
+        btn.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-6 h-6 rounded text-[11px] font-mono font-bold flex items-center justify-center shrink-0 text-slate-950" style="background:${rx.color}">${rx.symbol}</span>
+            <div class="truncate">
+              <div class="text-xs font-semibold text-slate-100 truncate">${rx.name}</div>
+              <div class="text-[10px] font-mono text-slate-400 truncate">${rx.temp} °C · ${rx.comp}% B</div>
+            </div>
+          </div>
+          <span class="text-[10px] font-mono text-slate-500 shrink-0">Ver →</span>
+        `;
+        btn.addEventListener('click', () => selectFeature('reaction', rx.id));
+        reactionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectFeature(type, id) {
+      // Alternar si ya está seleccionado
+      if (state.activeHighlight && state.activeHighlight.type === type && state.activeHighlight.id === id) {
+        clearHighlight();
+        return;
+      }
+
+      state.activeHighlight = { type, id };
+      document.querySelectorAll('.feature-btn').forEach(b => {
+        const active = b.dataset.type === type && b.dataset.id === id;
+        b.classList.toggle('ring-2', active);
+        b.classList.toggle('ring-sky-400', active);
+        b.classList.toggle('bg-slate-800', active);
+      });
+
+      const titleEl = document.getElementById('detailTitle');
+      const badgeEl = document.getElementById('detailBadge');
+      const eqEl = document.getElementById('detailEquation');
+      const descEl = document.getElementById('detailDesc');
+      const tipEl = document.getElementById('detailTipText');
+
+      if (type === 'line') {
+        const info = LINES_META.find(l => l.id === id);
+        titleEl.textContent = info.title;
+        titleEl.style.color = info.color;
+        badgeEl.textContent = info.badge;
+        eqEl.textContent = info.equation;
+        eqEl.classList.remove('hidden');
+        descEl.textContent = info.desc;
+        tipEl.textContent = info.tip;
+      } else {
+        const rx = DIAGRAM_DATA.reactions[id];
+        titleEl.textContent = `Reacción ${rx.name} (${rx.symbol})`;
+        titleEl.style.color = rx.color;
+        badgeEl.textContent = `T = ${rx.temp} °C | ${rx.comp}% B`;
+        eqEl.textContent = rx.equation;
+        eqEl.classList.remove('hidden');
+        descEl.textContent = rx.desc;
+        tipEl.textContent = rx.visualTip;
+
+        // Fijar también el punto invariante para inspeccionarlo
+        state.lockedPoint = { c: rx.comp, t: rx.temp };
+        updateReadouts(rx.comp, rx.temp);
+      }
+      renderAll();
+    }
+
+    function clearHighlight() {
+      state.activeHighlight = null;
+      document.querySelectorAll('.feature-btn').forEach(b => {
+        b.classList.remove('ring-2', 'ring-sky-400', 'bg-slate-800');
+      });
+      document.getElementById('detailTitle').textContent = 'Vista General del Sistema';
+      document.getElementById('detailTitle').style.color = '#38bdf8';
+      document.getElementById('detailBadge').textContent = 'Sistema Completo';
+      document.getElementById('detailEquation').classList.add('hidden');
+      document.getElementById('detailDesc').innerHTML = 'Mueve el cursor o haz clic sobre cualquier punto del diagrama para calcular la <strong>Regla de la Palanca</strong> en tiempo real, o selecciona una línea o reacción invariante para ver su firma gráfica característica.';
+      document.getElementById('detailTipText').textContent = 'Cada reacción invariante forma una isoterma horizontal donde convergen tres regiones de fase.';
+      renderAll();
+    }
+
+    // =========================================================================
+    // 5. RENDERIZADO DEL DIAGRAMA DE FASES PRINCIPAL (CANVAS)
+    // =========================================================================
+    function drawPolygon(ctx, poly, w, h, fillStyle, strokeStyle = null, lineWidth = 1.5) {
+      ctx.beginPath();
+      poly.forEach(([c, t], idx) => {
+        const x = cToX(c, w);
+        const y = tToY(t, h);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      if (fillStyle) {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+      if (strokeStyle) {
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+    }
+
+    function drawPolyline(ctx, points, w, h, strokeStyle, lineWidth = 2, dash = []) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash(dash);
+      points.forEach(([c, t], idx) => {
+        const x = cToX(c, w);
+        const y = tToY(t, h);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderPhaseDiagram() {
+      const rect = phaseCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      phaseCanvas.width = rect.width * dpr;
+      phaseCanvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+
+      // Fondo limpio oscuro científico
+      ctx.fillStyle = '#080d1a';
+      ctx.fillRect(0, 0, w, h);
+
+      // Cuadrícula de referencia
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+      ctx.lineWidth = 1;
+      for (let c = 0; c <= 100; c += 10) {
+        const x = cToX(c, w);
+        ctx.beginPath();
+        ctx.moveTo(x, PAD.top);
+        ctx.lineTo(x, h - PAD.bottom);
+        ctx.stroke();
+      }
+      for (let t = 200; t <= 1400; t += 100) {
+        const y = tToY(t, h);
+        ctx.beginPath();
+        ctx.moveTo(PAD.left, y);
+        ctx.lineTo(w - PAD.right, y);
+        ctx.stroke();
+      }
+
+      // 1. Rellenar regiones monofásicas con tonos translúcidos diferenciados
+      drawPolygon(ctx, DIAGRAM_DATA.polyAlpha, w, h, 'rgba(56, 189, 248, 0.22)', 'rgba(56, 189, 248, 0.7)');
+      drawPolygon(ctx, DIAGRAM_DATA.polyEta, w, h, 'rgba(34, 211, 238, 0.20)', 'rgba(34, 211, 238, 0.7)');
+      drawPolygon(ctx, DIAGRAM_DATA.polyDelta, w, h, 'rgba(245, 158, 11, 0.24)', 'rgba(245, 158, 11, 0.85)');
+      drawPolygon(ctx, DIAGRAM_DATA.polyEpsilon, w, h, 'rgba(16, 185, 129, 0.24)', 'rgba(16, 185, 129, 0.85)');
+      drawPolygon(ctx, DIAGRAM_DATA.polyGamma, w, h, 'rgba(168, 85, 247, 0.22)', 'rgba(168, 85, 247, 0.75)');
+      drawPolygon(ctx, DIAGRAM_DATA.polyBeta, w, h, 'rgba(251, 113, 133, 0.22)', 'rgba(251, 113, 133, 0.75)');
+
+      // Domos de inmiscibilidad líquida (L1 + L2)
+      drawPolygon(ctx, DIAGRAM_DATA.polyDomeMono, w, h, 'rgba(244, 63, 94, 0.14)', 'rgba(244, 63, 94, 0.75)', 1.8);
+      drawPolygon(ctx, DIAGRAM_DATA.polyDomeSynt, w, h, 'rgba(236, 72, 153, 0.14)', 'rgba(236, 72, 153, 0.75)', 1.8);
+
+      // 2. Dibujar curvas de equilibrio estándar (Liquidus, Solidus, Solvus)
+      const isLineDimmed = state.activeHighlight !== null;
+      const baseAlpha = isLineDimmed ? 0.35 : 0.9;
+
+      // Liquidus
+      DIAGRAM_DATA.lines.liquidus.forEach(seg => {
+        drawPolyline(ctx, seg, w, h, `rgba(56, 189, 248, ${baseAlpha})`, 2.4);
+      });
+      // Solidus
+      DIAGRAM_DATA.lines.solidus.forEach(seg => {
+        drawPolyline(ctx, seg, w, h, `rgba(248, 113, 113, ${baseAlpha})`, 2.0);
+      });
+      // Solvus
+      DIAGRAM_DATA.lines.solvus.forEach(seg => {
+        drawPolyline(ctx, seg, w, h, `rgba(52, 211, 153, ${baseAlpha})`, 1.8, [4, 3]);
+      });
+
+      // Horizontales de reacciones invariantes
+      Object.values(DIAGRAM_DATA.reactions).forEach(rx => {
+        drawPolyline(ctx, [[rx.leftComp, rx.temp], [rx.rightComp, rx.temp]], w, h, `rgba(226, 232, 240, ${baseAlpha})`, 2.0);
+      });
+
+      // 3. Resaltado interactivo si hay una línea o reacción seleccionada
+      if (state.activeHighlight) {
+        const { type, id } = state.activeHighlight;
+        if (type === 'line') {
+          const meta = LINES_META.find(l => l.id === id);
+          ctx.save();
+          ctx.shadowColor = meta.color;
+          ctx.shadowBlur = 14;
+          if (id === 'tm') {
+            [DIAGRAM_DATA.tmA, DIAGRAM_DATA.tmB].forEach(pt => {
+              const x = cToX(pt.c, w);
+              const y = tToY(pt.t, h);
+              ctx.beginPath();
+              ctx.arc(x, y, 7, 0, Math.PI * 2);
+              ctx.fillStyle = meta.color;
+              ctx.fill();
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            });
+          } else {
+            DIAGRAM_DATA.lines[id].forEach(seg => {
+              drawPolyline(ctx, seg, w, h, meta.color, 4.2);
+            });
+          }
+          ctx.restore();
+        } else if (type === 'reaction') {
+          const rx = DIAGRAM_DATA.reactions[id];
+          const y = tToY(rx.temp, h);
+          const xL = cToX(rx.leftComp, w);
+          const xM = cToX(rx.comp, w);
+          const xR = cToX(rx.rightComp, w);
+
+          ctx.save();
+          // Banda luminosa alrededor de la isoterma invariante
+          ctx.fillStyle = rx.color + '26';
+          ctx.fillRect(xL, y - 10, xR - xL, 20);
+
+          // Línea invariante brillante
+          ctx.shadowColor = rx.color;
+          ctx.shadowBlur = 16;
+          drawPolyline(ctx, [[rx.leftComp, rx.temp], [rx.rightComp, rx.temp]], w, h, rx.color, 4.5);
+
+          // Tres puntos de equilibrio de la reacción
+          [xL, xM, xR].forEach((px, i) => {
+            ctx.beginPath();
+            ctx.arc(px, y, i === 1 ? 7 : 5, 0, Math.PI * 2);
+            ctx.fillStyle = i === 1 ? '#ffffff' : rx.color;
+            ctx.fill();
+            ctx.strokeStyle = rx.color;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+      }
+
+      // 4. Etiquetas de Regiones y Reacciones Invariantes
+      if (state.showLabels) {
+        ctx.save();
+        ctx.font = '600 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const regionLabels = [
+          { text: 'L (Líquido)', c: 50, t: 1230, color: '#bae6fd' },
+          { text: 'L₁ + L₂', c: 18, t: 1185, color: '#fda4af' },
+          { text: 'L₁ + L₂', c: 52, t: 935, color: '#f9a8d4' },
+          { text: 'α', c: 4.5, t: 650, color: '#7dd3fc' },
+          { text: 'η', c: 21.5, t: 540, color: '#67e8f9' },
+          { text: 'δ', c: 51, t: 340, color: '#fcd34d' },
+          { text: 'ε', c: 63, t: 290, color: '#6ee7b7' },
+          { text: 'γ', c: 74, t: 740, color: '#d8b4fe' },
+          { text: 'β', c: 96, t: 650, color: '#fda4af' },
+          { text: 'α + L', c: 16, t: 1040, color: '#94a3b8' },
+          { text: 'η + L', c: 29, t: 810, color: '#94a3b8' },
+          { text: 'L + δ', c: 45, t: 785, color: '#94a3b8' },
+          { text: 'δ + L', c: 58, t: 795, color: '#94a3b8' },
+          { text: 'L + γ', c: 66, t: 880, color: '#94a3b8' },
+          { text: 'γ + L', c: 84, t: 880, color: '#94a3b8' },
+          { text: 'α + η', c: 13.5, t: 440, color: '#94a3b8' },
+          { text: 'η + δ', c: 37, t: 460, color: '#94a3b8' },
+          { text: 'δ + γ', c: 62, t: 620, color: '#94a3b8' },
+          { text: 'δ + β', c: 78, t: 475, color: '#94a3b8' },
+          { text: 'ε + β', c: 80, t: 295, color: '#94a3b8' },
+          { text: 'γ + β', c: 85, t: 650, color: '#94a3b8' }
+        ];
+
+        regionLabels.forEach(lbl => {
+          ctx.fillStyle = lbl.color;
+          ctx.fillText(lbl.text, cToX(lbl.c, w), tToY(lbl.t, h));
+        });
+
+        // Marcadores de Reacciones Invariantes (Píldoras compactas)
+        Object.values(DIAGRAM_DATA.reactions).forEach(rx => {
+          const x = cToX(rx.comp, w);
+          const y = tToY(rx.temp, h);
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = rx.color;
+          ctx.fill();
+
+          ctx.font = '700 10px JetBrains Mono, monospace';
+          const badgeW = 24;
+          const badgeH = 15;
+          const offsetY = (rx.id === 'peritectica' || rx.id === 'peritectoide') ? -15 : 15;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+          ctx.strokeStyle = rx.color;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(x - badgeW / 2, y + offsetY - badgeH / 2, badgeW, badgeH, 4);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = rx.color;
+          ctx.fillText(rx.symbol, x, y + offsetY + 0.5);
+        });
+
+        // Puntos Tm(A) y Tm(B)
+        ctx.font = '600 10px JetBrains Mono, monospace';
+        ctx.fillStyle = '#fbbf24';
+        ctx.textAlign = 'left';
+        ctx.fillText('Tm(A)', cToX(0, w) + 6, tToY(1280, h) - 6);
+        ctx.textAlign = 'right';
+        ctx.fillText('Tm(B)', cToX(100, w) - 6, tToY(1180, h) - 6);
+        ctx.restore();
+      }
+
+      // 5. Línea Vertical de Enfriamiento (Isopleta) y marcador de temperatura actual
+      const isoX = cToX(state.isoComp, w);
+      const isoY = tToY(state.isoTemp, h);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(isoX, PAD.top);
+      ctx.lineTo(isoX, h - PAD.bottom);
+      ctx.stroke();
+
+      // Punto actual de la simulación de enfriamiento
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(isoX, isoY, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#10b981';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.restore();
+
+      // 6. Cursor Interactivo y Línea de Reparto (Tie-Line) de Regla de la Palanca
+      const activePt = state.lockedPoint || { c: state.hoverC, t: state.hoverT };
+      const evalState = evaluatePhaseState(activePt.c, activePt.t);
+      const px = cToX(activePt.c, w);
+      const py = tToY(activePt.t, h);
+
+      ctx.save();
+      // Si es región bifásica, dibujar Tie-Line horizontal
+      if (evalState.type === 'two-phase') {
+        const x1 = cToX(evalState.c1, w);
+        const x2 = cToX(evalState.c2, w);
+
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x1, py);
+        ctx.lineTo(x2, py);
+        ctx.stroke();
+
+        // Extremos de la tie-line
+        [
+          { x: x1, color: '#38bdf8' },
+          { x: x2, color: '#f59e0b' }
+        ].forEach(end => {
+          ctx.beginPath();
+          ctx.arc(end.x, py, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = end.color;
+          ctx.fill();
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+      }
+
+      // Retícula (crosshair) sutil
+      ctx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(PAD.left, py);
+      ctx.lineTo(w - PAD.right, py);
+      ctx.moveTo(px, PAD.top);
+      ctx.lineTo(px, h - PAD.bottom);
+      ctx.stroke();
+
+      // Punto de inspección
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(px, py, 6, 0, Math.PI * 2);
+      ctx.fillStyle = state.lockedPoint ? '#f43f5e' : '#38bdf8';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      // 7. Ejes Cartesianos y Etiquetas Numéricas
+      ctx.save();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(PAD.left, PAD.top, w - PAD.left - PAD.right, h - PAD.top - PAD.bottom);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 11px JetBrains Mono, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (let c = 0; c <= 100; c += 10) {
+        const x = cToX(c, w);
+        ctx.fillText(`${c}`, x, h - PAD.bottom + 6);
+      }
+
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let t = 200; t <= 1400; t += 200) {
+        const y = tToY(t, h);
+        ctx.fillText(`${t}°`, PAD.left - 8, y);
+      }
+
+      // Títulos de ejes
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Composición (% en peso de B)  →  [100% A a la izq.  |  100% B a la der.]', (PAD.left + w - PAD.right) / 2, h - 16);
+
+      ctx.save();
+      ctx.translate(15, (PAD.top + h - PAD.bottom) / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Temperatura (°C)', 0, 0);
+      ctx.restore();
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 6. ACTUALIZACIÓN DE LECTURAS Y REGLA DE LA PALANCA
+    // =========================================================================
+    function updateReadouts(c, t) {
+      const st = evaluatePhaseState(c, t);
+      document.getElementById('readoutTemp').textContent = `${Math.round(t)} °C`;
+      document.getElementById('readoutComp').textContent = `${c.toFixed(1)}% B`;
+      document.getElementById('readoutCompA').textContent = `(${(100 - c).toFixed(1)}% A)`;
+
+      const regionBadge = document.getElementById('readoutRegion');
+      regionBadge.textContent = st.regionName;
+
+      const tieStatus = document.getElementById('tieLineStatus');
+      tieStatus.textContent = state.lockedPoint
+        ? `Punto fijado (${c.toFixed(1)}% B, ${Math.round(t)}°C) · Clic para liberar`
+        : 'Cursor libre · Haz clic en el gráfico para fijar punto';
+
+      const p1Name = document.getElementById('phase1Name');
+      const p1Comp = document.getElementById('phase1Comp');
+      const p1Bar = document.getElementById('phase1Bar');
+      const p1Frac = document.getElementById('phase1Frac');
+
+      const p2Name = document.getElementById('phase2Name');
+      const p2Comp = document.getElementById('phase2Comp');
+      const p2Bar = document.getElementById('phase2Bar');
+      const p2Frac = document.getElementById('phase2Frac');
+      const formulaBox = document.getElementById('leverFormulaBox');
+
+      if (st.type === 'single') {
+        p1Name.textContent = `Fase Única (${st.phase1})`;
+        p1Comp.innerHTML = `C<sub>${st.phase1}</sub> = ${c.toFixed(1)}% B`;
+        p1Bar.style.width = '100%';
+        p1Frac.textContent = '100.0%';
+
+        p2Name.textContent = 'Segunda Fase (Ninguna)';
+        p2Comp.textContent = '—';
+        p2Bar.style.width = '0%';
+        p2Frac.textContent = '0.0%';
+
+        formulaBox.innerHTML = `Región monofásica (${st.phase1}): No existe línea de reparto (Tie-Line). Toda la aleación posee composición C₀ = ${c.toFixed(1)}% B.`;
+      } else {
+        const pct1 = (st.w1 * 100).toFixed(1);
+        const pct2 = (st.w2 * 100).toFixed(1);
+
+        p1Name.textContent = `Fase Izquierda (${st.phase1})`;
+        p1Comp.innerHTML = `C<sub>${st.phase1}</sub> = ${st.c1.toFixed(1)}% B`;
+        p1Bar.style.width = `${pct1}%`;
+        p1Frac.textContent = `${pct1}%`;
+
+        p2Name.textContent = `Fase Derecha (${st.phase2})`;
+        p2Comp.innerHTML = `C<sub>${st.phase2}</sub> = ${st.c2.toFixed(1)}% B`;
+        p2Bar.style.width = `${pct2}%`;
+        p2Frac.textContent = `${pct2}%`;
+
+        formulaBox.innerHTML = `W<sub>${st.phase1}</sub> = (${st.c2.toFixed(1)} - ${st.c0.toFixed(1)}) / (${st.c2.toFixed(1)} - ${st.c1.toFixed(1)}) = <b>${pct1}%</b> &nbsp;|&nbsp; W<sub>${st.phase2}</sub> = (${st.c0.toFixed(1)} - ${st.c1.toFixed(1)}) / (${st.c2.toFixed(1)} - ${st.c1.toFixed(1)}) = <b>${pct2}%</b>`;
+      }
+    }
+
+    // =========================================================================
+    // 7. MINI-CANVAS: MICROESTRUCTURA ESQUEMÁTICA Y CURVA DE ENFRIAMIENTO
+    // =========================================================================
+    // Generador pseudo-aleatorio determinista para granos estables al deslizar T
+    function seededRandom(seed) {
+      let x = Math.sin(seed * 9999.91) * 10000;
+      return x - Math.floor(x);
+    }
+
+    function renderMicrostructure() {
+      const rect = microCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      microCanvas.width = rect.width * dpr;
+      microCanvas.height = rect.height * dpr;
+      mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      const st = evaluatePhaseState(state.isoComp, state.isoTemp);
+
+      const microTag = document.getElementById('microTag');
+      const microDesc = document.getElementById('microDescription');
+
+      // Fondo base según fase dominante
+      mCtx.fillStyle = '#091122';
+      mCtx.fillRect(0, 0, w, h);
+
+      if (st.type === 'single' && st.phase1 === 'L') {
+        // Líquido homogéneo con ondas de convección térmica
+        mCtx.fillStyle = '#0c2d48';
+        mCtx.fillRect(0, 0, w, h);
+        mCtx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+        mCtx.lineWidth = 1.5;
+        for (let i = 1; i <= 6; i++) {
+          mCtx.beginPath();
+          const yBase = (h / 7) * i;
+          for (let x = 0; x <= w; x += 8) {
+            const y = yBase + Math.sin(x * 0.06 + i) * 4;
+            if (x === 0) mCtx.moveTo(x, y);
+            else mCtx.lineTo(x, y);
+          }
+          mCtx.stroke();
+        }
+        microTag.textContent = '100% Líquido (L)';
+        microDesc.textContent = 'Fundido homogéneo sin núcleos cristalinos. Movilidad atómica máxima.';
+        return;
+      }
+
+      if (st.type === 'single') {
+        // Granos policristalinos monofásicos
+        mCtx.fillStyle = st.color + '33';
+        mCtx.fillRect(0, 0, w, h);
+        drawGrainBoundaries(mCtx, w, h, st.color);
+        microTag.textContent = `Granos ${st.phase1} (100%)`;
+        microDesc.textContent = `Estructura policristalina monofásica de solución sólida ${st.phase1} con límites de grano definidos.`;
+        return;
+      }
+
+      // Caso Bifásico
+      const isLiquidPresent = st.phase1 === 'L' || st.phase2 === 'L';
+      const isEutecticLike = st.regionName.includes('Eutéctica') || st.regionName.includes('Eutectoide') ||
+        (state.isoTemp <= 720 && state.isoComp >= 26 && state.isoComp <= 50) ||
+        (state.isoTemp <= 560 && state.isoComp >= 54 && state.isoComp <= 91);
+
+      if (isLiquidPresent) {
+        // Dendritas / granos primarios creciendo en matriz líquida
+        mCtx.fillStyle = '#0c2d48';
+        mCtx.fillRect(0, 0, w, h);
+        const solidFrac = st.phase1 === 'L' ? st.w2 : st.w1;
+        const solidPhase = st.phase1 === 'L' ? st.phase2 : st.phase1;
+        const numNuclei = 12;
+        for (let i = 0; i < numNuclei; i++) {
+          const cx = seededRandom(i + 1) * (w - 30) + 15;
+          const cy = seededRandom(i + 20) * (h - 30) + 15;
+          const maxR = Math.min(w, h) * 0.22;
+          const r = 4 + solidFrac * maxR;
+
+          mCtx.save();
+          mCtx.translate(cx, cy);
+          mCtx.fillStyle = solidPhase === 'δ' ? '#f59e0b' : '#38bdf8';
+          mCtx.strokeStyle = '#e0f2fe';
+          mCtx.lineWidth = 1;
+          // Forma lobulada tipo dendrita primaria
+          mCtx.beginPath();
+          for (let a = 0; a < Math.PI * 2; a += 0.3) {
+            const lobe = 1 + 0.28 * Math.cos(4 * a + i);
+            const px = Math.cos(a) * r * lobe;
+            const py = Math.sin(a) * r * lobe;
+            if (a === 0) mCtx.moveTo(px, py);
+            else mCtx.lineTo(px, py);
+          }
+          mCtx.closePath();
+          mCtx.fill();
+          mCtx.stroke();
+          mCtx.restore();
+        }
+        microTag.textContent = `${st.phase1} (${(st.w1 * 100).toFixed(0)}%) + ${st.phase2} (${(st.w2 * 100).toFixed(0)}%)`;
+        microDesc.textContent = `Cristales primarios de ${solidPhase} nucleando y creciendo dentro de la matriz líquida remanente.`;
+      } else if (isEutecticLike) {
+        // Matriz laminar eutéctica / eutectoide + granos proeutécticos si C0 != C_eut
+        mCtx.fillStyle = '#1e293b';
+        mCtx.fillRect(0, 0, w, h);
+
+        // Láminas alternas
+        for (let y = 0; y < h; y += 7) {
+          mCtx.fillStyle = (Math.floor(y / 7) % 2 === 0) ? 'rgba(56, 189, 248, 0.55)' : 'rgba(245, 158, 11, 0.65)';
+          mCtx.fillRect(0, y, w, 3.5);
+        }
+
+        // Si no estamos exactamente en el punto eutéctico (38%) o eutectoide (74%), dibujar granos proeutécticos
+        const distEut = Math.min(Math.abs(state.isoComp - 38), Math.abs(state.isoComp - 74));
+        if (distEut > 1.5) {
+          const proFrac = Math.min(0.65, distEut / 22);
+          for (let i = 0; i < 8; i++) {
+            const cx = seededRandom(i + 50) * (w - 24) + 12;
+            const cy = seededRandom(i + 80) * (h - 24) + 12;
+            const r = 8 + proFrac * 24;
+            mCtx.beginPath();
+            mCtx.arc(cx, cy, r, 0, Math.PI * 2);
+            mCtx.fillStyle = state.isoComp < 38 ? '#0284c7' : '#d97706';
+            mCtx.fill();
+            mCtx.strokeStyle = '#f8fafc';
+            mCtx.lineWidth = 1.2;
+            mCtx.stroke();
+          }
+          microTag.textContent = `Proeutéctico + Láminas`;
+          microDesc.textContent = `Granos primarios (proeutécticos/proeutectoides) rodeados por matriz laminar fina formada en la reacción invariante.`;
+        } else {
+          microTag.textContent = `100% Estructura Laminar`;
+          microDesc.textContent = `Composición invariante exacta: solidificación simultánea en finas láminas alternas de las dos fases sólidas.`;
+        }
+      } else {
+        // Precipitados secundarios en matriz sólida (ej. solvus)
+        mCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        mCtx.fillRect(0, 0, w, h);
+        drawGrainBoundaries(mCtx, w, h, '#38bdf8');
+        const precipCount = Math.round(st.w2 * 35);
+        mCtx.fillStyle = '#f59e0b';
+        for (let i = 0; i < precipCount; i++) {
+          const px = seededRandom(i + 101) * (w - 12) + 6;
+          const py = seededRandom(i + 202) * (h - 12) + 6;
+          mCtx.beginPath();
+          mCtx.arc(px, py, 2.8, 0, Math.PI * 2);
+          mCtx.fill();
+        }
+        microTag.textContent = `${st.phase1} + Precipitados ${st.phase2}`;
+        microDesc.textContent = `Matriz de fase ${st.phase1} con precipitados dispersos de fase ${st.phase2} al cruzar la línea Solvus.`;
+      }
+    }
+
+    function drawGrainBoundaries(ctx, w, h, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.2;
+      const cols = 4, rows = 4;
+      const cw = w / cols, ch = h / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x0 = c * cw, y0 = r * ch;
+          ctx.strokeRect(x0 + 1, y0 + 1, cw - 2, ch - 2);
+        }
+      }
+      ctx.restore();
+    }
+
+    function renderCoolingCurve() {
+      const rect = coolingCanvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      coolingCanvas.width = rect.width * dpr;
+      coolingCanvas.height = rect.height * dpr;
+      cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      cCtx.fillStyle = '#060a14';
+      cCtx.fillRect(0, 0, w, h);
+
+      // Generar curva T vs tiempo para la composición state.isoComp
+      const c0 = state.isoComp;
+      const points = [];
+      let time = 0;
+      let prevState = evaluatePhaseState(c0, 1400).regionName;
+
+      for (let t = 1400; t >= 200; t -= 10) {
+        const curState = evaluatePhaseState(c0, t).regionName;
+        // Detención térmica isotérmica si cruzamos una reacción invariante
+        const isInvariantTemp =
+          (Math.abs(t - 1120) < 6 && c0 >= 4 && c0 <= 24) ||
+          (Math.abs(t - 980) < 6 && c0 >= 11 && c0 <= 28) ||
+          (Math.abs(t - 860) < 6 && c0 >= 46 && c0 <= 58) ||
+          (Math.abs(t - 720) < 6 && c0 >= 26 && c0 <= 50) ||
+          (Math.abs(t - 560) < 6 && c0 >= 54 && c0 <= 91) ||
+          (Math.abs(t - 430) < 6 && c0 >= 53 && c0 <= 72);
+
+        if (isInvariantTemp) {
+          points.push({ time, t });
+          time += 14; // Meseta horizontal (F = 0, detención térmica)
+          points.push({ time, t });
+        } else {
+          // Cambio de pendiente al cruzar Liquidus / Solidus / Solvus
+          const slopeFactor = curState !== prevState ? 1.8 : 1.0;
+          time += 1.5 * slopeFactor;
+          points.push({ time, t });
+        }
+        prevState = curState;
+      }
+
+      const maxTime = time;
+      const pL = 34, pR = 12, pT = 12, pB = 20;
+
+      // Ejes mini
+      cCtx.strokeStyle = '#334155';
+      cCtx.lineWidth = 1;
+      cCtx.strokeRect(pL, pT, w - pL - pR, h - pT - pB);
+
+      // Dibujar curva
+      cCtx.beginPath();
+      points.forEach((pt, idx) => {
+        const x = pL + (pt.time / maxTime) * (w - pL - pR);
+        const y = h - pB - ((pt.t - 200) / 1200) * (h - pT - pB);
+        if (idx === 0) cCtx.moveTo(x, y);
+        else cCtx.lineTo(x, y);
+      });
+      cCtx.strokeStyle = '#38bdf8';
+      cCtx.lineWidth = 2;
+      cCtx.stroke();
+
+      // Marcador de temperatura actual sobre la curva
+      const closest = points.reduce((best, cur) =>
+        Math.abs(cur.t - state.isoTemp) < Math.abs(best.t - state.isoTemp) ? cur : best, points[0]);
+      const curX = pL + (closest.time / maxTime) * (w - pL - pR);
+      const curY = h - pB - ((closest.t - 200) / 1200) * (h - pT - pB);
+
+      cCtx.beginPath();
+      cCtx.arc(curX, curY, 4.5, 0, Math.PI * 2);
+      cCtx.fillStyle = '#f43f5e';
+      cCtx.fill();
+      cCtx.strokeStyle = '#ffffff';
+      cCtx.lineWidth = 1.5;
+      cCtx.stroke();
+
+      // Etiquetas de ejes
+      cCtx.fillStyle = '#64748b';
+      cCtx.font = '10px JetBrains Mono, monospace';
+      cCtx.textAlign = 'right';
+      cCtx.fillText('1400°', pL - 4, pT + 6);
+      cCtx.fillText('200°', pL - 4, h - pB);
+      cCtx.textAlign = 'center';
+      cCtx.fillText('Tiempo (t) → [Mesetas = Reacción Invariante]', (pL + w - pR) / 2, h - 6);
+    }
+
+    function renderAll() {
+      renderPhaseDiagram();
+      renderMicrostructure();
+      renderCoolingCurve();
+    }
+
+    // =========================================================================
+    // 8. MANEJO DE EVENTOS DE RATÓN, TÁCTIL Y CONTROLES LATERALES
+    // =========================================================================
+    function getCanvasCoords(evt) {
+      const rect = phaseCanvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const c = Math.max(0, Math.min(100, xToC(x, rect.width)));
+      const t = Math.max(T_MIN, Math.min(T_MAX, yToT(y, rect.height)));
+      return { c, t };
+    }
+
+    phaseCanvas.addEventListener('mousemove', (e) => {
+      const { c, t } = getCanvasCoords(e);
+      state.hoverC = c;
+      state.hoverT = t;
+      if (!state.lockedPoint) {
+        updateReadouts(c, t);
+      }
+      renderPhaseDiagram();
+    });
+
+    phaseCanvas.addEventListener('click', (e) => {
+      const { c, t } = getCanvasCoords(e);
+      if (state.lockedPoint) {
+        state.lockedPoint = null;
+        state.hoverC = c;
+        state.hoverT = t;
+      } else {
+        state.lockedPoint = { c, t };
+      }
+      updateReadouts(c, t);
+      renderPhaseDiagram();
+    });
+
+    phaseCanvas.addEventListener('touchstart', (e) => {
+      const { c, t } = getCanvasCoords(e);
+      state.lockedPoint = { c, t };
+      updateReadouts(c, t);
+      renderPhaseDiagram();
+    }, { passive: true });
+
+    // Deslizadores de enfriamiento isopleta
+    const sliderComp = document.getElementById('sliderComp');
+    const sliderTemp = document.getElementById('sliderTemp');
+
+    sliderComp.addEventListener('input', (e) => {
+      state.isoComp = parseFloat(e.target.value);
+      document.getElementById('labelSliderComp').textContent = `${state.isoComp.toFixed(1)}% B`;
+      renderAll();
+    });
+
+    sliderTemp.addEventListener('input', (e) => {
+      state.isoTemp = parseFloat(e.target.value);
+      document.getElementById('labelSliderTemp').textContent = `${Math.round(state.isoTemp)} °C`;
+      renderAll();
+    });
+
+    // Botones preset de aleaciones
+    document.querySelectorAll('.preset-comp-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = parseFloat(btn.dataset.comp);
+        state.isoComp = val;
+        sliderComp.value = val;
+        document.getElementById('labelSliderComp').textContent = `${val.toFixed(1)}% B`;
+        renderAll();
+      });
+    });
+
+    // Animación automática de enfriamiento
+    const btnPlayCool = document.getElementById('btnPlayCool');
+    btnPlayCool.addEventListener('click', () => {
+      state.isCooling = !state.isCooling;
+      document.getElementById('playIcon').textContent = state.isCooling ? '⏸' : '▶';
+      document.getElementById('playText').textContent = state.isCooling ? 'Pausar' : 'Enfriar';
+
+      if (state.isCooling) {
+        if (state.isoTemp <= 220) {
+          state.isoTemp = 1380;
+        }
+        animateCooling();
+      } else if (state.animFrameId) {
+        cancelAnimationFrame(state.animFrameId);
+      }
+    });
+
+    function animateCooling() {
+      if (!state.isCooling) return;
+      state.isoTemp -= 3.5;
+      if (state.isoTemp <= 200) {
+        state.isoTemp = 200;
+        state.isCooling = false;
+        document.getElementById('playIcon').textContent = '▶';
+        document.getElementById('playText').textContent = 'Enfriar';
+      }
+      sliderTemp.value = state.isoTemp;
+      document.getElementById('labelSliderTemp').textContent = `${Math.round(state.isoTemp)} °C`;
+      renderAll();
+      if (state.isCooling) {
+        state.animFrameId = requestAnimationFrame(animateCooling);
+      }
+    }
+
+    // Botones superiores
+    document.getElementById('btnResetHighlight').addEventListener('click', () => {
+      state.lockedPoint = null;
+      clearHighlight();
+      updateReadouts(state.hoverC, state.hoverT);
+    });
+
+    document.getElementById('btnToggleLabels').addEventListener('click', (e) => {
+      state.showLabels = !state.showLabels;
+      e.target.textContent = `Etiquetas: ${state.showLabels ? 'ON' : 'OFF'}`;
+      renderPhaseDiagram();
+    });
+
+    // Inicialización al cargar ventana y redimensionar
+    window.addEventListener('resize', renderAll);
+    window.onload = () => {
+      initUIControls();
+      updateReadouts(state.hoverC, state.hoverT);
+      renderAll();
+    };
+  </script>
+</body>
+</html>

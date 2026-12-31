@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Simulacro · Examen final · Teórico · 80 preguntas</title>
+    <style>
+      :root {
+        --bg: #eef0ec;
+        --surface: #ffffff;
+        --surface-2: #f6f7f4;
+        --ink: #182230;
+        --muted: #5a6a79;
+        --line: #d5dad2;
+        --accent: #0b6e5d;
+        --accent-strong: #085446;
+        --accent-soft: #e2f2ec;
+        --danger: #b3261e;
+        --danger-soft: #fbeae8;
+        --ok: #177245;
+        --ok-soft: #e4f3e8;
+        --warn: #8a5a00;
+        --warn-soft: #fdf0d5;
+        --timer-bg: #182230;
+        --timer-ink: #ffffff;
+        --radius: 14px;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f141b;
+          --surface: #1a222d;
+          --surface-2: #222d3a;
+          --ink: #e9eef3;
+          --muted: #9fb0c0;
+          --line: #2e3b49;
+          --accent: #2fbf9f;
+          --accent-strong: #5fd8bd;
+          --accent-soft: #14332b;
+          --danger: #f08a80;
+          --danger-soft: #3d1f1c;
+          --ok: #63d68f;
+          --ok-soft: #173526;
+          --warn: #eec27a;
+          --warn-soft: #3a2f14;
+          --timer-bg: #e9eef3;
+          --timer-ink: #10151c;
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.45;
+      }
+      button { font: inherit; cursor: pointer; }
+      button, [role="button"] { min-height: 44px; }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+      [hidden] { display: none !important; }
+
+      /* ---------- Portada ---------- */
+      .hero { padding: 18px 0 6px; }
+      .hero h1 {
+        font-size: clamp(30px, 6vw, 46px);
+        line-height: 1.05;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        margin: 0 0 10px;
+      }
+      .hero p { margin: 0; color: var(--muted); font-size: 17px; max-width: 56ch; }
+      .stat-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 26px; }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .stat b { font-family: "IBM Plex Mono", monospace; }
+      .stat.hot { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+
+      h2.sec { font-size: 15px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 26px 0 10px; }
+      .mode-list { display: grid; gap: 10px; }
+      @media (min-width: 680px) { .mode-list { grid-template-columns: repeat(3, 1fr); } }
+      .mode {
+        text-align: left;
+        background: var(--surface);
+        border: 2px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px;
+        color: var(--ink);
+        min-height: 44px;
+      }
+      .mode:hover { border-color: var(--accent); }
+      .mode.sel { border-color: var(--accent); background: var(--accent-soft); }
+      .mode .m-tag { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-strong); text-transform: uppercase; letter-spacing: 0.05em; }
+      .mode .m-name { font-size: 19px; font-weight: 800; margin: 4px 0 4px; }
+      .mode .m-desc { font-size: 14px; color: var(--muted); margin: 0; }
+      .start-btn {
+        width: 100%;
+        margin-top: 22px;
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        border-radius: var(--radius);
+        padding: 18px;
+        font-size: 19px;
+        font-weight: 800;
+      }
+      .start-btn:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .start-btn { color: #0b1512; } }
+      .rules { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-top: 26px; }
+      .rules ul { margin: 8px 0 0; padding-left: 20px; }
+      .rules li { margin: 6px 0; }
+      .rules p { margin: 0; font-weight: 700; }
+
+      /* ---------- Quiz ---------- */
+      .quiz-head {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        padding: 12px 0 10px;
+      }
+      .timer-row { display: flex; align-items: stretch; gap: 10px; }
+      .timer {
+        background: var(--timer-bg); color: var(--timer-ink);
+        border-radius: 12px;
+        font-family: "IBM Plex Mono", monospace;
+        font-weight: 700;
+        font-size: clamp(26px, 6vw, 34px);
+        padding: 6px 16px;
+        display: flex; align-items: center;
+        min-width: 132px; justify-content: center;
+        letter-spacing: 0.02em;
+      }
+      .timer.low { background: var(--danger); color: #fff; }
+      @media (prefers-reduced-motion: no-preference) {
+        .timer.critical { animation: pulse 1s infinite; }
+        @keyframes pulse { 50% { transform: scale(1.04); } }
+      }
+      .head-info { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+      .head-info .qcount { font-weight: 800; font-size: 17px; }
+      .head-info .pace { font-size: 13px; color: var(--muted); }
+      .head-info .pace.behind { color: var(--danger); font-weight: 700; }
+      .finish-btn {
+        background: var(--surface); color: var(--ink);
+        border: 2px solid var(--line); border-radius: 12px;
+        padding: 8px 14px; font-weight: 800; align-self: center;
+      }
+      .progress { height: 8px; background: var(--line); border-radius: 99px; margin-top: 10px; overflow: hidden; }
+      .progress > div { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+      .section-banner {
+        margin: 14px 0 0;
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-weight: 800;
+        font-size: 15px;
+      }
+      .qcard {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px 18px;
+        margin-top: 14px;
+      }
+      .qmeta { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+      .qtext { font-size: clamp(18px, 4.4vw, 21px); font-weight: 700; line-height: 1.35; margin: 0 0 18px; }
+      .opts { display: grid; gap: 10px; }
+      .opt {
+        display: flex; align-items: center; gap: 12px;
+        text-align: left;
+        background: var(--surface-2);
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 13px 14px;
+        font-size: 16.5px;
+        color: var(--ink);
+        min-height: 56px;
+        width: 100%;
+      }
+      .opt .letter {
+        flex: 0 0 auto;
+        width: 32px; height: 32px;
+        border-radius: 9px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        display: flex; align-items: center; justify-content: center;
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 15px;
+      }
+      .opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+      .opt.sel .letter { background: var(--accent); color: #fff; border-color: var(--accent); }
+      @media (prefers-color-scheme: dark) { .opt.sel .letter { color: #0b1512; } }
+      .nav-row { display: flex; gap: 10px; margin-top: 14px; }
+      .nav-btn {
+        flex: 1; background: var(--surface); border: 2px solid var(--line);
+        border-radius: 12px; padding: 12px; font-weight: 800; color: var(--ink);
+      }
+      .nav-btn:disabled { opacity: 0.4; cursor: default; }
+
+      .grid-title { font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 22px 0 8px; }
+      .grid { display: flex; flex-wrap: wrap; gap: 6px; }
+      .cell {
+        width: 40px; height: 40px; min-height: 40px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        color: var(--muted);
+        padding: 0;
+      }
+      .cell.done { background: var(--accent-soft); color: var(--accent-strong); border-color: transparent; font-weight: 700; }
+      .cell.now { outline: 3px solid var(--accent); outline-offset: 1px; color: var(--ink); }
+
+      .confirm-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: var(--surface);
+        border-top: 2px solid var(--line);
+        padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+      }
+      .confirm-bar .inner { max-width: 860px; margin: 0 auto; }
+      .confirm-bar p { margin: 0 0 10px; font-weight: 700; }
+      .confirm-bar .row { display: flex; gap: 10px; }
+      .confirm-bar button { flex: 1; border-radius: 12px; padding: 13px; font-weight: 800; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); }
+      .confirm-bar button.go { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+      /* ---------- Revisión ---------- */
+      .score-hero {
+        background: var(--timer-bg); color: var(--timer-ink);
+        border-radius: var(--radius);
+        padding: 22px 20px;
+        margin-top: 18px;
+        display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+      }
+      .score-big { font-family: "IBM Plex Mono", monospace; font-size: clamp(44px, 10vw, 64px); font-weight: 700; line-height: 1; }
+      .score-big small { font-size: 0.45em; opacity: 0.65; font-weight: 600; }
+      .score-detail { font-size: 15px; }
+      .score-detail div { margin: 3px 0; }
+      .timeout-banner {
+        background: var(--danger-soft); color: var(--danger);
+        border-radius: 10px; padding: 12px 14px; font-weight: 800; margin-top: 14px;
+      }
+      .split-row { display: grid; gap: 10px; margin-top: 14px; }
+      @media (min-width: 620px) { .split-row { grid-template-columns: 1fr 1fr; } }
+      .split {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 14px 16px;
+      }
+      .split .s-name { font-weight: 800; }
+      .split .s-num { font-family: "IBM Plex Mono", monospace; font-size: 26px; font-weight: 700; margin-top: 2px; }
+      .split .s-bar { height: 7px; background: var(--line); border-radius: 99px; margin-top: 8px; overflow: hidden; }
+      .split .s-bar > div { height: 100%; background: var(--accent); }
+      .filter-row { display: flex; gap: 8px; margin: 24px 0 12px; flex-wrap: wrap; }
+      .filter-row button {
+        border-radius: 999px; border: 2px solid var(--line);
+        background: var(--surface); color: var(--ink);
+        padding: 9px 16px; font-weight: 800;
+      }
+      .filter-row button.sel { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .rev-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px;
+      }
+      .rev-card.bad { border-left: 6px solid var(--danger); }
+      .rev-card.good { border-left: 6px solid var(--ok); }
+      .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+      .badge { font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+      .badge.trap { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+      .badge.verify { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+      .rev-q { font-weight: 700; font-size: 17px; margin: 0 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin: 0 0 10px; }
+      .rev-opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 9px; font-size: 15px; background: var(--surface-2); }
+      .rev-opt .letter { font-family: "IBM Plex Mono", monospace; font-weight: 700; flex: 0 0 auto; }
+      .rev-opt.correct { background: var(--ok-soft); }
+      .rev-opt.wrong { background: var(--danger-soft); }
+      .rev-opt .tag { margin-left: auto; font-size: 12px; font-weight: 800; flex: 0 0 auto; padding-left: 8px; }
+      .rev-opt.correct .tag { color: var(--ok); }
+      .rev-opt.wrong .tag { color: var(--danger); }
+      .rev-why { margin: 0; font-size: 15px; }
+      .rev-why b { color: var(--accent-strong); }
+      .rev-none { color: var(--muted); font-weight: 700; margin: 4px 0 10px; }
+      .review-actions { display: grid; gap: 10px; margin-top: 22px; }
+      @media (min-width: 620px) { .review-actions { grid-template-columns: 1fr 1fr; } }
+      .review-actions button { border-radius: var(--radius); padding: 16px; font-weight: 800; font-size: 16px; }
+      .btn-main { background: var(--accent); color: #fff; border: 0; }
+      @media (prefers-color-scheme: dark) { .btn-main { color: #0b1512; } }
+      .btn-ghost { background: var(--surface); color: var(--ink); border: 2px solid var(--line); }
+      .foot-note { color: var(--muted); font-size: 13.5px; margin-top: 26px; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ============ PORTADA ============ -->
+      <section id="view-start">
+        <div class="hero">
+          <h1>Simulacro · Examen final · Teórico · 80 preguntas</h1>
+          <p>Las 80 preguntas de tus dos parciales, contra reloj. Juegas con desventaja a propósito: en el final serán 60, aquí son 80 en los mismos 30 minutos.</p>
+        </div>
+
+        <div class="stat-row">
+          <span class="stat"><b>80</b> preguntas</span>
+          <span class="stat"><b>30:00</b> minutos</span>
+          <span class="stat"><b>22,5 s</b> por pregunta</span>
+          <span class="stat hot">Al llegar a 0, se cierra solo</span>
+        </div>
+
+        <h2 class="sec">Modo de la sesión</h2>
+        <div class="mode-list" id="mode-list">
+          <button type="button" class="mode sel" data-mode="separado">
+            <span class="m-tag">Mañana · 8:00</span>
+            <div class="m-name">Separado por parcial</div>
+            <p class="m-desc">Primero la sección Parcial 1 (40) y luego la sección Parcial 2 (40), cada una con su letrero. Un solo reloj de 30 min para las dos.</p>
+          </button>
+          <button type="button" class="mode" data-mode="revuelto">
+            <span class="m-tag">Noche · 23:00</span>
+            <div class="m-name">Bonche revuelto</div>
+            <p class="m-desc">Las 80 mezcladas, sin secciones ni aviso de qué parcial es cada una. Como cae, cae.</p>
+          </button>
+          <button type="button" class="mode" data-mode="aleatorio">
+            <span class="m-tag">Jueves · 12:00</span>
+            <div class="m-name">Aleatorio</div>
+            <p class="m-desc">Orden nuevo y distinto en cada intento, las 80 completas. Para calentar el día del examen.</p>
+          </button>
+        </div>
+
+        <button type="button" class="start-btn" id="btn-start">Empezar — arranca el reloj</button>
+
+        <div class="rules">
+          <p>Cómo corre el simulacro</p>
+          <ul>
+            <li>Toca una opción y avanza sola a la siguiente. Puedes volver a cualquier pregunta con la cuadrícula de números.</li>
+            <li>Si el reloj llega a <b>0:00</b>, el simulacro se cierra en ese momento y pasa directo a la revisión, con lo que hayas marcado.</li>
+            <li>La revisión va error por error: tu respuesta, la correcta y <b>por qué esa</b>, no solo la letra.</li>
+            <li>Las preguntas que fallaste en tus exámenes reales van marcadas en la revisión, y las 6 trampas que repetiste en P2 y en la reposición salen señaladas.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ QUIZ ============ -->
+      <section id="view-quiz" hidden>
+        <div class="quiz-head">
+          <div class="timer-row">
+            <div class="timer" id="timer">30:00</div>
+            <div class="head-info">
+              <span class="qcount" id="qcount">Pregunta 1 de 80</span>
+              <span class="pace" id="pace">Ritmo: al corriente</span>
+            </div>
+            <button type="button" class="finish-btn" id="btn-finish">Terminar</button>
+          </div>
+          <div class="progress"><div id="progress-bar"></div></div>
+        </div>
+
+        <div class="section-banner" id="section-banner" hidden></div>
+
+        <div class="qcard">
+          <div class="qmeta" id="qmeta"></div>
+          <p class="qtext" id="qtext"></p>
+          <div class="opts" id="opts"></div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="nav-btn" id="btn-prev">← Anterior</button>
+          <button type="button" class="nav-btn" id="btn-next">Siguiente →</button>
+        </div>
+
+        <div class="grid-title">Ir a la pregunta</div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <!-- ============ REVISIÓN ============ -->
+      <section id="view-review" hidden>
+        <div class="score-hero">
+          <div class="score-big"><span id="score-num">0</span><small>/80</small></div>
+          <div class="score-detail">
+            <div id="score-pct"></div>
+            <div id="score-time"></div>
+            <div id="score-blank"></div>
+          </div>
+        </div>
+        <div class="timeout-banner" id="timeout-banner" hidden>Se acabó el tiempo: el simulacro se cerró solo, como pasará en el examen si la fase de teoría se come los 30 minutos.</div>
+
+        <div class="split-row">
+          <div class="split">
+            <div class="s-name">Parcial 1 · Temas 1–4</div>
+            <div class="s-num" id="split-p1">–</div>
+            <div class="s-bar"><div id="split-p1-bar"></div></div>
+          </div>
+          <div class="split">
+            <div class="s-name">Parcial 2 · Temas 5–7</div>
+            <div class="s-num" id="split-p2">–</div>
+            <div class="s-bar"><div id="split-p2-bar"></div></div>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <button type="button" id="filter-errors" class="sel">Solo errores</button>
+          <button type="button" id="filter-all">Todas</button>
+        </div>
+        <div id="review-list"></div>
+
+        <div class="review-actions">
+          <button type="button" class="btn-main" id="btn-retry-errors">Repasar solo mis errores</button>
+          <button type="button" class="btn-ghost" id="btn-again">Nuevo simulacro completo</button>
+        </div>
+        <p class="foot-note">Meta de la semana: las 80 correctas dentro de los 30 minutos. Si una pregunta sale mal dos veces seguidas, esa se memoriza en voz alta antes de la siguiente sesión.</p>
+      </section>
+    </main>
+
+    <div class="confirm-bar" id="confirm-bar" hidden>
+      <div class="inner">
+        <p id="confirm-text"></p>
+        <div class="row">
+          <button type="button" id="confirm-back">Seguir contestando</button>
+          <button type="button" class="go" id="confirm-go">Terminar de todos modos</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+      var LETTERS = ["a", "b", "c", "d"];
+      var TOTAL_TIME = 30 * 60; // segundos
+
+      /* ============ BANCO: 80 preguntas (40 P1 + 40 P2) ============
+         c = índice de la opción correcta · ok = índices aceptados (solo P1-25)
+         ku = la falló en su examen real · trap = error repetido P2/Reposición
+         ver = respuesta por confirmar con el profe */
+      var P1 = [
+        { q: "Cuando 2 átomos o iones se encuentran a su distancia de equilibrio, la fuerza total del enlace es:",
+          o: ["Cero", "Máxima", "Mínima", "Dos veces la mínima"], c: 0,
+          w: "En equilibrio la atracción y la repulsión se cancelan, así que la fuerza neta es cero. La que está en su mínimo es la energía, no la fuerza." },
+        { q: "Cuando 2 átomos o iones se encuentran a su distancia de equilibrio, la energía del enlace es:",
+          o: ["Mínima", "Máxima", "Dos veces la mínima", "Cero"], c: 0, ku: 1,
+          w: "En r0 la energía potencial está en el fondo del pozo (mínima). «Cero» es la fuerza neta, no la energía: no confundir fuerza con energía." },
+        { q: "Este enlace es direccional y se da a través de la compartición de electrones:",
+          o: ["Iónico", "Metálico", "Dipolo permanente", "Covalente"], c: 3, ku: 1,
+          w: "El covalente comparte electrones y es direccional; el iónico es atracción entre cargas y no tiene dirección." },
+        { q: "Estos defectos están en equilibrio termodinámico y se clasifican como de dimensión cero o punto:",
+          o: ["Límites de grano", "Dislocaciones", "Porosidades", "Sitios vacantes"], c: 3,
+          w: "Las vacancias son puntuales y existen en equilibrio térmico (su número sube con T); límites de grano y dislocaciones no están en equilibrio." },
+        { q: "A nivel microscópico el endurecimiento de un material es debido a la restricción en el movimiento de:",
+          o: ["Porosidades", "Límites de grano", "Sitios vacantes", "Dislocaciones"], c: 3,
+          w: "Endurecer es frenar dislocaciones; si se mueven libremente, el metal se deforma fácil." },
+        { q: "Al definir los índices de Miller se consideran ejes de coordenadas:",
+          o: ["A lo largo de las aristas de la celda unitaria", "A lo largo de las direcciones", "Perpendiculares a las caras de la celda unitaria"], c: 0,
+          w: "Los ejes de Miller van a lo largo de las aristas de la celda, no perpendiculares a las caras." },
+        { q: "La dirección [110] en una celda unitaria cúbica es paralela a:",
+          o: ["La diagonal de la cara de la celda", "La diagonal en el cuerpo de la celda", "Una arista del cubo"], c: 0,
+          w: "[110] une dos esquinas opuestas de una cara; la diagonal del cuerpo es [111]." },
+        { q: "Son defectos puntuales:",
+          o: ["Vacancias", "Intersticios", "Tanto a como b", "Ninguna"], c: 2,
+          w: "Vacancias e intersticios son puntuales (dimensión cero); marcar solo uno deja fuera el otro." },
+        { q: "Los metales siguen principalmente los siguientes patrones de acomodo:",
+          o: ["Tetragonales y ortorrómbicos", "Cúbicos y monoclínicos", "Tetragonales y romboédricos", "Cúbicos y hexagonales"], c: 3, ku: 1,
+          w: "Los metales son casi todos cúbicos (BCC/FCC) o hexagonales compactos (HCP); tetragonal y ortorrómbico son raros en metales." },
+        { q: "Los sólidos se caracterizan por un ordenamiento tridimensional de sus átomos o moléculas; los patrones de acomodo (redes de Bravais) solo se pueden organizar en sistemas cristalinos. ¿Cuántos son estos?",
+          o: ["8", "7", "12", "6"], c: 1,
+          w: "Hay 7 sistemas cristalinos; 14 son las redes de Bravais. No mezclar sistemas con redes." },
+        { q: "Al mínimo número de átomos o moléculas que al repetirse representan la estructura cristalina, se le da el nombre de:",
+          o: ["Celdilla unitaria", "Cristal", "Grano", "Monómero"], c: 0,
+          w: "La celdilla unitaria es la unidad mínima que repetida forma el cristal; el grano es un conjunto de celdas, no la unidad." },
+        { q: "El número de estructuras cristalinas (redes Bravais) es:",
+          o: ["12", "13", "14"], c: 2, ku: 1,
+          w: "Las redes de Bravais son 14, al combinar los 7 sistemas con los tipos de centrado; 12 no es ningún conteo estándar." },
+        { q: "{hkl} representa:",
+          o: ["Un conjunto de planos paralelos", "Un grupo de planos no equivalentes", "Una familia de planos"], c: 2, ku: 1,
+          w: "{hkl} con llaves es una familia de planos equivalentes; un plano solo es (hkl) y una dirección es [uvw]." },
+        { q: "Los índices de Miller-Bravais (hkil) se utilizan con:",
+          o: ["Todos los cristales no cúbicos", "Cristales hexagonales", "Cristales primitivos"], c: 1,
+          w: "Los índices de 4 dígitos (hkil) solo se usan en hexagonales; en cúbicos bastan 3." },
+        { q: "Una dirección en una estructura cristalina está representada por:",
+          o: ["{uvw}", "[uvw]", "<uvw>"], c: 1,
+          w: "Una dirección se escribe entre corchetes; <uvw> es la familia de direcciones y { } es para planos." },
+        { q: "Una familia de direcciones está representada por:",
+          o: ["{uvw}", "[uvw]", "<uvw>"], c: 2,
+          w: "La familia de direcciones va entre < >; [uvw] es una dirección sola." },
+        { q: "En una celda unitaria cúbica centrada en el cuerpo hay:",
+          o: ["Un átomo", "Dos átomos", "Cuatro átomos"], c: 1,
+          w: "BCC tiene 1 átomo en el centro + 8 × 1/8 en los vértices = 2; FCC tendría 4." },
+        { q: "La estructura del cloruro de sodio tiene:",
+          o: ["Cuatro átomos en una celda unitaria", "Cuatro unidades MX (2 iones) en una celda unitaria"], c: 1,
+          w: "NaCl tiene 4 Na+ y 4 Cl− por celda, o sea 4 unidades MX; «cuatro átomos» contaría solo la mitad." },
+        { q: "Una grieta es un:",
+          o: ["Defecto puntual", "Defecto plano", "Defecto de volumen"], c: 2, ku: 1, ver: 1,
+          w: "El profe marcó «defecto plano» como incorrecto; en la clasificación del curso las grietas van con poros e inclusiones como defectos de volumen. Es una de las 2 por confirmar con las diapositivas del profe." },
+        { q: "La velocidad de difusión aumenta:",
+          o: ["Al aumentar la temperatura", "Al aumentar el gradiente de concentración", "Al reducir el punto de fusión del metal a difundir", "Todas"], c: 3,
+          w: "D crece con T (Arrhenius) y es mayor en metales de bajo punto de fusión (Q baja); el gradiente aumenta el flujo. Las tres ayudan." },
+        { q: "Mecanismo por el que la materia se transporta a través de la materia:",
+          o: ["Difusión", "Fusión", "Transformación de estado", "Ninguna"], c: 0,
+          w: "Difusión es el transporte de materia por movimiento atómico; fusión es un cambio de estado, no transporte." },
+        { q: "Es un mecanismo de difusión:",
+          o: ["Difusión por vacancias", "Difusión intersticial", "Tanto a como b"], c: 2, ku: 1,
+          w: "Vacancias e intersticios son los dos mecanismos de difusión en sólidos; marcar solo uno deja fuera el otro." },
+        { q: "Mecanismo de difusión que implica el cambio de un átomo desde una posición reticular normal a uno vacante:",
+          o: ["Difusión por vacancias", "Difusión intersticial"], c: 0,
+          w: "En difusión por vacancias el átomo salta a un sitio vacío vecino; el intersticial salta entre huecos, no desde un sitio reticular." },
+        { q: "¿Qué requiere un átomo para poder moverse durante la difusión?",
+          o: ["Energía de activación", "Un campo magnético aplicado", "Presión externa", "Estado sólido amorfo"], c: 0,
+          w: "Sin energía de activación el átomo no puede saltar la barrera; ni el campo magnético ni la presión externa son el requisito." },
+        { q: "¿Qué tipo de difusión tiene una menor energía de activación?",
+          o: ["Difusión intersticial", "Difusión por vacancias", "Difusión superficial", "Difusión por intercambio"], c: 0, ok: [0, 2], ku: 1, ver: 1,
+          w: "La intersticial tiene menor Q que por vacancias, y la superficial tiene Q aún menor; el intercambio no. Es la otra pregunta por confirmar con la clave del profe: aquí cuentan como buenas a) y c)." },
+        { q: "¿Cuál es un ejemplo industrial que aplica procesos de difusión?",
+          o: ["Carburización", "Trefilado", "Galvanoplastia", "Laminado en caliente"], c: 0,
+          w: "Carburizar mete carbono por difusión en la superficie; trefilado y laminado son deformación, no difusión." },
+        { q: "La distancia de equilibrio interatómica r0 se define como el punto donde:",
+          o: ["La energía potencial es máxima", "La fuerza atractiva es máxima", "La fuerza neta entre los átomos es igual a cero", "La fuerza repulsiva desaparece completamente"], c: 2, ku: 1,
+          w: "r0 es donde la fuerza neta es cero (mínimo de energía); la repulsiva no desaparece, se equilibra con la atractiva." },
+        { q: "Los parámetros que describen completamente una celda unitaria son:",
+          o: ["Solo las longitudes axiales a, b y c", "Solo los ángulos interaxiales α, β y γ", "Las longitudes axiales a, b, c y los ángulos interaxiales α, β y γ", "El volumen y la densidad de la celda"], c: 2, ku: 1,
+          w: "Una celda queda descrita por a, b, c y α, β, γ; volumen y densidad se calculan a partir de ellos, no la describen." },
+        { q: "El factor de empaquetamiento de la estructura cúbica simple (SC) es aproximadamente:",
+          o: ["0.68", "0.74", "0.52", "0.91"], c: 2,
+          w: "SC tiene 1 átomo por celda y factor 0,52; 0,74 es el de FCC/HCP y 0,68 el de BCC." },
+        { q: "Las estructuras FCC y hexagonal compacta (HCP) tienen el mismo factor de empaquetamiento, que es:",
+          o: ["0.52", "0.68", "0.74", "0.80"], c: 2,
+          w: "FCC y HCP son los dos empaquetamientos compactos, ambos 0,74; 0,68 es BCC." },
+        { q: "El hierro a temperatura ambiente (25 °C) presenta la estructura cristalina:",
+          o: ["FCC (cúbica centrada en las caras)", "HCP (hexagonal compacta)", "BCC (cúbica centrada en el cuerpo)", "Cúbica simple"], c: 2,
+          w: "Fe a 25 °C es α, BCC; FCC (γ) aparece solo entre 912 y 1394 °C." },
+        { q: "El hierro entre 912 °C y 1394 °C adopta la estructura:",
+          o: ["FCC (cúbica centrada en las caras)", "HCP (hexagonal compacta)", "BCC (cúbica centrada en el cuerpo)", "Cúbica simple"], c: 0,
+          w: "Entre 912 y 1394 °C el Fe es γ, FCC; por debajo es BCC y por encima de 1394 vuelve a BCC (δ)." },
+        { q: "Para obtener los índices de Miller de un plano, después de identificar las intersecciones con los ejes, el paso siguiente es:",
+          o: ["Sustraer las coordenadas del punto cola al punto flecha", "Tomar los recíprocos de las intersecciones", "Multiplicar por el mínimo común múltiplo", "Dividir entre el parámetro de red"], c: 1,
+          w: "Tras las intersecciones se toman los recíprocos y luego se pasa a enteros mínimos; restar coordenadas es para direcciones, no para planos." },
+        { q: "La densidad lineal (ρl) de una dirección en una celda unitaria se define como:",
+          o: ["Número de átomos completos sobre el área del plano", "Número de planos sobre la longitud de la celda", "Número de radios intersectados sobre la longitud de la línea", "Masa de la celda sobre su longitud"], c: 2, ku: 1,
+          w: "La densidad lineal es conteo de átomos sobre la longitud de la línea; el conteo sobre área es densidad planar, no lineal." },
+        { q: "La ecuación de Hall-Petch, σy = σ0 + K d^(−1/2), relaciona:",
+          o: ["La energía de vacancias con la temperatura", "El factor de empaquetamiento con la dureza Vickers", "El tamaño de grano con la resistencia a la fluencia del material", "La densidad lineal de dislocaciones con el módulo elástico"], c: 2, ku: 1,
+          w: "Hall-Petch liga tamaño de grano con σy; no tiene nada que ver con vacancias ni con densidad de dislocaciones." },
+        { q: "Según la norma ASTM para tamaño de grano, la expresión N = 2^(n−1) relaciona:",
+          o: ["El número de dislocaciones por unidad de área con la temperatura", "El factor de empaquetamiento con el número de granos observados", "El número de granos por pulgada cuadrada (a 100×)", "La resistencia a la fluencia con el diámetro promedio de grano"], c: 2,
+          w: "ASTM: N = 2^(n−1) es el número de granos por pulgada cuadrada a 100×; de ahí sale el número ASTM n." },
+        { q: "La densidad de flujo (J) en difusión se define como:",
+          o: ["La masa total de átomos difundidos por unidad de tiempo", "La distancia recorrida por los átomos por unidad de área", "El número de átomos que pasa a través de área por unidad de tiempo", "La concentración de átomos en la superficie del material"], c: 2, ku: 1,
+          w: "J es cantidad por área y por tiempo; «masa total por unidad de tiempo» le falta el «por área»." },
+        { q: "La segunda ley de Fick, ∂c/∂t = D ∂²c/∂x², describe situaciones en las que:",
+          o: ["El flujo y la concentración son constantes en el tiempo", "Solo varía la concentración pero no el flujo", "Tanto el flujo como la concentración varían con el tiempo (régimen transitorio)", "El coeficiente de difusión es igual a cero"], c: 2,
+          w: "La 2ª ley es para régimen transitorio, donde c y J cambian con t; si fueran constantes bastaría la 1ª ley." },
+        { q: "En la solución de la segunda ley de Fick para cementación, el término Cs representa:",
+          o: ["La concentración inicial uniforme del elemento en el sólido", "La concentración del elemento a la distancia x en el tiempo t", "La concentración superficial constante del elemento que difunde", "La concentración promedio en todo el material"], c: 2,
+          w: "Cs es la concentración superficial constante que se mantiene durante la cementación; C0 es la inicial uniforme." },
+        { q: "En la carburización de acero, el objetivo del proceso es obtener:",
+          o: ["Un interior duro con superficie tenaz", "Una composición de carbono uniforme en toda la pieza", "Una superficie dura con un interior tenaz", "Una reducción del contenido de carbono en la superficie"], c: 2,
+          w: "Carburizar = superficie dura y resistente al desgaste con interior tenaz; interior duro con superficie tenaz es lo contrario." }
+      ];
+
+      var P2 = [
+        { q: "¿Qué concepto a nivel atómico determina el valor del módulo de elasticidad de un material?",
+          o: ["Los planos de deslizamiento", "Las dislocaciones", "La fuerza de enlace entre átomos"], c: 2,
+          w: "El módulo depende de la fuerza del enlace (la pendiente de la curva F-r); los planos de deslizamiento mandan en plasticidad, no en E." },
+        { q: "¿Qué propiedad se mide directamente con el porcentaje de alargamiento y el porcentaje de reducción de área?",
+          o: ["Dureza", "Resistencia", "Tenacidad", "Ductilidad"], c: 3,
+          w: "% alargamiento y % reducción de área miden ductilidad directamente; dureza y resistencia se miden con otros ensayos." },
+        { q: "En un ensayo de tracción se aplica una carga que no supera el límite elástico y después se retira. ¿Qué le ocurre a la probeta?",
+          o: ["Recupera su forma inicial", "Queda parcialmente deformada", "Se deforma hasta romperse", "Ninguna de las anteriores"], c: 0, ku: 1,
+          w: "Por debajo del límite elástico la deformación es elástica y se recupera al retirar la carga; lo permanente es lo plástico." },
+        { q: "¿Qué caracteriza a la deformación en la zona plástica?",
+          o: ["Se recupera al retirar la carga", "Módulo de elasticidad alto", "Es permanente", "Todas las anteriores"], c: 2, ku: 1, trap: 1,
+          w: "En zona plástica la deformación es permanente, no se recupera; «se recupera» es la zona elástica. Esta la fallaste igual en el parcial y en la reposición." },
+        { q: "¿Cómo se llama el punto de la curva esfuerzo-deformación que separa la deformación elástica de la plástica?",
+          o: ["Esfuerzo último", "Módulo de Poisson", "Esfuerzo máximo", "Límite elástico"], c: 3,
+          w: "El límite elástico separa elástica de plástica; el esfuerzo último/máximo está ya dentro de la zona plástica." },
+        { q: "Es el cambio de forma o de dimensiones que sufre un cuerpo cuando se le aplica un esfuerzo:",
+          o: ["Fuerza", "Elasticidad", "Deformación", "Dureza"], c: 2,
+          w: "Deformación es el cambio de forma/dimensiones por un esfuerzo; elasticidad es la propiedad de recuperar, no el cambio." },
+        { q: "Además de los módulos de elasticidad, de corte y de Poisson, ¿cuál es la cuarta constante elástica?",
+          o: ["Módulo volumétrico", "Módulo de conductividad", "Límite elástico", "Dureza"], c: 0,
+          w: "Las 4 constantes elásticas son E, G, ν y K (módulo volumétrico); el límite elástico no es una constante elástica." },
+        { q: "En tenacidad a la fractura, una grieta de longitud 2a corresponde a una grieta:",
+          o: ["Interna", "Superficial", "Expuesta", "Mixta"], c: 0, ku: 1,
+          w: "Una grieta interna mide 2a (a es la semilongitud); la superficial mide solo a." },
+        { q: "¿Qué variables relaciona una curva S-N?",
+          o: ["Deformación-tiempo", "Energía absorbida-temperatura", "Esfuerzo-deformación", "Esfuerzo-número de ciclos"], c: 3,
+          w: "S-N grafica esfuerzo (S) contra número de ciclos (N); esfuerzo-deformación es otra curva." },
+        { q: "Después de un ensayo de tracción, la probeta fracturada muestra estricción y una superficie en forma de copa y cono. ¿Qué tipo de fractura presenta?",
+          o: ["Frágil", "Mixta", "Dúctil", "Ninguna de estas"], c: 2, ku: 1,
+          w: "Copa y cono con estricción es fractura dúctil; la frágil es plana y sin estricción." },
+        { q: "¿Qué ensayo permite obtener el límite de cedencia y la resistencia máxima de un material?",
+          o: ["Impacto", "Dureza", "Tenacidad a la fractura", "Tracción"], c: 3, ku: 1, trap: 1,
+          w: "Cedencia y resistencia máxima salen de la curva de tracción; impacto mide energía absorbida, no σy. Esta la fallaste igual en el parcial y en la reposición." },
+        { q: "¿Qué tipo de fractura absorbe una gran cantidad de energía antes de la ruptura?",
+          o: ["Frágil", "Dúctil", "Por fatiga", "Dúctil-frágil"], c: 1,
+          w: "La dúctil absorbe mucha energía deformándose antes de romper; la frágil rompe casi sin absorber." },
+        { q: "Físicamente, el módulo de elasticidad representa:",
+          o: ["La ductilidad del material", "La resistencia máxima", "La rigidez del material", "El alargamiento a la fractura"], c: 2, ku: 1, trap: 1,
+          w: "E es la rigidez: pendiente σ-ε, cuánto se resiste a deformarse elásticamente; ductilidad es cuánto se alarga antes de romper. Esta la fallaste igual en el parcial y en la reposición." },
+        { q: "¿Qué tipo de fractura ocurre con muy poca absorción de energía?",
+          o: ["Frágil", "Dúctil", "Por fatiga", "Dúctil-frágil"], c: 0,
+          w: "Frágil es poca absorción de energía y rotura súbita; la dúctil es la que absorbe mucho." },
+        { q: "En la zona elástica, el módulo de Poisson es la relación entre la deformación transversal y la deformación longitudinal.",
+          o: ["Falso", "Verdadero"], c: 1,
+          w: "ν es la relación entre deformación transversal y longitudinal (en el enunciado se omite el signo menos)." },
+        { q: "A diferencia del esfuerzo ingenieril, el esfuerzo real se calcula con:",
+          o: ["El volumen total", "La longitud inicial", "El área inicial constante", "El área instantánea"], c: 3,
+          w: "El esfuerzo real usa el área instantánea (que se achica al estirar); el ingenieril usa el área inicial constante." },
+        { q: "Al aumentar la temperatura, la separación entre los átomos crece. ¿Qué le ocurre entonces al módulo de Young?",
+          o: ["Aumenta", "Permanece constante", "Disminuye", "Se vuelve negativo"], c: 2, ku: 1, trap: 1,
+          w: "Al subir T los átomos se separan, el enlace se debilita y E disminuye; no aumenta. Esta la fallaste igual en el parcial y en la reposición." },
+        { q: "¿Qué indica la temperatura de transición dúctil-frágil?",
+          o: ["El cambio de comportamiento del material", "El punto de fusión", "El inicio de la termofluencia", "La temperatura de revenido"], c: 0,
+          w: "Es la temperatura donde el material cambia de dúctil a frágil; no es fusión ni revenido." },
+        { q: "¿Qué tipo de reacción presenta el diagrama de fases de dos elementos A y B con solubilidad parcial en estado sólido?",
+          o: ["Monotéctica", "Sintéctica", "Eutéctica", "Peritéctica"], c: 2, ku: 1, trap: 1,
+          w: "Solubilidad parcial en sólido + dos elementos = reacción eutéctica (L → α + β). En el parcial pusiste sintéctica y en la reposición peritéctica: es eutéctica." },
+        { q: "¿Cuál de las siguientes expresiones representa una reacción eutéctica?",
+          o: ["L1 + S1 → L2 + S2", "S1 → S2 + S3", "L → S1 + S2"], c: 2,
+          w: "Eutéctica es un líquido que da dos sólidos, L → S1 + S2; S1 → S2 + S3 es eutectoide." },
+        { q: "¿Cuál de los siguientes sistemas binarios presenta solubilidad total en estado sólido?",
+          o: ["Cu-Ni", "Fe-C", "Pb-Sn", "Cu-Si"], c: 0, ku: 1,
+          w: "Cu-Ni es el ejemplo clásico de solubilidad total en sólido; Fe-C tiene solubilidad parcial (máx. 2,11 % C en γ)." },
+        { q: "En un diagrama de fases binario, ¿qué variables se grafican en el eje vertical y en el horizontal, respectivamente?",
+          o: ["Presión y temperatura", "Temperatura y composición", "Presión y composición", "Temperatura y presión"], c: 1,
+          w: "En diagramas binarios la vertical es T y la horizontal es composición; la presión no se grafica." },
+        { q: "¿Cómo se llama la porción homogénea de un sistema con propiedades físicas y químicas uniformes?",
+          o: ["Composición", "Región sólida", "Solubilidad", "Fase"], c: 3,
+          w: "Fase es la porción homogénea con propiedades uniformes; composición es cuánto de cada elemento hay." },
+        { q: "¿Para qué se utiliza la regla de la palanca?",
+          o: ["Para calcular el porcentaje de fases en cualquier punto del diagrama", "Para calcular el porcentaje de cada fase en una región de dos fases"], c: 1,
+          w: "La palanca solo vale en regiones de dos fases; «en cualquier punto» incluiría regiones de una fase, donde no aplica." },
+        { q: "¿La regla de la palanca permite obtener la composición química de cada fase?",
+          o: ["No", "Sí"], c: 1,
+          w: "Con la línea de enlace se lee la composición de cada fase en sus extremos y la palanca da su porcentaje; por eso el curso la cuenta como «sí»." },
+        { q: "¿Cuál es la reacción eutectoide en un acero?",
+          o: ["L → α + Fe3C", "α + γ → Fe3C", "γ → α + Fe3C"], c: 2,
+          w: "Eutectoide en aceros es γ → α + Fe3C (perlita) a 727 °C; L → α + Fe3C sería eutéctica, no eutectoide." },
+        { q: "Es un parámetro que se obtiene con la ecuación de Hollomon (σ = Kε^n):",
+          o: ["Coeficiente de endurecimiento por deformación", "Temperatura de transición", "Dureza Brinell", "Módulo de Poisson"], c: 0,
+          w: "En Hollomon, n es el coeficiente de endurecimiento por deformación (K es el coeficiente de resistencia)." },
+        { q: "¿Qué se logra al alear un metal con otro totalmente soluble en estado sólido?",
+          o: ["Aumentar la plasticidad", "Aumentar la resistencia", "No se produce ningún cambio"], c: 1,
+          w: "Alear con otro metal totalmente soluble sube la resistencia (endurecimiento por solución sólida); no es para subir plasticidad." },
+        { q: "¿Qué sucede con la dureza y la resistencia de un metal puro al agregarle un soluto sustitucional?",
+          o: ["No cambian", "Disminuyen", "Aumentan"], c: 2, ku: 1,
+          w: "Un soluto sustitucional distorsiona la red y frena dislocaciones: dureza y resistencia suben, no bajan." },
+        { q: "¿Cómo cambia la dureza al reducir el tamaño de grano?",
+          o: ["Aumenta", "Disminuye", "No cambia"], c: 0,
+          w: "Grano más fino = más límites de grano = más dureza (Hall-Petch); al revés bajaría." },
+        { q: "¿Qué les ocurre a la resistencia y la dureza al aumentar las dislocaciones?",
+          o: ["No cambian", "Disminuyen", "Aumentan"], c: 2,
+          w: "Más dislocaciones = más enredos entre ellas = más resistencia y dureza." },
+        { q: "A escala microscópica, el endurecimiento de un metal se debe a que se restringe el movimiento de:",
+          o: ["Las dislocaciones", "Las vacancias", "Los límites de grano", "Las porosidades"], c: 0,
+          w: "Endurecer es restringir el movimiento de dislocaciones; vacancias y poros no son lo que se restringe." },
+        { q: "Si se agrega un elemento en una cantidad mayor a su solubilidad máxima, se forma una segunda fase. ¿Qué efecto tiene sobre la dureza y la resistencia?",
+          o: ["Las disminuye", "No las modifica", "Las incrementa"], c: 2, ku: 1, trap: 1,
+          w: "La segunda fase (precipitados) frena dislocaciones y sube dureza y resistencia. Esta la fallaste igual en el parcial y en la reposición." },
+        { q: "¿Qué son las dislocaciones?",
+          o: ["Defectos puntuales", "Defectos superficiales", "Zonas amorfas", "Defectos lineales"], c: 3,
+          w: "Las dislocaciones son defectos lineales (1D); puntuales son vacancias e intersticios." },
+        { q: "¿Cuál es el mecanismo responsable de la deformación plástica en los metales?",
+          o: ["La recristalización", "El movimiento de dislocaciones", "La difusión de átomos", "La formación de carburos"], c: 1,
+          w: "La deformación plástica en metales es movimiento de dislocaciones; recristalización y difusión son otros fenómenos." },
+        { q: "¿En qué principio se basan todos los mecanismos de endurecimiento?",
+          o: ["Restringir o anclar el movimiento de las dislocaciones", "Incrementar el tamaño de grano", "Aumentar la temperatura"], c: 0,
+          w: "Todos los mecanismos de endurecimiento se basan en restringir/anclar dislocaciones; agrandar el grano haría lo contrario." },
+        { q: "¿Qué ecuación relaciona el esfuerzo de cedencia con el tamaño de grano?",
+          o: ["Ecuación de Fick", "Ecuación de Hall-Petch", "Ecuación de Arrhenius"], c: 1,
+          w: "Hall-Petch es σy = σ0 + K d^(−1/2); Fick es difusión y Arrhenius es dependencia con T." },
+        { q: "En el endurecimiento por precipitación, ¿qué papel cumplen las partículas de segunda fase?",
+          o: ["Aumentan la conductividad", "Frenan a las dislocaciones", "Facilitan el deslizamiento"], c: 1, ku: 1,
+          w: "Las partículas de segunda fase frenan a las dislocaciones (precipitación); no suben la conductividad." },
+        { q: "Según la ley de Schmid, el deslizamiento inicia cuando:",
+          o: ["El esfuerzo normal es máximo", "El esfuerzo cortante resuelto alcanza un valor crítico"], c: 1,
+          w: "Schmid dice que el deslizamiento arranca cuando el esfuerzo cortante resuelto llega a su valor crítico; el esfuerzo normal no manda." },
+        { q: "¿Cuál es el contenido de carbono de un acero eutectoide?",
+          o: ["4.3 % de carbono", "0.022 % de carbono", "0.77 % de carbono"], c: 2,
+          w: "Eutectoide = 0,77 % C; 4,3 % es eutéctico y 0,022 % es la solubilidad máxima de C en ferrita." }
+      ];
+
+      /* ============ Estado ============ */
+      var mode = "separado";
+      var round = [];        // [{item, parcial, orig}] en el orden de esta ronda
+      var answers = [];      // índice elegido o null
+      var current = 0;
+      var endAt = 0;
+      var tickId = null;
+      var finished = false;
+      var isErrorRound = false;
+
+      function $(id) { return document.getElementById(id); }
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function buildBank() {
+        var all = [];
+        P1.forEach(function (it, i) { all.push({ item: it, parcial: 1, orig: i + 1 }); });
+        P2.forEach(function (it, i) { all.push({ item: it, parcial: 2, orig: i + 1 }); });
+        return all;
+      }
+      function accepted(item) { return item.ok ? item.ok : [item.c]; }
+      function isCorrect(entry, sel) {
+        return sel !== null && accepted(entry.item).indexOf(sel) !== -1;
+      }
+      function fmt(sec) {
+        sec = Math.max(0, Math.ceil(sec));
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      /* ============ Portada ============ */
+      $("mode-list").addEventListener("click", function (e) {
+        var btn = e.target.closest(".mode");
+        if (!btn) return;
+        mode = btn.getAttribute("data-mode");
+        var modes = document.querySelectorAll(".mode");
+        for (var i = 0; i < modes.length; i++) modes[i].classList.toggle("sel", modes[i] === btn);
+      });
+      $("btn-start").addEventListener("click", function () { startRound(null); });
+      $("btn-again").addEventListener("click", function () {
+        show("view-start");
+      });
+      $("btn-retry-errors").addEventListener("click", function () {
+        var wrong = [];
+        round.forEach(function (entry, i) {
+          if (!isCorrect(entry, answers[i])) wrong.push(entry);
+        });
+        if (wrong.length === 0) return;
+        startRound(wrong);
+      });
+
+      function show(id) {
+        ["view-start", "view-quiz", "view-review"].forEach(function (v) { $(v).hidden = v !== id; });
+        window.scrollTo(0, 0);
+      }
+
+      /* ============ Ronda ============ */
+      function startRound(subset) {
+        var all = buildBank();
+        isErrorRound = !!subset;
+        if (subset) {
+          round = subset.slice();
+        } else if (mode === "separado") {
+          round = all;
+        } else {
+          round = shuffle(all);
+        }
+        answers = round.map(function () { return null; });
+        current = 0;
+        finished = false;
+        buildGrid();
+        show("view-quiz");
+        endAt = Date.now() + TOTAL_TIME * 1000;
+        tick();
+        if (tickId) clearInterval(tickId);
+        tickId = setInterval(tick, 200);
+        renderQuestion();
+      }
+
+      function tick() {
+        if (finished) return;
+        var left = (endAt - Date.now()) / 1000;
+        var t = $("timer");
+        t.textContent = fmt(left);
+        t.classList.toggle("low", left <= 300 && left > 60);
+        t.classList.toggle("critical", left <= 60 && left > 0);
+        updatePace(left);
+        if (left <= 0) finish(true);
+      }
+
+      function updatePace(left) {
+        var total = round.length;
+        var elapsed = TOTAL_TIME - left;
+        var shouldBe = Math.min(total, Math.floor(elapsed / (TOTAL_TIME / total)) + 1);
+        var answered = answers.filter(function (a) { return a !== null; }).length;
+        var pace = $("pace");
+        if (answered >= shouldBe) {
+          pace.textContent = "Ritmo: al corriente · " + answered + "/" + total + " contestadas";
+          pace.classList.remove("behind");
+        } else {
+          pace.textContent = "Ritmo: deberías ir en la " + shouldBe + " · llevas " + answered + "/" + total;
+          pace.classList.add("behind");
+        }
+      }
+
+      function buildGrid() {
+        var g = $("grid");
+        g.innerHTML = "";
+        round.forEach(function (_, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "cell";
+          b.textContent = i + 1;
+          b.addEventListener("click", function () { current = i; renderQuestion(); });
+          g.appendChild(b);
+        });
+      }
+
+      function renderQuestion() {
+        var entry = round[current];
+        var total = round.length;
+        $("qcount").textContent = "Pregunta " + (current + 1) + " de " + total;
+        $("qmeta").textContent = isErrorRound
+          ? "Repaso de errores · era la " + (entry.parcial === 1 ? "P1-" : "P2-") + entry.orig
+          : (mode === "separado"
+              ? (entry.parcial === 1 ? "Parcial 1 · pregunta " + entry.orig + " de 40" : "Parcial 2 · pregunta " + entry.orig + " de 40")
+              : "Mezclada · sin sección, como cae");
+        var banner = $("section-banner");
+        if (!isErrorRound && mode === "separado") {
+          banner.hidden = false;
+          banner.textContent = entry.parcial === 1
+            ? "Sección Parcial 1 — Temas 1 a 4 (enlaces, estructuras, imperfecciones, difusión)"
+            : "Sección Parcial 2 — Temas 5 a 7 (diagramas de fases, endurecimiento, comportamiento mecánico)";
+        } else {
+          banner.hidden = true;
+        }
+        $("qtext").textContent = entry.item.q;
+        var box = $("opts");
+        box.innerHTML = "";
+        entry.item.o.forEach(function (optText, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt" + (answers[current] === i ? " sel" : "");
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = LETTERS[i];
+          var txt = document.createElement("span");
+          txt.textContent = optText;
+          b.appendChild(letter);
+          b.appendChild(txt);
+          b.addEventListener("click", function () { pick(i); });
+          box.appendChild(b);
+        });
+        $("btn-prev").disabled = current === 0;
+        $("btn-next").disabled = current === total - 1;
+        var answered = answers.filter(function (a) { return a !== null; }).length;
+        $("progress-bar").style.width = (answered / total * 100) + "%";
+        var cells = $("grid").children;
+        for (var i = 0; i < cells.length; i++) {
+          cells[i].classList.toggle("done", answers[i] !== null);
+          cells[i].classList.toggle("now", i === current);
+        }
+      }
+
+      function pick(i) {
+        if (finished) return;
+        answers[current] = i;
+        renderQuestion();
+        var next = nextUnanswered(current);
+        if (next !== -1) {
+          setTimeout(function () { if (!finished) { current = next; renderQuestion(); } }, 160);
+        }
+      }
+      function nextUnanswered(from) {
+        for (var k = 1; k <= round.length; k++) {
+          var idx = (from + k) % round.length;
+          if (answers[idx] === null) return idx;
+        }
+        return -1;
+      }
+      $("btn-prev").addEventListener("click", function () { if (current > 0) { current--; renderQuestion(); } });
+      $("btn-next").addEventListener("click", function () { if (current < round.length - 1) { current++; renderQuestion(); } });
+
+      /* ============ Terminar ============ */
+      $("btn-finish").addEventListener("click", function () {
+        var blank = answers.filter(function (a) { return a === null; }).length;
+        if (blank > 0) {
+          $("confirm-text").textContent = "Te faltan " + blank + " preguntas sin contestar. En el examen esas valen 0: si ya no salen, márcalas al azar y sigue, pero aquí tú decides.";
+          $("confirm-bar").hidden = false;
+        } else {
+          finish(false);
+        }
+      });
+      $("confirm-back").addEventListener("click", function () { $("confirm-bar").hidden = true; });
+      $("confirm-go").addEventListener("click", function () { $("confirm-bar").hidden = true; finish(false); });
+
+      function finish(byTimeout) {
+        if (finished) return;
+        finished = true;
+        if (tickId) clearInterval(tickId);
+        var usedSec = byTimeout ? TOTAL_TIME : Math.min(TOTAL_TIME, TOTAL_TIME - Math.max(0, (endAt - Date.now()) / 1000));
+        renderReview(byTimeout, usedSec);
+        show("view-review");
+      }
+
+      /* ============ Revisión ============ */
+      var reviewFilter = "errors";
+      $("filter-errors").addEventListener("click", function () { reviewFilter = "errors"; paintFilter(); renderReviewList(); });
+      $("filter-all").addEventListener("click", function () { reviewFilter = "all"; paintFilter(); renderReviewList(); });
+      function paintFilter() {
+        $("filter-errors").classList.toggle("sel", reviewFilter === "errors");
+        $("filter-all").classList.toggle("sel", reviewFilter === "all");
+      }
+
+      function renderReview(byTimeout, usedSec) {
+        var total = round.length;
+        var score = 0, blank = 0;
+        var p1ok = 0, p1tot = 0, p2ok = 0, p2tot = 0;
+        round.forEach(function (entry, i) {
+          var ok = isCorrect(entry, answers[i]);
+          if (answers[i] === null) blank++;
+          if (ok) score++;
+          if (entry.parcial === 1) { p1tot++; if (ok) p1ok++; }
+          else { p2tot++; if (ok) p2ok++; }
+        });
+        $("score-num").textContent = score;
+        document.querySelector(".score-big small").textContent = "/" + total;
+        $("score-pct").textContent = Math.round(score / total * 100) + " % de aciertos" + (isErrorRound ? " en el repaso de errores" : "");
+        $("score-time").textContent = "Tiempo usado: " + fmt(usedSec) + " de 30:00";
+        $("score-blank").textContent = blank > 0 ? "Sin contestar: " + blank + " (en el examen, esas valen 0)" : "Contestaste todas";
+        $("timeout-banner").hidden = !byTimeout;
+        $("split-p1").textContent = p1tot ? p1ok + " / " + p1tot : "—";
+        $("split-p2").textContent = p2tot ? p2ok + " / " + p2tot : "—";
+        $("split-p1-bar").style.width = p1tot ? (p1ok / p1tot * 100) + "%" : "0%";
+        $("split-p2-bar").style.width = p2tot ? (p2ok / p2tot * 100) + "%" : "0%";
+        $("btn-retry-errors").hidden = (total - score) === 0;
+        $("btn-retry-errors").textContent = "Repasar solo mis errores (" + (total - score) + ")";
+        reviewFilter = "errors";
+        paintFilter();
+        renderReviewList();
+      }
+
+      function renderReviewList() {
+        var list = $("review-list");
+        list.innerHTML = "";
+        var shown = 0;
+        round.forEach(function (entry, i) {
+          var sel = answers[i];
+          var ok = isCorrect(entry, sel);
+          if (reviewFilter === "errors" && ok) return;
+          shown++;
+          list.appendChild(reviewCard(entry, i, sel, ok));
+        });
+        if (shown === 0) {
+          var p = document.createElement("p");
+          p.className = "rev-none";
+          p.textContent = reviewFilter === "errors"
+            ? "Sin errores en esta ronda. Las 80 correctas: eso es lo que hay que repetir el jueves."
+            : "Nada que mostrar.";
+          list.appendChild(p);
+        }
+      }
+
+      function reviewCard(entry, idx, sel, ok) {
+        var item = entry.item;
+        var card = document.createElement("article");
+        card.className = "rev-card " + (ok ? "good" : "bad");
+
+        var badges = document.createElement("div");
+        badges.className = "badges";
+        var b1 = document.createElement("span");
+        b1.className = "badge";
+        b1.textContent = (entry.parcial === 1 ? "Parcial 1" : "Parcial 2") + " · #" + (idx + 1) + " del simulacro · era " + (entry.parcial === 1 ? "P1-" : "P2-") + entry.orig;
+        badges.appendChild(b1);
+        if (item.ku) {
+          var b2 = document.createElement("span");
+          b2.className = "badge";
+          b2.textContent = "La fallaste en tu examen";
+          badges.appendChild(b2);
+        }
+        if (item.trap) {
+          var b3 = document.createElement("span");
+          b3.className = "badge trap";
+          b3.textContent = "Error repetido ×2";
+          badges.appendChild(b3);
+        }
+        if (item.ver) {
+          var b4 = document.createElement("span");
+          b4.className = "badge verify";
+          b4.textContent = "Por verificar con el profe";
+          badges.appendChild(b4);
+        }
+        card.appendChild(badges);
+
+        var q = document.createElement("p");
+        q.className = "rev-q";
+        q.textContent = item.q;
+        card.appendChild(q);
+
+        var opts = document.createElement("div");
+        opts.className = "rev-opts";
+        var acc = accepted(item);
+        item.o.forEach(function (optText, i) {
+          var row = document.createElement("div");
+          row.className = "rev-opt";
+          var isAcc = acc.indexOf(i) !== -1;
+          var isSel = sel === i;
+          if (isAcc) row.classList.add("correct");
+          if (isSel && !isAcc) row.classList.add("wrong");
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = LETTERS[i] + ")";
+          var txt = document.createElement("span");
+          txt.textContent = optText;
+          row.appendChild(letter);
+          row.appendChild(txt);
+          if (isAcc || (isSel && !isAcc)) {
+            var tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = isAcc ? (isSel ? "✓ tu respuesta" : "✓ correcta") : "✗ tu respuesta";
+            row.appendChild(tag);
+          }
+          opts.appendChild(row);
+        });
+        card.appendChild(opts);
+
+        if (sel === null) {
+          var none = document.createElement("p");
+          none.className = "rev-none";
+          none.textContent = "No la contestaste — en el examen vale 0 igual que una incorrecta. Márcala aunque sea al azar.";
+          card.appendChild(none);
+        }
+        var why = document.createElement("p");
+        why.className = "rev-why";
+        var bold = document.createElement("b");
+        bold.textContent = "Por qué: ";
+        why.appendChild(bold);
+        why.appendChild(document.createTextNode(item.w));
+        card.appendChild(why);
+        return card;
+      }
+    </script>
+  </body>
+</html>

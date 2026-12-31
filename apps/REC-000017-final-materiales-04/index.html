@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Simulacro · Examen final · Práctico 04 · Latón</title>
+<style>
+  :root{
+    --bg:#edf1f4; --surface:#ffffff; --surface2:#f4f7f9; --ink:#15242f; --muted:#4d6373;
+    --line:#c9d6de; --blue:#0b5fa5; --blue-soft:#dcecf7; --orange:#d95d0f; --orange-soft:#fdeadb;
+    --green:#177245; --green-soft:#ddf2e6; --red:#b3261e;
+    --mono:'IBM Plex Mono',ui-monospace,monospace; --sans:'Libre Franklin',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d161d; --surface:#15242f; --surface2:#1a2d3b; --ink:#e9f2f7; --muted:#a7bfcc;
+      --line:#2e4757; --blue:#5db2f0; --blue-soft:#17384f; --orange:#ffa25e; --orange-soft:#452a12;
+      --green:#5fd598; --green-soft:#143626; --red:#ff8a80; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+  h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900;line-height:1.08;margin:6px 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:1.02rem;max-width:62ch;margin:0 0 18px}
+  .route{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 34px}
+  .route a{display:block;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--blue);
+    border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+  .route a.wild{border-top-color:var(--orange)}
+  .route b{display:block;font-size:1rem}
+  .route span{color:var(--muted);font-size:.86rem;font-family:var(--mono)}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px 26px;margin:0 0 30px}
+  section.wild{border:2px dashed var(--orange)}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+  .num{flex:0 0 auto;width:46px;height:46px;border-radius:10px;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.35rem}
+  .wild .num{background:var(--orange)}
+  .sec-head h2{margin:0;font-size:clamp(1.3rem,4vw,1.7rem);font-weight:900;line-height:1.15}
+  .tag{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:3px}
+  .enunciado{background:var(--surface2);border-left:5px solid var(--blue);border-radius:0 8px 8px 0;
+    padding:14px 16px;margin:14px 0;font-size:1rem}
+  .wild .enunciado{border-left-color:var(--orange)}
+  .enunciado p{margin:0 0 8px}.enunciado p:last-child{margin:0}
+  h3.blk{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
+    margin:24px 0 8px;font-weight:800}
+  .wild h3.blk{color:var(--orange)}
+  .ancla{display:flex;gap:12px;align-items:flex-start}
+  .ancla .obj{font-size:1.6rem;line-height:1.2}
+  .ancla p{margin:0;max-width:64ch}
+  .caja{background:var(--blue-soft);border-radius:8px;padding:10px 14px;font-family:var(--mono);
+    font-size:.92rem;margin-top:10px;line-height:1.7}
+  .wild .caja{background:var(--orange-soft)}
+  .formulas{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+  .formulas p{font-family:var(--mono);font-size:1rem;margin:6px 0;line-height:1.65}
+  .formulas .note{font-family:var(--sans);font-size:.88rem;color:var(--muted);white-space:normal}
+  ol.steps{margin:8px 0 0;padding-left:1.4rem}
+  ol.steps>li{margin:0 0 16px;padding-left:4px}
+  ol.steps>li::marker{font-weight:800;color:var(--blue)}
+  .wild ol.steps>li::marker{color:var(--orange)}
+  .calc{font-family:var(--mono);font-size:.94rem;background:var(--surface2);border-radius:8px;
+    padding:10px 14px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+  .result{background:var(--green-soft);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-top:14px}
+  .result b{font-family:var(--mono)}
+  .result p{margin:4px 0}
+  .dedo{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;font-size:.95rem}
+  .dedo b{color:var(--orange)}
+  .viz{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+  .viz canvas{width:100%;height:auto;display:block}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .btnrow button{font-family:var(--sans);font-weight:700;font-size:.9rem;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-width:44px}
+  .btnrow button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .wild .btnrow button.on{background:var(--orange);border-color:var(--orange)}
+  .readout{font-family:var(--mono);font-size:.95rem;background:var(--surface);border:1px solid var(--line);
+    border-radius:8px;padding:10px 14px;margin-top:10px;line-height:1.8;overflow-x:auto}
+  .readout b{color:var(--blue)} .wild .readout b{color:var(--orange)}
+  input[type=range]{width:100%;accent-color:var(--blue);min-height:2.25rem}
+  .rangelab{font-family:var(--mono);font-size:.9rem;display:flex;justify-content:space-between;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.9rem;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:right}
+  th{background:var(--surface2);text-align:right}
+  td:first-child,th:first-child{text-align:left}
+  .svgrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){ .svgrow{grid-template-columns:1fr} }
+  .svgcell{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+  .svgcell svg{max-width:210px;width:100%;height:auto}
+  .svgcell p{margin:6px 0 0;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+  .ob{text-decoration:overline;text-decoration-thickness:2px}
+  .cheat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .cheat h2{margin:0 0 10px;font-size:1.25rem;font-weight:900}
+  .cheat li{margin-bottom:8px}
+  .warn{background:var(--orange-soft);border-radius:8px;padding:10px 14px;font-size:.95rem;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Simulacro · Examen final · Práctico 04 · Latón</h1>
+  <p class="sub">Tercer bloque de problemas de P1, el de la víspera del examen: los mismos 4 métodos del sábado y el domingo,
+  con <b>ejercicios nuevos</b> de las Series y los archivos del profesor. Hoy las variantes son las que faltaban: la densidad
+  aplicada a una <b>aleación</b> (las monedas de latón), Miller por <b>intersección de planos</b>, Hall-Petch con el inciso
+  <b>al revés</b> (te dan σy y entregas d), y el comodín de vacancias en su tercera dirección: <b>predecir Nv</b> con Qv ya conocida.
+  Cada sección trae lo mismo: pregunta + visualización, ancla física corta, fórmulas generales y el desarrollo paso a paso hasta el final.</p>
+
+  <nav class="route">
+    <a href="#s1"><b>1 · Densidad de aleación</b><span>monedas de latón · 15 min · método del Sr</span></a>
+    <a href="#s2"><b>2 · Miller</b><span>intersección de planos · 15 min</span></a>
+    <a href="#s3"><b>3 · Hall-Petch</b><span>aluminio, inciso al revés · 15 min</span></a>
+    <a href="#s4" class="wild"><b>4 · Vacancias ⚠ comodín</b><span>predecir Nv · solo formulazo</span></a>
+  </nav>
+
+  <!-- ============ SECCIÓN 1 · DENSIDAD DE ALEACIÓN (MONEDAS) ============ -->
+  <section id="s1">
+    <div class="sec-head">
+      <div class="num">1</div>
+      <div>
+        <h2>La densidad con dos metales mezclados: las monedas de latón</h2>
+        <div class="tag">Serie 1 · Ej. 3 — la misma fórmula del Sr, pero la celda trae dos tipos de átomo</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p>Las monedas de 5 centavos mexicanos de 1970 están hechas de <b>latón</b> (70 % Cu y 30 % Zn en peso, solución sólida
+      sustitucional), tienen <b>18 mm de diámetro</b> y <b>1.5 mm de grosor</b>. Se quiere transportar una reserva de estas monedas
+      en un camión con capacidad de carga de <b>10 toneladas</b>. Determine:</p>
+      <p><b>a)</b> ¿Cuántas monedas puede transportar el camión? <b>b)</b> El número de átomos de cobre por moneda.
+      <b>c)</b> El número de átomos de zinc por moneda.</p>
+      <p>Datos: Cu — masa atómica 63.55 g/mol, R = 0.128×10⁻⁹ m, FCC · Zn — masa atómica 65.41 g/mol, R = 0.133×10⁻⁹ m ·
+      N<sub>A</sub> = 6.022×10²³ átomos/mol.</p>
+    </div>
+
+    <h3 class="blk">Visualización — la cadena, paso a paso</h3>
+    <div class="viz">
+      <div class="svgrow">
+        <div class="svgcell">
+          <svg viewBox="0 0 200 170" aria-label="Celda FCC del latón: la matriz es cobre y los átomos de zinc sustituyen algunos sitios">
+            <g stroke="var(--muted)" fill="none"><path d="M40 130 L130 130 L165 95 L75 95 Z M40 130 L40 55 L75 20 L75 95 M130 130 L130 55 L165 95 M40 55 L130 55 L165 20 L75 20 Z"/></g>
+            <g fill="var(--blue)"><circle cx="40" cy="130" r="9"/><circle cx="130" cy="130" r="9"/><circle cx="165" cy="95" r="9"/><circle cx="75" cy="95" r="9"/><circle cx="130" cy="55" r="9"/><circle cx="165" cy="20" r="9"/><circle cx="75" cy="20" r="9"/></g>
+            <circle cx="40" cy="55" r="9" fill="var(--orange)"/>
+            <g fill="var(--blue)"><circle cx="85" cy="112" r="8"/><circle cx="120" cy="75" r="8"/><circle cx="102" cy="37" r="8"/><circle cx="57" cy="92" r="8"/><circle cx="147" cy="57" r="8"/></g>
+            <circle cx="102" cy="122" r="8" fill="var(--orange)" opacity=".8"/>
+          </svg>
+          <p>FCC — 4 sitios por celda: <b>2.824 de Cu + 1.176 de Zn</b></p>
+        </div>
+        <div class="svgcell">
+          <svg viewBox="0 0 200 170" aria-label="La moneda: un cilindro de 18 milímetros de diámetro y 1.5 milímetros de grosor">
+            <ellipse cx="100" cy="60" rx="70" ry="20" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+            <path d="M30 60 L30 105 A70 20 0 0 0 170 105 L170 60" fill="var(--surface2)" stroke="var(--blue)" stroke-width="2"/>
+            <ellipse cx="100" cy="60" rx="46" ry="12" fill="none" stroke="var(--orange)" stroke-width="2"/>
+            <text x="100" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--muted)">⌀ 18 mm × 1.5 mm</text>
+          </svg>
+          <p>La moneda es un cilindro: V = π·⌀²/4 × grosor = <b>0.382 cm³</b></p>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button data-paso="celda" class="on">Paso 1 · Átomos por celda</button>
+        <button data-paso="rho">Paso 2 · Densidad del latón</button>
+        <button data-paso="moneda">Paso 3 · Monedas y átomos</button>
+      </div>
+      <div class="readout" id="latOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real</h3>
+    <div class="ancla">
+      <div class="obj">🪙</div>
+      <p>La misma caja de pelotas del sábado, pero hoy la caja trae <b>pelotas de dos materiales mezcladas</b> y nadie te dice
+      cuántas hay de cada una por caja: lo deduces del porcentaje en peso. Primero repartes los 4 sitios de la celda entre Cu y Zn,
+      pesas la celda con ese reparto, y ya tienes la densidad. De ahí, la moneda es solo un cilindro.</p>
+    </div>
+    <div class="caja">ENTRADA: % en peso + estructura FCC → REPARTO: átomos de cada tipo por celda → ρ → SALIDA: masa de 1 moneda → cuántas caben en 10 t</div>
+
+    <h3 class="blk">Fórmulas generales</h3>
+    <div class="formulas">
+      <p>Base 100 g: átomos de X = (masa de X / A<sub>X</sub>) · N<sub>A</sub></p>
+      <p>Reparto en la celda: x + y = n (4 si FCC) · y/x = átomos Zn / átomos Cu</p>
+      <p>ρ = ( x·A<sub>Cu</sub> + y·A<sub>Zn</sub> ) / ( V<sub>celda</sub> · N<sub>A</sub> ) &nbsp;·&nbsp; V<sub>celda</sub> = a³</p>
+      <p>FCC: a = 2√2·R<sub>matriz</sub> &nbsp;·&nbsp; BCC: a = 4R/√3 , n = 2</p>
+      <p>m = ρ·V &nbsp;·&nbsp; V<sub>cilindro</sub> = π·⌀²/4 × espesor</p>
+      <p class="note">En una solución sustitucional el parámetro de red se toma del metal matriz (el Cu, que es el mayoritario). El reparto x + y = n es el paso nuevo de esta variante: sin él no hay densidad.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>Base 100 g de latón → cuántos átomos hay de cada uno:</b>
+        <div class="calc">Cu: 70 g → (70 / 63.55) × 6.022×10²³ = 6.633×10²³ átomos
+Zn: 30 g → (30 / 65.41) × 6.022×10²³ = 2.762×10²³ átomos
+Relación: Zn/Cu = 2.762 / 6.633 = 0.4164</div>
+      </li>
+      <li><b>Reparto de los 4 sitios de la celda FCC</b> (x = Cu, y = Zn):
+        <div class="calc">x + y = 4   ·   y = 0.4164·x
+x + 0.4164x = 4  →  x = 2.824 átomos de Cu
+y = 0.4164 × 2.824 = 1.176 átomos de Zn</div>
+      </li>
+      <li><b>Densidad del latón.</b> La a sale del Cu (matriz, FCC): a = 2√2 × 0.128×10⁻⁹ = 3.62×10⁻¹⁰ m, V = a³ = 4.75×10⁻²⁹ m³:
+        <div class="calc">ρ = (2.824 × 63.55 + 1.176 × 65.41) / (4.75×10⁻²⁹ × 6.022×10²³)
+  = (179.5 + 76.9) / 2.858×10⁻⁵
+  = 256.4 / 2.858×10⁻⁵ = 8 972 029 g/m³
+ρ = 8972 kg/m³ = 8.972 g/cm³</div>
+      </li>
+      <li><b>Inciso a) — masa de una moneda y cuántas caben:</b>
+        <div class="calc">V = π × (1.8 cm)² / 4 × 0.15 cm = 0.382 cm³
+m = 8.972 g/cm³ × 0.382 cm³ = 3.42 g
+n = 10 t = 1×10⁷ g → 1×10⁷ / 3.42 = 2 923 976 monedas</div>
+      </li>
+      <li><b>Incisos b) y c) — átomos por moneda</b> (la moneda pesa 3.42 g: 2.394 g de Cu y 1.026 g de Zn):
+        <div class="calc">Cu: (2.394 / 63.55) × 6.022×10²³ = 2.27×10²² átomos
+Zn: (1.026 / 65.41) × 6.022×10²³ = 9.45×10²¹ átomos</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>ρ(latón) = 8972 kg/m³ · moneda = 3.42 g · el camión lleva 2 923 976 monedas</b></p>
+      <p><b>Por moneda: 2.27×10²² átomos de Cu · 9.45×10²¹ átomos de Zn</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> la densidad de la aleación tiene que caer ENTRE la de sus componentes puros (Cu 8.96, Zn 7.14 g/cm³) y más cerca del mayoritario: 8.972, pegada al cobre ✓. Si tu ρ sale fuera de ese rango, el reparto de la celda está mal.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 2 · MILLER: INTERSECCIÓN DE PLANOS ============ -->
+  <section id="s2">
+    <div class="sec-head">
+      <div class="num">2</div>
+      <div>
+        <h2>Miller: la arista donde se cruzan dos planos</h2>
+        <div class="tag">Estructuras Cristalinas · Ej. 5 — la dirección que nace de cruzar dos rebanadas</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p>Anote los índices de las <b>direcciones formadas por la intersección</b>, dentro de un cristal cúbico, de los siguientes pares de planos:</p>
+      <p><b>a)</b> (110) y (111) &nbsp;·&nbsp; <b>b)</b> (110) y (11̄0) &nbsp;·&nbsp; <b>c)</b> (111̄) y (001)</p>
+      <p>Nota: en esta página las barras van escritas sobre el número, igual que en tus exámenes: (11̄0) es el plano con k = −1.</p>
+    </div>
+
+    <h3 class="blk">Visualización — elige el par y mira la arista</h3>
+    <div class="viz">
+      <canvas id="millerCanvas" width="640" height="400" aria-label="Cubo unitario con los dos planos seleccionados y su recta de intersección"></canvas>
+      <div class="btnrow" id="millerBtns">
+        <button data-m="a" class="on">a) (110) ∩ (111)</button>
+        <button data-m="b">b) (110) ∩ (11̄0)</button>
+        <button data-m="c">c) (111̄) ∩ (001)</button>
+      </div>
+      <div class="readout" id="millerOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real</h3>
+    <div class="ancla">
+      <div class="obj">📐</div>
+      <p>Dos hojas de papel que se cruzan forman una <b>arista</b>, como el lomo de un tejado a dos aguas. Esa arista es una dirección,
+      y tiene una propiedad que lo resuelve todo: es <b>perpendicular a las normales de los dos planos a la vez</b>.
+      Perpendicular a dos vectores = <b>producto cruz</b>. Eso es todo el ejercicio.</p>
+    </div>
+    <div class="caja">ENTRADA: (h₁k₁l₁) y (h₂k₂l₂) → PRODUCTO CRUZ n₁ × n₂ → SALIDA: [uvw] reducido a enteros mínimos</div>
+
+    <h3 class="blk">Fórmulas generales (la receta)</h3>
+    <div class="formulas">
+      <p>u = k₁·l₂ − l₁·k₂</p>
+      <p>v = l₁·h₂ − h₁·l₂</p>
+      <p>w = h₁·k₂ − k₁·h₂</p>
+      <p>[uvw] y [<span class="ob">u</span><span class="ob">v</span><span class="ob">w</span>] (todo negado) son LA MISMA recta: la arista no tiene sentido, solo línea.</p>
+      <p class="note">El orden de los factores es cíclico: u sale de (k, l), v de (l, h), w de (h, k), y el segundo término siempre resta. Si mezclas el orden, el signo de v sale al revés: es EL error de este ejercicio.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>a) (110) ∩ (111).</b> n₁ = (1,1,0), n₂ = (1,1,1):
+        <div class="calc">u = (1)(1) − (0)(1) = 1
+v = (0)(1) − (1)(1) = −1
+w = (1)(1) − (1)(1) = 0
+→ [1<span class="ob">1</span>0]   (vale también [<span class="ob">1</span>10], es la misma arista)</div>
+      </li>
+      <li><b>b) (110) ∩ (11̄0).</b> n₁ = (1,1,0), n₂ = (1,−1,0):
+        <div class="calc">u = (1)(0) − (0)(−1) = 0
+v = (0)(1) − (1)(0) = 0
+w = (1)(−1) − (1)(1) = −2
+→ [00<span class="ob">2</span>] → se reduce → [001] : la arista es VERTICAL, el eje z</div>
+      </li>
+      <li><b>c) (111̄) ∩ (001).</b> n₁ = (1,1,−1), n₂ = (0,0,1):
+        <div class="calc">u = (1)(1) − (−1)(0) = 1
+v = (−1)(0) − (1)(1) = −1
+w = (1)(0) − (1)(0) = 0
+→ [1<span class="ob">1</span>0]</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>a) [1<span class="ob">1</span>0] · b) [001] · c) [1<span class="ob">1</span>0]</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> chequeo gratis con producto punto: tu [uvw] debe dar 0 contra AMBAS normales. a) (1,−1,0)·(1,1,0) = 0 ✓ y (1,−1,0)·(1,1,1) = 0 ✓. Si alguno no da cero, el cruz está mal, no el plano.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 3 · HALL-PETCH ALUMINIO (INCISO AL REVÉS) ============ -->
+  <section id="s3">
+    <div class="sec-head">
+      <div class="num">3</div>
+      <div>
+        <h2>Hall-Petch: hoy el inciso final va al revés</h2>
+        <div class="tag">Dos puntos de aluminio — constantes como siempre, y al final te dan σy y entregas d</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p>Para una aleación de aluminio se midieron dos tamaños de grano con su resistencia a la cedencia:</p>
+      <table>
+        <tr><th>d</th><th>σy</th></tr>
+        <tr><td>14 μm</td><td>185 MPa</td></tr>
+        <tr><td>50 μm</td><td>140 MPa</td></tr>
+      </table>
+      <p>Determine: <b>a)</b> las constantes σ₀ y k de la ecuación de Hall-Petch, <b>b)</b> el tamaño de grano necesario
+      para alcanzar una resistencia de <b>220 MPa</b>.</p>
+    </div>
+
+    <h3 class="blk">Visualización — mueve el tamaño de grano</h3>
+    <div class="viz">
+      <canvas id="hpCanvas" width="640" height="380" aria-label="Gráfica de Hall-Petch del aluminio: esfuerzo de cedencia contra d a la menos un medio, con los dos puntos medidos y la meta de 220 MPa"></canvas>
+      <div class="rangelab"><span>d = 50 μm (grano grande)</span><span>d = 5 μm (grano fino)</span></div>
+      <input type="range" id="hpSlider" min="0" max="100" value="30" aria-label="Tamaño de grano d" />
+      <div class="readout" id="hpOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real</h3>
+    <div class="ancla">
+      <div class="obj">🚪</div>
+      <p>Los mismos cuartos con puertas de siempre: grano chico, puertas seguidas, σy alto. La novedad de hoy es el inciso b):
+      ya no te preguntan «con este grano, ¿cuánto aguanta?», sino «<b>quiero que aguante 220 MPa, ¿qué tan chicos tengo que hacer los cuartos?</b>».
+      Es la misma recta, leída de derecha a izquierda: entras por σy y sales por d.</p>
+    </div>
+    <div class="caja">ENTRADA: dos parejas (d, σy) → σ₀ y k → AL REVÉS: σy meta → d^(−1/2) = (σy − σ₀)/k → SALIDA: d = 1/(d^(−1/2))²</div>
+
+    <h3 class="blk">Fórmulas generales</h3>
+    <div class="formulas">
+      <p>σy = σ₀ + k · d^(−1/2)</p>
+      <p>Con dos puntos: k = (σy₂ − σy₁) / ( d₂^(−1/2) − d₁^(−1/2) ) · σ₀ = σy₁ − k · d₁^(−1/2)</p>
+      <p>Al revés: d^(−1/2) = (σy − σ₀) / k &nbsp;→&nbsp; d = [ (σy − σ₀) / k ]^(−2)</p>
+      <p class="note">d en mm dentro de la fórmula, siempre. Los μm se convierten ANTES: 1 μm = 0.001 mm. Y ojo al final: d^(−1/2) no es d; hay que elevar al cuadrado e invertir, ese paso se le olvida a medio salón.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>Convierte y saca los d^(−1/2)</b> (μm → mm primero):
+        <div class="calc">d₁ = 14 μm = 0.014 mm → d₁^(−1/2) = 1/√0.014 = 8.452 mm^(−1/2)
+d₂ = 50 μm = 0.050 mm → d₂^(−1/2) = 1/√0.050 = 4.472 mm^(−1/2)</div>
+      </li>
+      <li><b>Inciso a) — las dos ecuaciones y la resta:</b>
+        <div class="calc">Ec.1: 185 = σ₀ + k · 8.452
+Ec.2: 140 = σ₀ + k · 4.472
+Resta: 45 = k · (8.452 − 4.472) = k · 3.980
+k = 45 / 3.980 = 11.31 MPa√mm
+σ₀ = 140 − 11.31 × 4.472 = 140 − 50.6 = 89.4 MPa</div>
+      </li>
+      <li><b>Inciso b) — al revés: de la σy meta a d^(−1/2):</b>
+        <div class="calc">d^(−1/2) = (220 − 89.4) / 11.31 = 130.6 / 11.31 = 11.55 mm^(−1/2)</div>
+      </li>
+      <li><b>De d^(−1/2) a d</b> (invertir y elevar al cuadrado, en ese orden mental: d = 1/(d^(−1/2))²):
+        <div class="calc">d = 1 / (11.55)² = 1 / 133.4 = 0.0075 mm = 7.5 μm</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>σ₀ = 89.4 MPa · k = 11.31 MPa√mm</b></p>
+      <p><b>Para σy = 220 MPa → d = 7.5 μm</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> 220 MPa es MAYOR que los dos datos (185 y 140), así que el d buscado tiene que ser MENOR que los dos datos (14 y 50 μm). Salió 7.5 μm ✓. Si tu d sale entre 14 y 50, despejaste en el sentido equivocado.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 4 · VACANCIAS: PREDECIR Nv (FORMULAZO) ============ -->
+  <section id="s4" class="wild">
+    <div class="sec-head">
+      <div class="num">4</div>
+      <div>
+        <h2>Vacancias: el comodín, ahora prediciendo Nv</h2>
+        <div class="tag">El elemento FCC del domingo — NO se aprende, NO se razona: se copian las fórmulas y se meten números</div>
+      </div>
+    </div>
+
+    <div class="warn"><b>Regla de esta sección:</b> sigue siendo el cuarto problema, el de emergencia. Ya viste el formulazo en dos direcciones:
+    con dos parejas (T, Nv) sacaste Qv y T (sábado), y con R + una pareja sacaste Qv y T (domingo). Hoy va la tercera dirección:
+    <b>con Qv ya conocida, te piden cuántas vacancias hay a otra temperatura</b>. Es el mismo cine, solo cambia qué despejas al final.</div>
+
+    <div class="enunciado">
+      <p>Para el elemento con estructura <b>FCC</b> y radio atómico <b>R = 1.44×10⁻⁸ cm</b> (el mismo del domingo), la energía de
+      formación de vacancias ya se conoce: <b>Qv = 1.76×10⁻¹⁹ J</b>.</p>
+      <p><b>a)</b> ¿Cuál es la concentración de vacancias en equilibrio a <b>700 °C</b>?
+      <b>b)</b> Comprueba el resultado calculando la concentración a 500 °C, que debe reproducir el dato conocido de 3.92×10¹⁵ vac/cm³.</p>
+      <p>Dato: k<sub>B</sub> = 1.38×10⁻²³ J/K.</p>
+    </div>
+
+    <h3 class="blk">Visualización — la recta de Arrhenius</h3>
+    <div class="viz">
+      <canvas id="vacCanvas" width="640" height="380" aria-label="Gráfica de Arrhenius: logaritmo de vacancias contra inverso de temperatura, con los puntos de 500 y 600 grados conocidos y el punto predicho a 700 grados sobre la misma recta"></canvas>
+      <div class="readout">Los puntos de 500 °C (del examen) y 600 °C (del domingo) ya viven sobre esta recta. Predecir 700 °C es solo
+      <b>seguir la misma recta un paso más</b>: mismo Qv, misma N, otra T. <b>Eso es todo el truco.</b></div>
+    </div>
+
+    <h3 class="blk">El objeto real (versión mínima, es comodín)</h3>
+    <div class="ancla">
+      <div class="obj">🎟️</div>
+      <p>El cine de siempre: ya sabes cuántos asientos tiene la sala [N, sale de R] y qué tan fácil se sale la gente [Qv].
+      Hoy no te preguntan a qué temperatura se vacían tantos asientos: te dan la temperatura y te preguntan
+      <b>cuántos asientos quedaron vacíos</b>. Misma fórmula, la incógnita se movió al otro lado.</p>
+    </div>
+    <div class="caja">ENTRADA: R + FCC → N · Qv dada · T dada → FORMULAZO: Nv = N·exp(−Qv/kBT) → SALIDA: Nv</div>
+
+    <h3 class="blk">Las fórmulas, tal cual se copian</h3>
+    <div class="formulas">
+      <p>FCC: a = 2√2·R &nbsp;·&nbsp; V<sub>celda</sub> = a³ &nbsp;·&nbsp; N = 4 / V<sub>celda</sub></p>
+      <p>Nv = N · exp( −Qv / (k<sub>B</sub>·T) )</p>
+      <p>ln(Nv/N) = −Qv / (k<sub>B</sub>·T)</p>
+      <p class="note">Las tres direcciones del comodín usan estas mismas dos líneas: cambia solo qué letra queda sola. T SIEMPRE en Kelvin: K = °C + 273.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso — meter números y ya</h3>
+    <ol class="steps">
+      <li><b>Paso 0 — N desde el radio</b> (idéntico al del domingo):
+        <div class="calc">a = 2√2 × 1.44×10⁻⁸ = 4.07×10⁻⁸ cm
+V = a³ = (4.07×10⁻⁸)³ = 6.76×10⁻²³ cm³
+N = 4 / 6.76×10⁻²³ = 5.92×10²² sitios/cm³</div>
+      </li>
+      <li><b>Inciso a) — el exponente a 700 °C</b> (primero Kelvin: 700 + 273 = 973 K):
+        <div class="calc">−Qv/(kB·T) = −1.76×10⁻¹⁹ / (1.38×10⁻²³ × 973)
+           = −1.76×10⁻¹⁹ / 1.343×10⁻²⁰
+           = −13.11</div>
+      </li>
+      <li><b>El exponencial y el resultado:</b>
+        <div class="calc">Nv = 5.92×10²² × e^(−13.11)
+   = 5.92×10²² × 2.02×10⁻⁶
+   = 1.20×10¹⁷ vac/cm³</div>
+      </li>
+      <li><b>Inciso b) — chequeo a 500 °C</b> (773 K), con la misma fórmula:
+        <div class="calc">−Qv/(kB·T) = −1.76×10⁻¹⁹ / (1.38×10⁻²³ × 773) = −16.53
+Nv = 5.92×10²² × e^(−16.53) = 5.92×10²² × 6.62×10⁻⁸
+   = 3.92×10¹⁵ vac/cm³ ✓  (el dato del examen, reproducido)</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>N = 5.92×10²² sitios/cm³ · Nv(700 °C) = 1.20×10¹⁷ vac/cm³</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> la escalera tiene que subir en orden: 500 °C → 3.92×10¹⁵, 600 °C → 2.6×10¹⁶, 700 °C → 1.20×10¹⁷. Más calor, más vacancias, y cada 100 °C multiplica por ~5–7 en este rango. Si tu Nv de 700 sale menor que el de 600, el signo del exponente se volteó.</p>
+    <div class="warn"><b>Las tres versiones del comodín, lado a lado:</b> dos parejas (T, Nv) → el cociente mata la N y sacas Qv y T (sábado).
+    R + estructura + una pareja → construyes N y sacas Qv y T (domingo). R + Qv + una T → construyes N y <b>predices Nv</b> (hoy).
+    En las tres, el paso 0 y el Kelvin son idénticos; lo único que cambia es la última línea.</div>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+  <div class="cheat">
+    <h2>Resumen de métodos — los 4 en una línea cada uno</h2>
+    <ol>
+      <li><b>Densidad:</b> metal puro: ρ = nA/(V·N<sub>A</sub>). Aleación: base 100 g → reparto x + y = n en la celda → la misma fórmula con la masa mezclada. ρ entre las de los componentes, o está mal.</li>
+      <li><b>Miller:</b> dirección = punta − cola [uvw] · plano = recíprocos (hkl) · intersección de planos = producto cruz n₁ × n₂, chequeo con producto punto = 0 contra ambas.</li>
+      <li><b>Hall-Petch:</b> dos puntos → restar → k → σ₀. Al revés: d^(−1/2) = (σy − σ₀)/k y d = 1/(eso)². σy arriba de los datos → d debajo de los datos.</li>
+      <li><b>Vacancias (comodín):</b> N desde R si lo dan, Kelvin siempre, y la incógnita puede ser Qv, T o Nv: es la misma línea ln(Nv/N) = −Qv/(k<sub>B</sub>T) despejada.</li>
+    </ol>
+    <p style="color:var(--muted);margin-bottom:0">Con esto quedan tres versiones practicadas de cada método de P1: sábado, domingo y hoy. Mañana jueves 10 es el examen, 15:00–17:00 (llega 14:45): teoría primero, y de problemas eliges 3 por parcial — Hall-Petch, Miller y Sr primero; si falta uno, el comodín de vacancias sin dudar.</p>
+  </div>
+
+</div>
+
+<script>
+// ---------- Utilidades de canvas ----------
+function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+// ---------- Sección 1: cadena del latón ----------
+(function(){
+  var datos = {
+    celda:{t:'Paso 1 · Átomos por celda', body:'Base 100 g: Cu 6.633×10²³ átomos · Zn 2.762×10²³ átomos<br>Relación Zn/Cu = 0.4164 → x + y = 4, y = 0.4164x<br>= <b>2.824 átomos de Cu + 1.176 de Zn por celda</b><br>Sin este reparto no hay densidad: es el paso que distingue a la aleación del metal puro.'},
+    rho:{t:'Paso 2 · Densidad del latón', body:'a = 2√2 × R(Cu) = 3.62×10⁻¹⁰ m · V = a³ = 4.75×10⁻²⁹ m³<br>ρ = (2.824×63.55 + 1.176×65.41) / (V × NA)<br>= <b>8972 kg/m³ = 8.972 g/cm³</b><br>Entre el Zn (7.14) y el Cu (8.96), pegada al Cu porque es el 70 % ✓'},
+    moneda:{t:'Paso 3 · Monedas y átomos por moneda', body:'V = π(1.8)²/4 × 0.15 = 0.382 cm³ · m = 8.972 × 0.382 = <b>3.42 g</b><br>10 t ÷ 3.42 g = <b>2 923 976 monedas</b><br>Por moneda: Cu <b>2.27×10²²</b> átomos · Zn <b>9.45×10²¹</b> átomos'}
+  };
+  var out = document.getElementById('latOut');
+  var btns = document.querySelectorAll('[data-paso]');
+  function show(k){
+    var d = datos[k];
+    out.innerHTML = '<b>'+d.t+'</b><br>'+d.body;
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-paso')===k); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-paso')); }); });
+  show('celda');
+})();
+
+// ---------- Sección 2: Miller, intersección de planos ----------
+(function(){
+  var cv = document.getElementById('millerCanvas'); if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var S = 200, OX = 250, OY = 330;
+  function P(x,y,z){ return [OX + (x - y*0.55)*S, OY + (-z - y*0.32)*S]; }
+  var edges = [[0,0,0,1,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1],[1,0,0,1,1,0],[1,0,0,1,0,1],
+    [0,1,0,1,1,0],[0,1,0,0,1,1],[0,0,1,1,0,1],[0,0,1,0,1,1],[1,1,0,1,1,1],[1,0,1,1,1,1],[0,1,1,1,1,1]];
+  var items = {
+    a:{planes:[{hkl:[1,1,0], c:1, col:'blue'}, {hkl:[1,1,1], c:1, col:'orange'}],
+       seg:[[1,0,0],[0,1,0]], label:'a) (110) ∩ (111) → [11̄0]',
+       info:'n₁ × n₂ = (1·1−0·1, 0·1−1·1, 1·1−1·1) = (1, −1, 0) → <b>[11̄0]</b>. La arista verde es el segmento de la cara inferior entre (1,0,0) y (0,1,0): ahí se tocan los dos planos dentro del cubo.'},
+    b:{planes:[{hkl:[1,1,0], c:1, col:'blue'}, {hkl:[1,-1,0], c:0, col:'orange'}],
+       seg:[[0.5,0.5,0],[0.5,0.5,1]], label:'b) (110) ∩ (11̄0) → [001]',
+       info:'n₁ × n₂ = (0, 0, −2) → reducido → <b>[001]</b>. Los dos planos son verticales y se cruzan en una arista vertical (la verde, por el centro de la cara): por eso la dirección es el puro eje z.'},
+    c:{planes:[{hkl:[1,1,-1], c:1, col:'blue'}, {hkl:[0,0,1], c:0, col:'orange'}],
+       seg:[[1,0,0],[0,1,0]], label:'c) (111̄) ∩ (001) → [11̄0]',
+       info:'n₁ × n₂ = (1·1−(−1)·0, (−1)·0−1·1, 0) = (1, −1, 0) → <b>[11̄0]</b>. Aquí el (001) dibujado es la cara inferior del cubo y el (111̄) la corta justo en la arista verde entre (1,0,0) y (0,1,0).'}
+  };
+  function planePoly(hkl,c){
+    var pts=[];
+    edges.forEach(function(e){
+      var p1=[e[0],e[1],e[2]], p2=[e[3],e[4],e[5]];
+      var v1=hkl[0]*p1[0]+hkl[1]*p1[1]+hkl[2]*p1[2]-c;
+      var v2=hkl[0]*p2[0]+hkl[1]*p2[1]+hkl[2]*p2[2]-c;
+      if(v1===0) pts.push(p1);
+      if(v1*v2<0){ var t=v1/(v1-v2); pts.push([p1[0]+(p2[0]-p1[0])*t, p1[1]+(p2[1]-p1[1])*t, p1[2]+(p2[2]-p1[2])*t]); }
+    });
+    var cen=[0,0,0]; pts.forEach(function(p){cen[0]+=p[0]/pts.length;cen[1]+=p[1]/pts.length;cen[2]+=p[2]/pts.length;});
+    var n=hkl, a=Math.abs(n[1])<0.9?[0,1,0]:[1,0,0];
+    var u=[n[1]*a[2]-n[2]*a[1], n[2]*a[0]-n[0]*a[2], n[0]*a[1]-n[1]*a[0]];
+    var v=[n[1]*u[2]-n[2]*u[1], n[2]*u[0]-n[0]*u[2], n[0]*u[1]-n[1]*u[0]];
+    pts.sort(function(p,q){
+      function ang(r){ var d=[r[0]-cen[0],r[1]-cen[1],r[2]-cen[2]]; return Math.atan2(d[0]*v[0]+d[1]*v[1]+d[2]*v[2], d[0]*u[0]+d[1]*u[1]+d[2]*u[2]); }
+      return ang(p)-ang(q);
+    });
+    return pts;
+  }
+  function drawPlane(pl, alpha){
+    var poly = planePoly(pl.hkl, pl.c);
+    if(poly.length<3) return;
+    var col = cssVar(pl.col==='blue' ? '--blue' : '--orange');
+    ctx.fillStyle = col; ctx.globalAlpha = alpha; ctx.beginPath();
+    poly.forEach(function(p,i){ var s=P(p[0],p[1],p[2]); i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]); });
+    ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+  }
+  function draw(key){
+    var it = items[key];
+    var ink = cssVar('--ink'), muted = cssVar('--muted'), green = cssVar('--green');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.lineWidth = 1.6; ctx.strokeStyle = muted;
+    edges.forEach(function(e){ var a=P(e[0],e[1],e[2]), b=P(e[3],e[4],e[5]);
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); });
+    ctx.fillStyle = muted; ctx.font = '600 15px IBM Plex Mono, monospace';
+    var o=P(0,0,0); ctx.fillText('O', o[0]-22, o[1]+6);
+    var px=P(1.18,0,0); ctx.fillText('x', px[0], px[1]+5);
+    var py=P(0,1.18,0); ctx.fillText('y', py[0]-4, py[1]);
+    var pz=P(0,0,1.18); ctx.fillText('z', pz[0]-5, pz[1]-8);
+    it.planes.forEach(function(pl){ drawPlane(pl, 0.38); });
+    var a=P(it.seg[0][0],it.seg[0][1],it.seg[0][2]), b=P(it.seg[1][0],it.seg[1][1],it.seg[1][2]);
+    ctx.strokeStyle = green; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    ctx.fillStyle = green;
+    ctx.beginPath(); ctx.arc(a[0],a[1],5,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(b[0],b[1],5,0,7); ctx.fill();
+    ctx.fillStyle = ink; ctx.font = '700 17px IBM Plex Mono, monospace';
+    ctx.fillText(it.label, 18, 30);
+    document.getElementById('millerOut').innerHTML = it.info;
+    document.querySelectorAll('#millerBtns button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-m')===key); });
+  }
+  document.querySelectorAll('#millerBtns button').forEach(function(x){
+    x.addEventListener('click', function(){ draw(x.getAttribute('data-m')); });
+  });
+  draw('a');
+})();
+
+// ---------- Sección 3: Hall-Petch aluminio ----------
+(function(){
+  var cv = document.getElementById('hpCanvas'); if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var S0 = 89.4, K = 11.31;
+  var pts = [[8.452,185],[4.472,140]];
+  var X0=64, X1=616, Y0=330, Y1=26, XMAX=15, YMAX=260;
+  function X(v){ return X0 + (v/XMAX)*(X1-X0); }
+  function Y(v){ return Y0 - (v/YMAX)*(Y0-Y1); }
+  function draw(dmm){
+    var ink=cssVar('--ink'), muted=cssVar('--muted'), blue=cssVar('--blue'), orange=cssVar('--orange'), green=cssVar('--green'), line=cssVar('--line');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle=line; ctx.lineWidth=1;
+    for(var g=50; g<=250; g+=50){ ctx.beginPath(); ctx.moveTo(X0,Y(g)); ctx.lineTo(X1,Y(g)); ctx.stroke(); }
+    ctx.strokeStyle=muted; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X1,Y0); ctx.lineTo(X1-10,Y0-5); ctx.moveTo(X1,Y0); ctx.lineTo(X1-10,Y0+5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.lineTo(X0-5,Y1+10); ctx.moveTo(X0,Y1); ctx.lineTo(X0+5,Y1+10); ctx.stroke();
+    ctx.fillStyle=muted; ctx.font='600 13px IBM Plex Mono, monospace';
+    ctx.fillText('d^(−1/2)  (mm^(−1/2))', X1-190, Y0+26);
+    ctx.save(); ctx.translate(20,(Y0+Y1)/2); ctx.rotate(-Math.PI/2); ctx.textAlign='center'; ctx.fillText('σy (MPa)',0,0); ctx.restore();
+    for(var t=50;t<=250;t+=50){ ctx.fillText(String(t), X0-34, Y(t)+4); }
+    // meta 220 MPa
+    ctx.strokeStyle=green; ctx.setLineDash([5,4]); ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(X0,Y(220)); ctx.lineTo(X(11.55),Y(220)); ctx.lineTo(X(11.55),Y0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle=green; ctx.font='700 13px IBM Plex Mono, monospace';
+    ctx.fillText('meta 220 MPa → d = 7.5 μm', X(11.55)-196, Y(220)-8);
+    // recta
+    ctx.strokeStyle=blue; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(X(0),Y(S0)); ctx.lineTo(X(XMAX),Y(S0+K*XMAX)); ctx.stroke();
+    // puntos medidos
+    ctx.fillStyle=ink;
+    pts.forEach(function(p){ ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]),5,0,7); ctx.fill(); });
+    ctx.font='600 12px IBM Plex Mono, monospace'; ctx.fillStyle=muted;
+    ctx.fillText('14 μm', X(8.452)-14, Y(185)-12);
+    ctx.fillText('50 μm', X(4.472)-14, Y(140)-12);
+    // punto del slider
+    var inv = 1/Math.sqrt(dmm), sy = S0 + K*inv;
+    ctx.fillStyle=orange; ctx.beginPath(); ctx.arc(X(Math.min(inv,XMAX)),Y(Math.min(sy,YMAX)),8,0,7); ctx.fill();
+    ctx.strokeStyle=orange; ctx.setLineDash([4,4]); ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.moveTo(X(Math.min(inv,XMAX)),Y0); ctx.lineTo(X(Math.min(inv,XMAX)),Y(Math.min(sy,YMAX))); ctx.lineTo(X0,Y(Math.min(sy,YMAX))); ctx.stroke();
+    ctx.setLineDash([]);
+    return {inv:inv, sy:sy};
+  }
+  var slider = document.getElementById('hpSlider'), out = document.getElementById('hpOut');
+  function update(){
+    var f = slider.value/100;
+    var d_um = 50*Math.pow(5/50, f);
+    var dmm = d_um/1000;
+    var r = draw(dmm);
+    out.innerHTML = 'd = <b>'+d_um.toFixed(1)+' μm</b> = '+dmm.toFixed(4)+' mm · d^(−1/2) = '+r.inv.toFixed(2)+' mm^(−1/2)<br>σy = 89.4 + 11.31 × '+r.inv.toFixed(2)+' = <b>'+r.sy.toFixed(0)+' MPa</b>' +
+      (Math.abs(d_um-7.5)<0.8 ? '<br>👉 Aquí está el inciso b): para 220 MPa necesitas d ≈ 7.5 μm.' : '');
+  }
+  slider.addEventListener('input', update);
+  update();
+})();
+
+// ---------- Sección 4: Arrhenius de vacancias (predecir Nv) ----------
+(function(){
+  var cv = document.getElementById('vacCanvas'); if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var X0=70, X1=616, Y0=330, Y1=26;
+  // x = 1000/T de 0.98 a 1.34 ; y = ln(Nv) de 35.0 a 40.2
+  function X(v){ return X0 + ((v-0.98)/(1.34-0.98))*(X1-X0); }
+  function Y(v){ return Y0 - ((v-35.0)/(40.2-35.0))*(Y0-Y1); }
+  var ink=cssVar('--ink'), muted=cssVar('--muted'), orange=cssVar('--orange'), green=cssVar('--green'), line=cssVar('--line');
+  ctx.strokeStyle=line; ctx.lineWidth=1;
+  [36,37,38,39,40].forEach(function(g){ ctx.beginPath(); ctx.moveTo(X0,Y(g)); ctx.lineTo(X1,Y(g)); ctx.stroke(); });
+  ctx.strokeStyle=muted; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X1,Y0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.stroke();
+  ctx.fillStyle=muted; ctx.font='600 13px IBM Plex Mono, monospace';
+  ctx.fillText('1000/T  (K⁻¹ ×10³)  →  frío a la derecha', X1-330, Y0+26);
+  ctx.save(); ctx.translate(20,(Y0+Y1)/2); ctx.rotate(-Math.PI/2); ctx.textAlign='center'; ctx.fillText('ln(Nv)',0,0); ctx.restore();
+  var p500={x:1000/773, y:Math.log(3.92e15)}, p600={x:1000/873, y:Math.log(2.6e16)}, p700={x:1000/973, y:Math.log(1.20e17)};
+  var m=(p600.y-p500.y)/(p600.x-p500.x);
+  function ly(x){ return p500.y + m*(x-p500.x); }
+  ctx.strokeStyle=orange; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(X(1.00),Y(ly(1.00))); ctx.lineTo(X(1.32),Y(ly(1.32))); ctx.stroke();
+  function dot(p,color,r,label,dx,dy){
+    ctx.fillStyle=color; ctx.beginPath(); ctx.arc(X(p.x),Y(p.y),r,0,7); ctx.fill();
+    ctx.fillStyle=ink; ctx.font='700 13px IBM Plex Mono, monospace'; ctx.fillText(label, X(p.x)+dx, Y(p.y)+dy);
+  }
+  ctx.strokeStyle=green; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(X(p700.x),Y0); ctx.lineTo(X(p700.x),Y(p700.y)); ctx.lineTo(X0,Y(p700.y)); ctx.stroke(); ctx.setLineDash([]);
+  dot(p500, ink, 6, '500 °C · 3.92×10¹⁵ (examen)', -238, 22);
+  dot(p600, ink, 6, '600 °C · 2.6×10¹⁶ (domingo)', 12, 22);
+  dot(p700, green, 8, '700 °C · ¿Nv? → 1.20×10¹⁷', 12, -12);
+})();
+</script>
+</body>
+</html>

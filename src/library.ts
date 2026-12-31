@@ -34,11 +34,12 @@ export const names: Record<string, string> = {
   EJE: 'Ejercicio',
   DIA: 'Diagrama',
   SIM: 'Simulador',
+  SMC: 'Simulacro',
   CAL: 'Calculadora',
   FOR: 'Formulario',
   GUI: 'Guía',
   EXA: 'Examen',
-  LAB: 'Práctica',
+  LAB: 'Laboratorio didáctico',
   PRO: 'Proyecto',
   DOC: 'Documento',
   VID: 'Video',
@@ -208,6 +209,15 @@ export function liveResources(lib: Library, courses: Course[], category: Categor
       })
       .join('')
   }
+  function typesFor(course: Course, scope: number) {
+    const types = new Set<string>()
+    for (const id of courseNodes.get(course.id)!) {
+      if (scope < 0 || topic.get(id) === scope) {
+        for (const item of get(id)) types.add(names[item.categoria]!)
+      }
+    }
+    return types
+  }
   function render(a: Course, scope: number, kind: string, key: string, focus: string) {
     const targets = courseNodes.get(a.id)!.filter((id) => scope < 0 || topic.get(id) === scope)
     const seen = new Set<string>()
@@ -241,5 +251,5 @@ export function liveResources(lib: Library, courses: Course[], category: Categor
     $('summary3').textContent = counts(unique)
     $('panels').innerHTML = html || '<p class="note">Sin materiales para esta selección.</p>'
   }
-  return { labels, topic, get, decorate, sections, render }
+  return { labels, topic, get, decorate, sections, typesFor, render }
 }

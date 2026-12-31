@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Átomo 1.4 - Tabla periódica</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root{
+        color-scheme: light dark;
+        --bg:#edf0f2; --card:#ffffff; --card2:#f6f8f9; --ink:#16222b; --muted:#54656f;
+        --line:#cfd8dd; --accent:#0e7a78; --accent-ink:#ffffff;
+        --sel:#d9481f; --rival:#0e7a78;
+        --blk-s:#f0ac3c; --blk-p:#5b93d6; --blk-d:#5ea663;
+        --ok:#1d7a3a; --bad:#b3261e;
+        --cell-ink:#14202a;
+        --shadow:0 1px 3px rgba(20,35,45,.12);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#10161b; --card:#1a232b; --card2:#212d37; --ink:#e8eef2; --muted:#9db0bc;
+          --line:#33434f; --accent:#2bb3ae; --accent-ink:#0b1512;
+          --sel:#ff7a4d; --rival:#2bb3ae;
+          --blk-s:#c07f22; --blk-p:#3d6ca8; --blk-d:#3f7d46;
+          --ok:#5ec97e; --bad:#ff8a80;
+          --cell-ink:#f2f6f8;
+          --shadow:0 1px 3px rgba(0,0,0,.5);
+        }
+      }
+      body{ margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+        line-height:1.45; }
+      main{ max-width:1060px; margin:0 auto; padding:18px 14px 40px; }
+      h1{ font-size:clamp(1.35rem,4.5vw,2rem); margin:2px 0 4px; letter-spacing:-.01em; }
+      h2{ font-size:clamp(1.1rem,3.4vw,1.45rem); margin:0 0 8px; }
+      h3{ font-size:1rem; margin:14px 0 6px; }
+      p{ margin:6px 0; }
+      .sub{ color:var(--muted); margin:0 0 14px; }
+      section{ background:var(--card); border:1px solid var(--line); border-radius:10px;
+        padding:16px; margin:0 0 16px; box-shadow:var(--shadow); }
+      ul{ margin:6px 0 6px 18px; padding:0; }
+      li{ margin:4px 0; }
+      .tag{ font-weight:700; }
+      .freeze{ background:var(--card2); border:1px dashed var(--line); border-radius:8px; padding:8px 10px; }
+      .blackbox{ display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin-top:8px; }
+      .bb{ flex:1 1 150px; background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+      .bb b{ display:block; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+      .arrow{ align-self:center; font-weight:700; color:var(--accent); font-size:1.2rem; }
+
+      /* ---------- Mapa / tabla ---------- */
+      .chips{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 12px; }
+      .chip{ border:1px solid var(--line); background:var(--card2); color:var(--ink);
+        border-radius:999px; padding:8px 16px; font-size:1rem; font-weight:700; cursor:pointer; min-height:44px; min-width:52px; }
+      .chip:active{ transform:scale(.97); }
+      .mapwrap{ position:relative; }
+      .grouplabels{ display:grid; grid-template-columns:repeat(18,1fr); gap:3px; margin-bottom:3px; }
+      .grouplabels span{ text-align:center; font-size:clamp(7px,1.6vw,11px); color:var(--muted); font-weight:600; }
+      .grid{ display:grid; grid-template-columns:repeat(18,1fr); gap:3px; }
+      .cell{ position:relative; border:none; border-radius:5px; aspect-ratio:1/1; cursor:pointer;
+        padding:0; overflow:hidden; color:var(--cell-ink); font-family:inherit;
+        display:flex; align-items:center; justify-content:center; min-height:0; }
+      .cell.s{ background:var(--blk-s); } .cell.p{ background:var(--blk-p); } .cell.d{ background:var(--blk-d); }
+      .cell .z{ position:absolute; top:1px; left:3px; font-size:clamp(6px,1.5vw,10px); font-weight:700; opacity:.85; }
+      .cell .sym{ font-weight:800; font-size:clamp(9px,2.7vw,21px); position:relative; z-index:2; line-height:1; }
+      .cell .circ{ position:absolute; border-radius:50%; background:rgba(255,255,255,.4);
+        border:1.5px solid rgba(0,0,0,.28); z-index:1; left:50%; top:50%; transform:translate(-50%,-50%); }
+      @media (prefers-color-scheme: dark){ .cell .circ{ background:rgba(255,255,255,.22); border-color:rgba(255,255,255,.45); } }
+      .cell .cat{ position:absolute; bottom:1px; right:2px; font-size:clamp(5px,1.3vw,9px); font-weight:700; opacity:.9; z-index:2; }
+      .cell.sel{ outline:3px solid var(--sel); outline-offset:-1px; z-index:3; }
+      .cell.riv{ outline:3px dashed var(--rival); outline-offset:-3px; z-index:3; }
+      .cell.dim{ opacity:.35; }
+      .legend{ display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:10px; font-size:.85rem; color:var(--muted); }
+      .legend .sw{ display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:5px; }
+      .trends{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+      @media (max-width:560px){ .trends{ grid-template-columns:1fr; } }
+      .trend{ background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:flex; gap:10px; align-items:center; }
+      .trend svg{ flex:0 0 54px; }
+      .trend p{ margin:0; font-size:.92rem; }
+
+      /* ---------- Panel de detalle ---------- */
+      .detail{ display:grid; grid-template-columns:110px 1fr; gap:14px; margin-top:14px; }
+      @media (max-width:560px){ .detail{ grid-template-columns:84px 1fr; } }
+      .bigsym{ border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+        padding:10px 4px; color:var(--cell-ink); text-align:center; }
+      .bigsym.s{ background:var(--blk-s); } .bigsym.p{ background:var(--blk-p); } .bigsym.d{ background:var(--blk-d); }
+      .bigsym .bs{ font-size:2.4rem; font-weight:800; line-height:1; }
+      .bigsym .bn{ font-size:.85rem; font-weight:600; }
+      .bigsym .bz{ font-size:.8rem; opacity:.85; }
+      .facts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; }
+      .fact{ background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+      .fact b{ display:block; font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700; overflow-wrap:anywhere; }
+      .fact .v{ font-size:1.08rem; font-weight:700; }
+      .fact.wide{ grid-column:1/-1; }
+      .fact .v small{ font-weight:400; color:var(--muted); font-size:.85rem; }
+      .sizebar{ height:10px; background:var(--line); border-radius:5px; margin-top:5px; overflow:hidden; }
+      .sizebar i{ display:block; height:100%; background:var(--accent); border-radius:5px; }
+      .octet{ margin-top:10px; background:var(--card2); border:1px solid var(--accent); border-radius:8px; padding:8px 10px; font-size:.93rem; }
+
+      /* ---------- Controles ---------- */
+      .sliders{ margin-top:16px; display:grid; gap:14px; }
+      .slider-row label{ display:flex; justify-content:space-between; gap:10px; font-weight:700; margin-bottom:2px; flex-wrap:wrap; }
+      .slider-row label .val{ color:var(--accent); font-weight:800; }
+      .slider-row input[type=range]{ width:100%; min-height:44px; accent-color:var(--accent); cursor:pointer; }
+      .compare{ background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:.98rem; }
+      .compare .win{ font-weight:800; color:var(--accent); }
+      .regla{ margin-top:14px; border:2px solid var(--accent); border-radius:8px; padding:10px 12px; background:var(--card2); }
+      .regla b{ display:block; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+      .regla p{ margin:2px 0 0; font-size:1rem; }
+
+      /* ---------- Reto ---------- */
+      .reto{ margin-top:16px; background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:12px; }
+      .reto .q{ font-size:1.02rem; font-weight:700; margin:4px 0; }
+      .reto .fb{ min-height:1.5em; font-weight:700; margin-top:6px; }
+      .reto .fb.ok{ color:var(--ok); } .reto .fb.bad{ color:var(--bad); }
+      .reto .prog{ color:var(--muted); font-size:.88rem; }
+      .btn{ background:var(--accent); color:var(--accent-ink); border:none; border-radius:8px;
+        padding:10px 18px; font-size:1rem; font-weight:800; cursor:pointer; min-height:44px; }
+      .btn.ghost{ background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+      .btnrow{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+
+      /* ---------- Receta ---------- */
+      ol.steps{ margin:6px 0 6px 20px; padding:0; }
+      ol.steps li{ margin:6px 0; }
+      .example{ background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:12px; margin-top:10px; }
+      .example code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.95em; }
+      sup{ font-size:.62em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>1.4 Tabla periódica: la ciudad de los átomos</h1>
+      <p class="sub">Ingeniería de Materiales · Tema 1 · Subtema 1.4 · IM_03</p>
+
+      <!-- 0. ADUANA -->
+      <section aria-labelledby="s0">
+        <h2 id="s0">0. Aduana del temario y limpieza de ruido viejo</h2>
+        <ul>
+          <li><span class="tag">Ubicación exacta:</span> Tema 1, subtema 1.4 Tabla periódica, programa oficial UNAM. El 1.1, el 1.2 y el 1.3 ya quedaron cerrados.</li>
+          <li><span class="tag">Qué tirar a la basura:</span> memorizar toda la tabla de memoria y memorizar números de [qué tan fuerte jala electrones un átomo] (electronegatividad) sueltos. Sin el mapa, esos números no dicen nada.</li>
+          <li><span class="tag">Dónde encaja lo útil:</span> en 1.3 ya sabes repartir electrones en pisos y cuartos. Ahora la tabla es el mapa donde esa dirección te dice cuántos quedan afuera, qué tan fuerte jalan y qué tan grandes son.</li>
+          <li><span class="tag">Lo que trae el profe en IM_03:</span> la tabla, cómo cambia la [fuerza para jalar electrones] (electronegatividad), la [regla de querer la capa de afuera llena con 8] (regla del octeto), y que los [electrones de la capa de afuera] (electrones de valencia) determinan las propiedades químicas, eléctricas, térmicas y ópticas.</li>
+        </ul>
+        <p class="freeze"><span class="tag">Esto es de otro tema (lo congelamos para después):</span> los [enlaces que pegan átomos compartiendo o robando electrones] (enlaces primarios y secundarios) y las [gráficas de jalón y energía contra distancia] (curvas de fuerza neta y energía potencial).</p>
+      </section>
+
+      <!-- 1. OBJETO REAL Y CAJA NEGRA -->
+      <section aria-labelledby="s1">
+        <h2 id="s1">1. El objeto real y la caja negra</h2>
+        <p><span class="tag">Objeto cotidiano:</span> una ciudad vista desde arriba. Las filas son pisos, las columnas son calles, cada casa es un elemento y su dirección te dice cómo se comporta.</p>
+        <div class="blackbox">
+          <div class="bb"><b>Entrada</b>Un elemento, por ejemplo el cloro.</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="bb"><b>Palanca</b>Moverte por su calle [columna de la tabla] (grupo) y su piso [fila de la tabla] (periodo).</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="bb"><b>Salida</b>Cuántos electrones tiene afuera, qué tan fuerte jala y qué tan grande es.</div>
+        </div>
+      </section>
+
+      <!-- 2. SANDBOX -->
+      <section aria-labelledby="s2">
+        <h2 id="s2">2. Sandbox: camina la ciudad</h2>
+        <p>Toca una casa o usa los deslizadores. En el mapa, el círculo dentro de cada casa es su tamaño: compara el Na enorme con el F chiquito.</p>
+
+        <div class="chips" role="group" aria-label="Atajos de elementos">
+          <button class="chip" data-chip="1">H</button>
+          <button class="chip" data-chip="11">Na</button>
+          <button class="chip" data-chip="17">Cl</button>
+          <button class="chip" data-chip="9">F</button>
+          <button class="chip" data-chip="26">Fe</button>
+          <button class="chip" data-chip="36">Kr</button>
+        </div>
+
+        <div class="mapwrap">
+          <div class="grouplabels" id="grouplabels" aria-hidden="true"></div>
+          <div class="grid" id="grid" role="group" aria-label="Tabla periódica, elementos 1 a 36"></div>
+        </div>
+
+        <div class="legend">
+          <span><span class="sw" style="background:var(--blk-s)"></span>Bloque s</span>
+          <span><span class="sw" style="background:var(--blk-p)"></span>Bloque p</span>
+          <span><span class="sw" style="background:var(--blk-d)"></span>Bloque d</span>
+          <span>Esquina de la casa: <b>M</b> = metal · <b>NM</b> = no metal · <b>GN</b> = gas noble · <b>Mt</b> = metaloide</span>
+        </div>
+
+        <div class="trends">
+          <div class="trend">
+            <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><defs><marker id="ah1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--accent)"/></marker></defs><line x1="8" y1="46" x2="44" y2="10" stroke="var(--accent)" stroke-width="3.5" marker-end="url(#ah1)"/></svg>
+            <p><b>[Fuerza para jalar electrones] (Electronegatividad):</b> sube hacia la derecha y hacia arriba. La casa más fuerte es el flúor, F = 3.98.</p>
+          </div>
+          <div class="trend">
+            <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><defs><marker id="ah2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--sel)"/></marker></defs><line x1="46" y1="8" x2="10" y2="44" stroke="var(--sel)" stroke-width="3.5" marker-end="url(#ah2)"/></svg>
+            <p><b>[Qué tan grande es el átomo] (Radio atómico):</b> baja hacia la derecha y hacia arriba, la tendencia contraria. El Na es grande y el F es pequeño.</p>
+          </div>
+        </div>
+
+        <div class="detail">
+          <div class="bigsym p" id="bigsym">
+            <span class="bz" id="d-z">17</span>
+            <span class="bs" id="d-sym">Cl</span>
+            <span class="bn" id="d-name">Cloro</span>
+          </div>
+          <div>
+            <div class="facts">
+              <div class="fact wide"><b>[Reparto de electrones en pisos y cuartos] (Configuración electrónica)</b><span class="v" id="d-cfg">—</span></div>
+              <div class="fact"><b>Electrones en la capa de afuera (de valencia)</b><span class="v" id="d-val">—</span></div>
+              <div class="fact"><b>Piso (Periodo)</b><span class="v" id="d-per">—</span></div>
+              <div class="fact"><b>Calle (Grupo)</b><span class="v" id="d-grp">—</span></div>
+              <div class="fact"><b>Tipo de casa</b><span class="v" id="d-cat">—</span></div>
+              <div class="fact"><b>Fuerza para jalar electrones (Electronegatividad)</b><span class="v" id="d-en">—</span></div>
+              <div class="fact"><b>Tamaño relativo (Radio atómico)</b><span class="v" id="d-size">—</span><div class="sizebar"><i id="d-sizebar" style="width:30%"></i></div></div>
+            </div>
+            <div class="octet" id="d-octet" hidden></div>
+          </div>
+        </div>
+
+        <div class="sliders">
+          <div class="slider-row">
+            <label for="sl-group">Caminar por la calle (Grupo) <span class="val" id="v-group">17</span></label>
+            <input type="range" id="sl-group" min="1" max="18" step="1" value="17" />
+          </div>
+          <div class="slider-row">
+            <label for="sl-period">Subir o bajar de piso (Periodo) <span class="val" id="v-period">3</span></label>
+            <input type="range" id="sl-period" min="1" max="4" step="1" value="3" />
+          </div>
+          <div class="slider-row">
+            <label for="sl-en">Jalar electrones hacia ti (Electronegatividad) <span class="val" id="v-en">3.16</span></label>
+            <input type="range" id="sl-en" min="0.70" max="4.00" step="0.01" value="3.16" />
+          </div>
+          <div class="compare" id="compare">Comparación: mueve el deslizador de jalar para escoger un rival y ver quién jala más fuerte.</div>
+        </div>
+
+        <div class="regla" aria-live="polite">
+          <b>Regla de dedo</b>
+          <p id="regla-text">Al cruzar a la calle de la derecha, en el mismo piso, el átomo jala electrones más fuerte porque su centro tiene más protones atrayendo la misma capa.</p>
+        </div>
+
+        <div class="reto">
+          <span class="prog" id="reto-prog">6 retos, se verifican solos al tocar la casa correcta.</span>
+          <p class="q" id="reto-q">¿Listo? Pulsa el botón y busca la casa que pide el reto.</p>
+          <div class="btnrow" id="reto-btns">
+            <button class="btn" id="btn-reto">Reto rápido</button>
+          </div>
+          <div class="fb" id="reto-fb" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3. RECETA DE LÁPIZ -->
+      <section aria-labelledby="s3">
+        <h2 id="s3">3. La receta de lápiz (algoritmo para examen)</h2>
+        <p>Para ubicar un elemento y predecir su comportamiento sin memorizar la tabla:</p>
+        <ol class="steps">
+          <li><b>Paso 1:</b> Escribe su [reparto de electrones en pisos y cuartos] (configuración electrónica). Los electrones totales son Z.</li>
+          <li><b>Paso 2:</b> Lee el piso mayor que aparece: ese es su [fila de la tabla] (periodo).</li>
+          <li><b>Paso 3:</b> Cuenta los electrones de la capa de afuera. En los bloques s y p, esa cuenta te da su [columna de la tabla] (grupo): en s es directo, en p súmale 10.</li>
+          <li><b>Paso 4:</b> Decide su tipo: a la izquierda y al centro es metal, a la derecha es no metal, y la última calle (grupo 18) es gas noble con la capa llena.</li>
+          <li><b>Paso 5:</b> Compara su [fuerza para jalar electrones] (electronegatividad) con la tendencia: sube hacia la derecha y hacia arriba, sin memorizar el número.</li>
+          <li><b>Paso 6:</b> Compara su tamaño con la tendencia contraria: baja hacia la derecha y hacia arriba, y crece al bajar de piso porque estrena capa.</li>
+        </ol>
+        <div class="example">
+          <h3>Ejemplo resuelto: el cloro, paso a paso</h3>
+          <ul>
+            <li><b>Dato:</b> Z = 17, o sea 17 protones y 17 electrones en el átomo neutro.</li>
+            <li><b>Paso 1:</b> Reparto: <code>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup></code>. Revisa la suma: 2 + 2 + 6 + 2 + 5 = 17. ✓</li>
+            <li><b>Paso 2:</b> El piso mayor es 3 → <b>periodo 3</b>.</li>
+            <li><b>Paso 3:</b> En el piso 3 hay 2 + 5 = 7 electrones afuera → bloque p, grupo = 10 + 7 = <b>17</b>.</li>
+            <li><b>Paso 4:</b> Está a la derecha, no es la última calle → <b>no metal</b>, de la familia de los [elementos con 7 afuera que casi llenan su capa] (halógenos).</li>
+            <li><b>Paso 5:</b> Su [fuerza para jalar electrones] (electronegatividad) vale <b>3.16</b>. El sodio, en su mismo piso pero en la calle 1, vale <b>0.93</b>.</li>
+            <li><b>Paso 6:</b> Diferencia de jalón: 3.16 − 0.93 = <b>2.23</b>. El cloro jala mucho más fuerte que el sodio.</li>
+            <li><b>Conclusión:</b> por eso en el NaCl el cloro es el que se queda con los electrones: jala 2.23 puntos más fuerte.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Datos: Z, símbolo, nombre, periodo, grupo, bloque, categoría, EN (null = sin valor), radio calculado (pm), electrones afuera, configuración
+      var ELS = [
+        [1,"H","Hidrógeno",1,1,"s","NM",2.20,53,1,"1s1"],
+        [2,"He","Helio",1,18,"s","GN",null,31,2,"1s2"],
+        [3,"Li","Litio",2,1,"s","M",0.98,167,1,"1s2 2s1"],
+        [4,"Be","Berilio",2,2,"s","M",1.57,112,2,"1s2 2s2"],
+        [5,"B","Boro",2,13,"p","Mt",2.04,87,3,"1s2 2s2 2p1"],
+        [6,"C","Carbono",2,14,"p","NM",2.55,67,4,"1s2 2s2 2p2"],
+        [7,"N","Nitrógeno",2,15,"p","NM",3.04,56,5,"1s2 2s2 2p3"],
+        [8,"O","Oxígeno",2,16,"p","NM",3.44,48,6,"1s2 2s2 2p4"],
+        [9,"F","Flúor",2,17,"p","NM",3.98,42,7,"1s2 2s2 2p5"],
+        [10,"Ne","Neón",2,18,"p","GN",null,38,8,"1s2 2s2 2p6"],
+        [11,"Na","Sodio",3,1,"s","M",0.93,190,1,"1s2 2s2 2p6 3s1"],
+        [12,"Mg","Magnesio",3,2,"s","M",1.31,145,2,"1s2 2s2 2p6 3s2"],
+        [13,"Al","Aluminio",3,13,"p","M",1.61,118,3,"1s2 2s2 2p6 3s2 3p1"],
+        [14,"Si","Silicio",3,14,"p","Mt",1.90,111,4,"1s2 2s2 2p6 3s2 3p2"],
+        [15,"P","Fósforo",3,15,"p","NM",2.19,98,5,"1s2 2s2 2p6 3s2 3p3"],
+        [16,"S","Azufre",3,16,"p","NM",2.58,88,6,"1s2 2s2 2p6 3s2 3p4"],
+        [17,"Cl","Cloro",3,17,"p","NM",3.16,79,7,"1s2 2s2 2p6 3s2 3p5"],
+        [18,"Ar","Argón",3,18,"p","GN",null,71,8,"1s2 2s2 2p6 3s2 3p6"],
+        [19,"K","Potasio",4,1,"s","M",0.82,243,1,"1s2 2s2 2p6 3s2 3p6 4s1"],
+        [20,"Ca","Calcio",4,2,"s","M",1.00,194,2,"1s2 2s2 2p6 3s2 3p6 4s2"],
+        [21,"Sc","Escandio",4,3,"d","M",1.36,184,2,"1s2 2s2 2p6 3s2 3p6 4s2 3d1"],
+        [22,"Ti","Titanio",4,4,"d","M",1.54,176,2,"1s2 2s2 2p6 3s2 3p6 4s2 3d2"],
+        [23,"V","Vanadio",4,5,"d","M",1.63,171,2,"1s2 2s2 2p6 3s2 3p6 4s2 3d3"],
+        [24,"Cr","Cromo",4,6,"d","M",1.66,166,1,"1s2 2s2 2p6 3s2 3p6 4s1 3d5"],
+        [25,"Mn","Manganeso",4,7,"d","M",1.55,161,2,"1s2 2s2 2p6 3s2 3p6 4s2 3d5"],
+        [26,"Fe","Hierro",4,8,"d","M",1.83,156,2,"1s2 2s2 2p6 3s2 3p6 4s2 3d6"],
+        [27,"Co","Cobalto",4,9,"d","M",1.88,152,2,"1s2 2s2 2p6 3s2 3p6 4s2 3d7"],
+        [28,"Ni","Níquel",4,10,"d","M",1.91,149,2,"1s2 2s2 2p6 3s2 3p6 4s2 3d8"],
+        [29,"Cu","Cobre",4,11,"d","M",1.90,145,1,"1s2 2s2 2p6 3s2 3p6 4s1 3d10"],
+        [30,"Zn","Zinc",4,12,"d","M",1.65,142,2,"1s2 2s2 2p6 3s2 3p6 4s2 3d10"],
+        [31,"Ga","Galio",4,13,"p","M",1.81,136,3,"1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p1"],
+        [32,"Ge","Germanio",4,14,"p","Mt",2.01,125,4,"1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p2"],
+        [33,"As","Arsénico",4,15,"p","Mt",2.18,114,5,"1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p3"],
+        [34,"Se","Selenio",4,16,"p","NM",2.55,103,6,"1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p4"],
+        [35,"Br","Bromo",4,17,"p","NM",2.96,94,7,"1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p5"],
+        [36,"Kr","Kriptón",4,18,"p","GN",3.00,88,8,"1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6"]
+      ];
+      var CATNAME = { M:"Metal", NM:"No metal", GN:"Gas noble", Mt:"Metaloide" };
+      var byZ = {};
+      ELS.forEach(function(e){ byZ[e[0]] = e; });
+
+      var grid = document.getElementById("grid");
+      var glabels = document.getElementById("grouplabels");
+      for (var g = 1; g <= 18; g++) {
+        var s = document.createElement("span"); s.textContent = g; glabels.appendChild(s);
+      }
+      var cellEls = {};
+      ELS.forEach(function(e){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cell " + e[5];
+        b.style.gridColumn = e[4];
+        b.style.gridRow = e[3];
+        b.setAttribute("aria-label", e[2] + ", Z " + e[0]);
+        var pct = Math.max(16, Math.round(e[8] / 243 * 88));
+        b.innerHTML = '<span class="circ" style="width:' + pct + '%;height:' + pct + '%"></span>' +
+          '<span class="z">' + e[0] + '</span>' +
+          '<span class="sym">' + e[1] + '</span>' +
+          '<span class="cat">' + e[6] + '</span>';
+        b.addEventListener("click", function(){ select(e[0], "cell"); });
+        grid.appendChild(b);
+        cellEls[e[0]] = b;
+      });
+
+      var sel = byZ[17];   // Cloro al arrancar
+      var rival = null;
+
+      function cfgHTML(cfg){ return cfg.replace(/([spdf])(\d+)/g, "$1<sup>$2</sup>"); }
+      function fmtEN(v){ return v === null ? "—" : v.toFixed(2); }
+
+      var slGroup = document.getElementById("sl-group");
+      var slPeriod = document.getElementById("sl-period");
+      var slEN = document.getElementById("sl-en");
+
+      function render(){
+        ELS.forEach(function(e){
+          cellEls[e[0]].classList.toggle("sel", e === sel);
+          cellEls[e[0]].classList.toggle("riv", rival === e);
+        });
+        document.getElementById("d-z").textContent = sel[0];
+        document.getElementById("d-sym").textContent = sel[1];
+        document.getElementById("d-name").textContent = sel[2];
+        var bs = document.getElementById("bigsym");
+        bs.className = "bigsym " + sel[5];
+        document.getElementById("d-cfg").innerHTML = cfgHTML(sel[10]);
+        document.getElementById("d-val").textContent = sel[9];
+        document.getElementById("d-per").textContent = sel[3];
+        document.getElementById("d-grp").textContent = sel[4];
+        document.getElementById("d-cat").textContent = CATNAME[sel[6]] + " · bloque " + sel[5];
+        document.getElementById("d-en").innerHTML = sel[7] === null
+          ? "— <small>(no jala: su capa está llena)</small>"
+          : sel[7].toFixed(2) + " <small>en la escala de Pauling</small>";
+        document.getElementById("d-size").textContent = "≈ " + sel[8] + " pm";
+        document.getElementById("d-sizebar").style.width = Math.round(sel[8] / 243 * 100) + "%";
+        var oct = document.getElementById("d-octet");
+        if (sel[9] === 8 || sel[0] === 2) {
+          oct.hidden = false;
+          oct.innerHTML = "<b>Capa de afuera llena:</b> cumple la [regla de querer la capa de afuera llena con 8] (regla del octeto). No busca ganar ni perder electrones, por eso casi no reacciona.";
+        } else if (sel[9] === 7) {
+          oct.hidden = false;
+          oct.innerHTML = "<b>Le falta 1 para llenar su capa:</b> por la [regla de querer la capa de afuera llena con 8] (regla del octeto), jala electrones con ganas hasta completar 8 afuera.";
+        } else if (sel[9] === 1) {
+          oct.hidden = false;
+          oct.innerHTML = "<b>Tiene solo 1 afuera:</b> por la [regla de querer la capa de afuera llena con 8] (regla del octeto), le sale más barato soltar ese 1 que conseguir 7.";
+        } else {
+          oct.hidden = true;
+        }
+        slGroup.value = sel[4];
+        slPeriod.value = sel[3];
+        document.getElementById("v-group").textContent = sel[4];
+        document.getElementById("v-period").textContent = sel[3];
+        renderCompare();
+      }
+
+      function renderCompare(){
+        var box = document.getElementById("compare");
+        if (!rival) {
+          box.textContent = "Comparación: mueve el deslizador de jalar para escoger un rival y ver quién jala más fuerte.";
+          return;
+        }
+        if (rival === sel) {
+          box.innerHTML = "Comparación: el rival eres tú mismo, <b>" + sel[1] + "</b>. Mueve el deslizador para retar a otra casa.";
+          return;
+        }
+        if (sel[7] === null || rival[7] === null) {
+          var sin = sel[7] === null ? sel : rival;
+          box.innerHTML = "Comparación: <b>" + sin[1] + "</b> no tiene valor de jalón porque su capa de afuera está llena y no comparte electrones. Escoge otro rival.";
+          return;
+        }
+        var win = sel[7] > rival[7] ? sel : rival;
+        var dif = Math.abs(sel[7] - rival[7]).toFixed(2);
+        box.innerHTML = "Comparación: <b>" + sel[1] + "</b> (" + sel[7].toFixed(2) + ") contra <b>" + rival[1] + "</b> (" + rival[7].toFixed(2) +
+          ") → <span class='win'>" + win[1] + " jala más fuerte</span>. Diferencia: " + dif + ".";
+      }
+
+      function setRegla(txt){ document.getElementById("regla-text").textContent = txt; }
+
+      function select(z, source){
+        var prev = sel;
+        sel = byZ[z];
+        render();
+        if (source === "group") {
+          if (sel[4] > prev[4]) setRegla("Al cruzar a la calle de la derecha (grupo), " + sel[1] + " tiene más electrones afuera que " + prev[1] + " porque cada calle cruzada suma un electrón a la capa de afuera.");
+          else if (sel[4] < prev[4]) setRegla("Al cruzar a la calle de la izquierda (grupo), " + sel[1] + " tiene menos electrones afuera que " + prev[1] + " porque cada calle cruzada hacia atrás quita un electrón de la capa de afuera.");
+        } else if (source === "period") {
+          if (sel[3] > prev[3]) setRegla("Al bajar un piso (periodo), " + sel[1] + " es más grande que " + prev[1] + " porque estrena una capa de electrones más lejos del centro.");
+          else if (sel[3] < prev[3]) setRegla("Al subir un piso (periodo), " + sel[1] + " es más chico que " + prev[1] + " porque pierde la capa de electrones más lejana.");
+        } else if (source === "chip" || source === "cell") {
+          if (sel[7] !== null) setRegla(sel[1] + " jala electrones con fuerza " + sel[7].toFixed(2) + " porque está en la calle " + sel[4] + " del piso " + sel[3] + ": más a la derecha y más arriba, más fuerte el jalón.");
+          else setRegla(sel[1] + " no jala electrones de nadie porque su capa de afuera ya está llena y no necesita compartir.");
+        }
+        checkRetoPick(sel);
+      }
+
+      document.querySelectorAll("[data-chip]").forEach(function(ch){
+        ch.addEventListener("click", function(){ select(parseInt(ch.getAttribute("data-chip"), 10), "chip"); });
+      });
+
+      slGroup.addEventListener("input", function(){
+        var target = parseInt(slGroup.value, 10);
+        document.getElementById("v-group").textContent = target;
+        var best = null, bd = 99;
+        ELS.forEach(function(e){
+          if (e[3] === sel[3]) { var d = Math.abs(e[4] - target); if (d < bd) { bd = d; best = e; } }
+        });
+        if (best && best !== sel) select(best[0], "group");
+        else if (best) { slGroup.value = sel[4]; document.getElementById("v-group").textContent = sel[4]; }
+      });
+
+      slPeriod.addEventListener("input", function(){
+        var target = parseInt(slPeriod.value, 10);
+        document.getElementById("v-period").textContent = target;
+        var best = null, bd = 99;
+        ELS.forEach(function(e){
+          if (e[4] === sel[4]) { var d = Math.abs(e[3] - target); if (d < bd) { bd = d; best = e; } }
+        });
+        if (best && best !== sel) select(best[0], "period");
+        else if (best) { slPeriod.value = sel[3]; document.getElementById("v-period").textContent = sel[3]; }
+      });
+
+      slEN.addEventListener("input", function(){
+        var target = parseFloat(slEN.value);
+        document.getElementById("v-en").textContent = target.toFixed(2);
+        var best = null, bd = 99;
+        ELS.forEach(function(e){
+          if (e[7] !== null) { var d = Math.abs(e[7] - target); if (d < bd) { bd = d; best = e; } }
+        });
+        rival = best;
+        render();
+        if (rival && rival !== sel && sel[7] !== null && rival[7] !== null) {
+          if (rival[7] > sel[7]) setRegla("Al aumentar el jalón del rival, " + rival[1] + " (" + rival[7].toFixed(2) + ") le gana a " + sel[1] + " (" + sel[7].toFixed(2) + ") porque su centro atrae los electrones compartidos con más fuerza.");
+          else setRegla("Al bajar el jalón del rival, " + sel[1] + " (" + sel[7].toFixed(2) + ") le gana a " + rival[1] + " (" + rival[7].toFixed(2) + ") porque su centro atrae los electrones compartidos con más fuerza.");
+        }
+        checkRetoCompare();
+      });
+
+      /* ---------- Retos ---------- */
+      var RETOS = [
+        { q:"Reto 1: encuentra el elemento que más fuerte jala electrones de toda la ciudad.",
+          ok:"¡Eso! El flúor, F = 3.98, es el que más fuerte jala: está hasta la derecha y hasta arriba.",
+          check:function(e){ return e[0] === 9; } },
+        { q:"Reto 2: encuentra un metal alcalino con solo 1 electrón en la capa de afuera.",
+          ok:"¡Eso! Calle 1, un solo electrón afuera: ese metal lo suelta facilísimo.",
+          check:function(e){ return e[4] === 1 && e[9] === 1 && e[6] === "M"; } },
+        { q:"Reto 3: encuentra un gas noble con la capa de afuera llena.",
+          ok:"¡Eso! Capa llena con 8 afuera (el He con 2): no gana, no pierde, no reacciona.",
+          check:function(e){ return e[6] === "GN"; } },
+        { q:"Reto 4: encuentra el halógeno con 7 electrones afuera (pista: es el del ejemplo de la receta).",
+          ok:"¡Eso! El cloro: 7 afuera, le falta 1 para llenar, por eso jala tan fuerte.",
+          check:function(e){ return e[0] === 17; } },
+        { q:"Reto 5: Na vale 0.93 y Cl vale 3.16. ¿Cuál jala los electrones más fuerte?",
+          type:"compare",
+          ok:"¡Eso! El Cl jala más fuerte: 3.16 contra 0.93, diferencia de 2.23. Por eso en el NaCl el cloro se queda con los electrones.",
+          bad:"No: el Na solo vale 0.93 y el Cl vale 3.16. El número mayor jala más fuerte." },
+        { q:"Reto 6: encuentra el elemento más grande de su piso (el de mayor tamaño en su fila).",
+          ok:"¡Eso! Es el primero de su calle en ese piso: a partir de él, todos los demás se van haciendo chicos hacia la derecha.",
+          check:function(e){
+            var max = 0;
+            ELS.forEach(function(x){ if (x[3] === e[3] && x[8] > max) max = x[8]; });
+            return e[8] === max;
+          } }
+      ];
+      var retoIdx = -1, retoDone = false;
+
+      function showReto(){
+        var r = RETOS[retoIdx];
+        document.getElementById("reto-prog").textContent = "Reto " + (retoIdx + 1) + " de " + RETOS.length;
+        document.getElementById("reto-q").textContent = r.q;
+        var fb = document.getElementById("reto-fb");
+        fb.textContent = ""; fb.className = "fb";
+        var btns = document.getElementById("reto-btns");
+        btns.innerHTML = "";
+        if (r.type === "compare") {
+          var bNa = document.createElement("button");
+          bNa.className = "btn ghost"; bNa.textContent = "El Na jala más fuerte";
+          bNa.addEventListener("click", function(){ answerCompare(false); });
+          var bCl = document.createElement("button");
+          bCl.className = "btn ghost"; bCl.textContent = "El Cl jala más fuerte";
+          bCl.addEventListener("click", function(){ answerCompare(true); });
+          btns.appendChild(bNa); btns.appendChild(bCl);
+        }
+      }
+      function retoPassed(msg){
+        retoDone = true;
+        var fb = document.getElementById("reto-fb");
+        fb.textContent = "✓ " + msg; fb.className = "fb ok";
+        var btns = document.getElementById("reto-btns");
+        btns.innerHTML = "";
+        var b = document.createElement("button");
+        b.className = "btn";
+        if (retoIdx < RETOS.length - 1) {
+          b.textContent = "Siguiente reto";
+          b.addEventListener("click", function(){ retoIdx++; retoDone = false; showReto(); });
+        } else {
+          document.getElementById("reto-prog").textContent = "Los 6 retos, completos.";
+          b.textContent = "Repetir los retos";
+          b.addEventListener("click", function(){ retoIdx = 0; retoDone = false; showReto(); });
+        }
+        btns.appendChild(b);
+      }
+      function retoFailed(msg){
+        var fb = document.getElementById("reto-fb");
+        fb.textContent = "✗ " + msg; fb.className = "fb bad";
+      }
+      function checkRetoPick(e){
+        if (retoIdx < 0 || retoDone) return;
+        var r = RETOS[retoIdx];
+        if (r.type === "compare") {
+          retoFailed("Este reto se responde con los botones: ¿Na o Cl?");
+          return;
+        }
+        if (r.check(e)) retoPassed(r.ok);
+        else retoFailed("Ese es " + e[1] + ". Sigue buscando en el mapa.");
+      }
+      function answerCompare(right){
+        if (retoIdx < 0 || retoDone) return;
+        var r = RETOS[retoIdx];
+        if (r.type !== "compare") return;
+        if (right) retoPassed(r.ok); else retoFailed(r.bad);
+      }
+      function checkRetoCompare(){ /* el reto 5 se responde con botones */ }
+
+      document.getElementById("btn-reto").addEventListener("click", function(){
+        retoIdx = 0; retoDone = false; showReto();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

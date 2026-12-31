@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000018",
+  "nombre": "Examen final · Práctico 05 · Plata y cobre",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "SMC",
+  "descripcion": "Diagrama Ag-Cu, palanca inversa en aceros, tamaño de grano y selección por tenacidad a la fractura.",
+  "destinos": [
+    "FI-MEC-2016-1570",
+    "FI-MEC-2016-1570-4.7",
+    "FI-MEC-2016-1570-5.2",
+    "FI-MEC-2016-1570-5.3",
+    "FI-MEC-2016-1570-7.2"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 790,
+    "altoMinimo": 420
+  }
+}

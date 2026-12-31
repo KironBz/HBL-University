@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Simulacro · Examen final · Práctico 06 · Compuesto AB</title>
+<style>
+  :root{
+    --bg:#edf1f4; --surface:#ffffff; --surface2:#f4f7f9; --ink:#15242f; --muted:#4d6373;
+    --line:#c9d6de; --blue:#0b5fa5; --blue-soft:#dcecf7; --orange:#d95d0f; --orange-soft:#fdeadb;
+    --green:#177245; --green-soft:#ddf2e6; --red:#b3261e; --red-soft:#fbe7e5;
+    --mono:'IBM Plex Mono',ui-monospace,monospace; --sans:'Libre Franklin',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d161d; --surface:#15242f; --surface2:#1a2d3b; --ink:#e9f2f7; --muted:#a7bfcc;
+      --line:#2e4757; --blue:#5db2f0; --blue-soft:#17384f; --orange:#ffa25e; --orange-soft:#452a12;
+      --green:#5fd598; --green-soft:#143626; --red:#ff8a80; --red-soft:#4a1d1a; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+  h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900;line-height:1.08;margin:6px 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:1.02rem;max-width:62ch;margin:0 0 18px}
+  .route{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 34px}
+  .route a{display:block;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--blue);
+    border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+  .route a.wild{border-top-color:var(--orange)}
+  .route b{display:block;font-size:1rem}
+  .route span{color:var(--muted);font-size:.86rem;font-family:var(--mono)}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px 26px;margin:0 0 30px}
+  section.wild{border:2px dashed var(--orange)}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+  .num{flex:0 0 auto;width:46px;height:46px;border-radius:10px;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.35rem}
+  .wild .num{background:var(--orange)}
+  .sec-head h2{margin:0;font-size:clamp(1.3rem,4vw,1.7rem);font-weight:900;line-height:1.15}
+  .tag{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:3px}
+  .enunciado{background:var(--surface2);border-left:5px solid var(--blue);border-radius:0 8px 8px 0;
+    padding:14px 16px;margin:14px 0;font-size:1rem}
+  .wild .enunciado{border-left-color:var(--orange)}
+  .enunciado p{margin:0 0 8px}.enunciado p:last-child{margin:0}
+  h3.blk{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
+    margin:24px 0 8px;font-weight:800}
+  .wild h3.blk{color:var(--orange)}
+  .ancla{display:flex;gap:12px;align-items:flex-start}
+  .ancla .obj{font-size:1.6rem;line-height:1.2}
+  .ancla p{margin:0;max-width:64ch}
+  .caja{background:var(--blue-soft);border-radius:8px;padding:10px 14px;font-family:var(--mono);
+    font-size:.92rem;margin-top:10px;line-height:1.7}
+  .wild .caja{background:var(--orange-soft)}
+  .formulas{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+  .formulas p{font-family:var(--mono);font-size:1rem;margin:6px 0;line-height:1.65}
+  .formulas .note{font-family:var(--sans);font-size:.88rem;color:var(--muted);white-space:normal}
+  ol.steps{margin:8px 0 0;padding-left:1.4rem}
+  ol.steps>li{margin:0 0 16px;padding-left:4px}
+  ol.steps>li::marker{font-weight:800;color:var(--blue)}
+  .wild ol.steps>li::marker{color:var(--orange)}
+  .calc{font-family:var(--mono);font-size:.94rem;background:var(--surface2);border-radius:8px;
+    padding:10px 14px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+  .result{background:var(--green-soft);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-top:14px}
+  .result b{font-family:var(--mono)}
+  .result p{margin:4px 0}
+  .dedo{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;font-size:.95rem}
+  .dedo b{color:var(--orange)}
+  .viz{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+  .viz canvas{width:100%;height:auto;display:block}
+  .viz svg.diagram{width:100%;height:auto;display:block}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .btnrow button{font-family:var(--sans);font-weight:700;font-size:.9rem;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-width:44px}
+  .btnrow button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .wild .btnrow button.on{background:var(--orange);border-color:var(--orange)}
+  .readout{font-family:var(--mono);font-size:.95rem;background:var(--surface);border:1px solid var(--line);
+    border-radius:8px;padding:10px 14px;margin-top:10px;line-height:1.8;overflow-wrap:anywhere}
+  .readout b{color:var(--blue)} .wild .readout b{color:var(--orange)}
+  input[type=range]{width:100%;accent-color:var(--blue);min-height:2.25rem}
+  .rangelab{font-family:var(--mono);font-size:.9rem;display:flex;justify-content:space-between;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.9rem;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:right}
+  th{background:var(--surface2);text-align:right}
+  td:first-child,th:first-child{text-align:left}
+  .pbar{display:flex;height:44px;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0 4px}
+  .pbar div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);
+    font-size:.8rem;font-weight:700;color:#fff;min-width:0;overflow:hidden;white-space:nowrap;padding:0 4px}
+  .pbar .segA{background:var(--blue)} .pbar .segB{background:var(--orange)}
+  .lever{font-family:var(--mono);font-size:.92rem;background:var(--surface);border:1px solid var(--line);
+    border-radius:8px;padding:10px 14px;line-height:1.9;overflow-wrap:anywhere}
+  .ok{color:var(--green);font-weight:700} .no{color:var(--red);font-weight:700}
+  .cheat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .cheat h2{margin:0 0 10px;font-size:1.25rem;font-weight:900}
+  .cheat li{margin-bottom:8px}
+  .warn{background:var(--orange-soft);border-radius:8px;padding:10px 14px;font-size:.95rem;margin-top:12px}
+  svg .region{fill:var(--blue);fill-opacity:.06}
+  svg .region.on{fill-opacity:.34}
+  svg .bnd{stroke:var(--muted);stroke-width:1.8;fill:none}
+  svg .lbl{font-family:var(--mono);font-size:14px;font-weight:700;fill:var(--ink)}
+  svg .lblsm{font-family:var(--mono);font-size:11.5px;fill:var(--muted)}
+  svg .overlay{display:none}
+  svg .overlay.show{display:block}
+  svg .ptdot{fill:var(--orange);stroke:var(--surface);stroke-width:2;opacity:.35}
+  svg .ptdot.on{opacity:1;r:9}
+  svg .ptnum{font-family:var(--mono);font-size:11px;font-weight:700;fill:var(--orange)}
+  @media (max-width:560px){
+    table{font-size:.76rem}
+    th,td{padding:5px 5px}
+    .pbar div{font-size:.68rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Simulacro · Examen final · Práctico 06 · Compuesto AB</h1>
+  <p class="sub">Tercer juego de P2: <b>ningún ejercicio se repite</b> con los del sábado ni los del domingo. Mismos 4 métodos,
+  otros datos. Hoy el diagrama trae <b>compuesto intermedio AB</b> y se lee por puntos y zonas, como el de tu examen;
+  la palanca al revés por fin cae del <b>lado hipereutectoide</b>; el Hall-Petch trae <b>cuatro datos</b> de una aleación Cu-Zn
+  de los resueltos del profesor; y el K_Ic cambia a <b>grieta externa</b>, con Y ≠ 1.
+  Cada sección: pregunta + visualización, ancla física corta, fórmulas generales y desarrollo paso a paso.</p>
+
+  <nav class="route">
+    <a href="#s1"><b>1 · Diagrama A-B con AB</b><span>puntos 1–9 · zonas a–k · 20 min</span></a>
+    <a href="#s2"><b>2 · Palanca al revés</b><span>hoy sí sale un hipereutectoide · 15 min</span></a>
+    <a href="#s3"><b>3 · Hall-Petch Cu-Zn</b><span>4 datos + ASTM al revés · 15 min</span></a>
+    <a href="#s4" class="wild"><b>4 · K_Ic ⚠ comodín</b><span>grieta EXTERNA · Y = 1.1 · solo formulazo</span></a>
+  </nav>
+
+  <!-- ============ SECCIÓN 1 · DIAGRAMA A-B CON COMPUESTO AB ============ -->
+  <section id="s1">
+    <div class="sec-head">
+      <div class="num">1</div>
+      <div>
+        <h2>El mapa con un país en medio: diagrama A-B con compuesto AB</h2>
+        <div class="tag">Ejercicios resueltos Serie 2 del profesor · Figura 5 — explique los puntos 1 a 9 y las zonas a a k</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p>De la figura adjunta (diagrama de fases A-B <b>con compuesto intermedio AB</b>), explique:</p>
+      <p><b>a)</b> Los <b>puntos 1 a 9</b>. &nbsp; <b>b)</b> Las <b>zonas a a k</b>.</p>
+      <p>Es el mismo formato que traía tu P2 y tu reposición: el examen no siempre pide calcular; a veces pide
+      <b>ubicar y nombrar</b>. El dibujo de abajo es esquemático, con la misma topología de la Figura 5.</p>
+    </div>
+
+    <h3 class="blk">Visualización — toca cada zona y cada punto</h3>
+    <div class="viz">
+      <svg class="diagram" id="abSvg" viewBox="0 0 640 470" role="img" aria-label="Diagrama de fases A-B esquemático con compuesto intermedio AB, zonas a a k y puntos 1 a 9">
+        <polygon class="region" data-r="k" points="60,30 600,30 600,80 460,225 330,120 200,215 60,95"/>
+        <polygon class="region" data-r="h" points="60,95 200,215 240,262 118,214 60,142"/>
+        <polygon class="region" data-r="j" points="200,215 330,120 330,288 240,262"/>
+        <polygon class="region" data-r="i" points="330,120 460,225 446,302 330,288"/>
+        <polygon class="region" data-r="lb" points="460,225 600,80 600,190 548,302 446,302"/>
+        <polygon class="region" data-r="c" points="118,214 240,262 252,320 128,320 106,266"/>
+        <polygon class="region" data-r="e" points="240,262 330,288 330,320 252,320"/>
+        <polygon class="region" data-r="d" points="324,120 336,120 336,420 324,420"/>
+        <polygon class="region" data-r="g" points="112,320 324,320 324,420 112,420"/>
+        <polygon class="region" data-r="a" points="60,142 118,214 106,266 128,320 112,320 112,420 60,420"/>
+        <polygon class="region" data-r="f" points="336,302 548,302 560,420 336,420"/>
+        <polygon class="region" data-r="b" points="600,190 548,302 560,420 600,420"/>
+        <polyline class="bnd" points="60,95 200,215 330,120 460,225 600,80"/>
+        <polyline class="bnd" points="60,142 118,214 240,262 330,288"/>
+        <polyline class="bnd" points="330,288 446,302 548,302 600,190"/>
+        <line class="bnd" x1="128" y1="320" x2="330" y2="320"/>
+        <polyline class="bnd" points="128,320 112,420"/>
+        <polyline class="bnd" points="548,302 560,420"/>
+        <line class="bnd" x1="330" y1="120" x2="330" y2="420"/>
+        <line class="bnd" x1="60" y1="30" x2="60" y2="420"/>
+        <line class="bnd" x1="60" y1="420" x2="600" y2="420"/>
+        <text class="lbl" x="322" y="62">k</text>
+        <text class="lbl" x="98" y="168">h</text>
+        <text class="lbl" x="272" y="196">j</text>
+        <text class="lbl" x="392" y="212">i</text>
+        <text class="lbl" x="516" y="238">L+β</text>
+        <text class="lbl" x="168" y="282">c</text>
+        <text class="lbl" x="288" y="306">e</text>
+        <text class="lbl" x="316" y="440">d</text>
+        <text class="lbl" x="204" y="378">g</text>
+        <text class="lbl" x="76" y="330">a</text>
+        <text class="lbl" x="436" y="378">f</text>
+        <text class="lbl" x="578" y="330">b</text>
+        <text class="lblsm" x="66" y="88">A</text>
+        <text class="lblsm" x="580" y="72">B</text>
+        <text class="lblsm" x="316" y="112">AB</text>
+        <text class="lblsm" x="66" y="440">0 %B (A puro)</text>
+        <text class="lblsm" x="500" y="440">% en peso de B →</text>
+        <text class="lblsm" x="0" y="0" text-anchor="middle" transform="translate(18,230) rotate(-90)">Temperatura (°C)</text>
+        <g id="abPts">
+          <circle class="ptdot" data-p="1" cx="128" cy="320" r="7"/>
+          <circle class="ptdot" data-p="2" cx="548" cy="302" r="7"/>
+          <circle class="ptdot" data-p="3" cx="190" cy="320" r="7"/>
+          <circle class="ptdot" data-p="4" cx="200" cy="215" r="7"/>
+          <circle class="ptdot" data-p="5" cx="60" cy="95" r="7"/>
+          <circle class="ptdot" data-p="6" cx="600" cy="80" r="7"/>
+          <circle class="ptdot" data-p="7" cx="252" cy="320" r="7"/>
+          <circle class="ptdot" data-p="8" cx="330" cy="288" r="7"/>
+          <circle class="ptdot" data-p="9" cx="330" cy="392" r="7"/>
+        </g>
+      </svg>
+      <div class="btnrow" id="abZoneBtns">
+        <button data-r="a">a</button><button data-r="b">b</button><button data-r="c">c</button>
+        <button data-r="d">d</button><button data-r="e">e</button><button data-r="f">f</button>
+        <button data-r="g">g</button><button data-r="h">h</button><button data-r="i">i</button>
+        <button data-r="j">j</button><button data-r="k" class="on">k</button>
+      </div>
+      <div class="btnrow" id="abPtBtns">
+        <button data-p="1">Punto 1</button><button data-p="2">Punto 2</button><button data-p="3">Punto 3</button>
+        <button data-p="4">Punto 4</button><button data-p="5">Punto 5</button><button data-p="6">Punto 6</button>
+        <button data-p="7">Punto 7</button><button data-p="8">Punto 8</button><button data-p="9">Punto 9</button>
+      </div>
+      <div class="readout" id="abOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real</h3>
+    <div class="ancla">
+      <div class="obj">🗺️</div>
+      <p>El mismo <b>mapa de climas</b>, pero ahora hay un <b>país nuevo en medio</b>: el compuesto AB, una fase con
+      composición fija (50 %B) que se dibuja como <b>línea vertical</b>, no como zona ancha. Ese país parte el mapa en dos
+      subdiagramas, uno a cada lado, y cada subdiagrama se lee como los que ya conoces.</p>
+    </div>
+    <div class="caja">ENTRADA: la figura con letras y números → REGLA: zona de 1 fase = su nombre; zona de 2 = los nombres unidos con +; punto especial = qué se cruza ahí → SALIDA: 11 zonas + 9 puntos nombrados</div>
+
+    <h3 class="blk">Fórmulas generales (aquí son reglas de lectura)</h3>
+    <div class="formulas">
+      <p>Compuesto intermedio AB: composición FIJA → línea vertical; se comporta como un "metal puro" dentro del diagrama</p>
+      <p>Punto eutéctico: el fondo de una V del liquidus, donde L → sólido₁ + sólido₂ a T fija</p>
+      <p>Punto eutectoide: la misma idea pero en sólido: γ → sólido₁ + sólido₂ al enfriar</p>
+      <p>Punto de máxima solubilidad: donde una solvus toca su extremo — lo máximo que una fase puede disolver de la otra</p>
+      <p class="note">No hay palanca en este ejercicio: si empiezas a buscar C₀ y porcentajes, estás resolviendo el problema equivocado. Aquí se nombra, no se calcula.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>Primero, la estructura del mapa.</b> La línea vertical del centro es el compuesto AB. A su izquierda el
+        subdiagrama es A–AB; a su derecha, AB–B. Las fases sólidas que aparecen son <b>α</b> (solución de B en A),
+        <b>γ</b> (otra solución sólida del lado de A, la que se descompone en el eutectoide), <b>β</b> (solución de A en B) y el propio <b>AB</b>.
+      </li>
+      <li><b>Las zonas de UNA fase</b> se nombran directo:
+        <div class="calc">a = α · b = β · c = γ · d = AB · k = L</div>
+      </li>
+      <li><b>Las zonas de DOS fases</b> unen con + las fases que la rodean (arriba/abajo o a los lados):
+        <div class="calc">e = γ + AB · f = AB + β · g = α + AB · h = γ + L · i = AB + L · j = L + AB</div>
+        i y j son la misma pareja (AB + líquido) en los dos lados del pico de fusión del compuesto: por eso la figura las marca con letras distintas.
+      </li>
+      <li><b>Los puntos de fusión y las reacciones</b> — los extremos del liquidus y los fondos de las V:
+        <div class="calc">5 = punto de fusión de A · 6 = punto de fusión de B
+4 = reacción EUTÉCTICA (L → dos sólidos, a T fija)
+3 = reacción EUTECTOIDE (γ → α + AB, en estado sólido)</div>
+      </li>
+      <li><b>Los puntos de máxima solubilidad</b> — cada uno es el pie de una solvus, el rincón donde una fase
+        "ya no puede disolver más" de su vecina:
+        <div class="calc">1 = máxima solubilidad de B en A
+2 = máxima solubilidad de A en B
+7 = máxima solubilidad de AB en γ
+8 = máxima solubilidad de γ en AB
+9 = máxima solubilidad de α en AB</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>Zonas: a=α · b=β · c=γ · d=AB · e=γ+AB · f=AB+β · g=α+AB · h=γ+L · i=AB+L · j=L+AB · k=L</b></p>
+      <p><b>Puntos: 1 máx. sol. B en A · 2 máx. sol. A en B · 3 eutectoide · 4 eutéctica · 5 fusión de A · 6 fusión de B · 7 máx. sol. AB en γ · 8 máx. sol. γ en AB · 9 máx. sol. α en AB</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> en un ejercicio de "ubique puntos y zonas" no se calcula nada: zona de 1 fase = su nombre, zona de 2 = vecinos con +, y todo punto marcado es o una fusión, o una reacción (eutéctica/eutectoide), o un pie de solvus (máxima solubilidad). Si un punto no es ninguna de las tres, lo estás ubicando mal.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 2 · PALANCA AL REVÉS ============ -->
+  <section id="s2">
+    <div class="sec-head">
+      <div class="num">2</div>
+      <div>
+        <h2>La palanca al revés, ahora del otro lado: el hipereutectoide</h2>
+        <div class="tag">Serie 2 · Prob. 3b) y Prob. 4 — el domingo los dos salieron hipo; hoy uno sale hiper</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p><b>Prob. 3b):</b> La microestructura de un acero consta de <b>cementita proeutectoide</b> y <b>perlita</b>,
+      con fracciones másicas de <b>0.11 y 0.89</b> respectivamente. Determine el contenido de carbono
+      e indique si es hipo o hipereutectoide.</p>
+      <p><b>Prob. 4:</b> Un acero enfriado lentamente presenta, justo por debajo del eutectoide,
+      <b>47 % de ferrita proeutectoide y 53 % de perlita</b> en peso. <b>a)</b> Calcule su contenido de C.
+      <b>b)</b> 1.6 kg de este acero se calientan hasta 1600 °C y se mezclan con la cementita necesaria
+      para convertirlo en un acero <b>eutectoide</b>. ¿Cuánta cementita hace falta?</p>
+    </div>
+
+    <h3 class="blk">Visualización — cambia el problema, cambia el lado de la palanca</h3>
+    <div class="viz">
+      <div class="btnrow" id="levBtns">
+        <button data-l="hiper" class="on">3b) · Cem. pro 11 % / perlita 89 %</button>
+        <button data-l="hipo">4) · α pro 47 % / perlita 53 %</button>
+      </div>
+      <div class="pbar" id="levBar">
+        <div class="segA" id="levSegA"></div>
+        <div class="segB" id="levSegB"></div>
+      </div>
+      <div class="lever" id="levOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real</h3>
+    <div class="ancla">
+      <div class="obj">⚖️</div>
+      <p>La misma <b>balanza</b> del domingo, con una diferencia que cambia todo: cuando el microconstituyente
+      "pro" es <b>cementita</b> y no ferrita, el acero vive <b>a la derecha del 0.77</b>. La perlita queda en medio:
+      su extremo izquierdo es 0.022 si el compañero es ferrita, y su extremo derecho es 6.67 si el compañero es cementita.</p>
+    </div>
+    <div class="caja">ENTRADA: los % de microconstituyentes → VARIABLE: de qué lado del 0.77 está el acero → SALIDA: C₀ = promedio pesado; y en el 4b), un balance de carbono para la mezcla</div>
+
+    <h3 class="blk">Fórmulas generales</h3>
+    <div class="formulas">
+      <p>Palanca al revés: C₀ = W₁·C₁ + W₂·C₂ (promedio pesado de los extremos)</p>
+      <p>Lado hipo (α pro + perlita): extremos 0.022 y 0.77 · Lado hiper (cem. pro + perlita): extremos 0.77 y 6.67</p>
+      <p>Mezcla (4b): C_final = (m₁·C₁ + m₂·C₂)/(m₁ + m₂), con C₂ = 6.67 %C para la cementita que agregas</p>
+      <p>Datos del Fe-Fe₃C: Cα = 0.022 %C · C eutectoide = 0.77 %C · C_Fe₃C = 6.67 %C</p>
+      <p class="note">La señal de alarma: si el enunciado dice "cementita proeutectoide", C₀ &gt; 0.77 sí o sí. Si tu promedio pesado sale menor que 0.77, armaste la palanca del lado equivocado.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>3b) — decide el lado.</b> El microconstituyente proeutectoide es <b>cementita</b>: esa solo aparece cuando
+        sobra carbono, así que los extremos son 0.77 (perlita) y 6.67 (cementita). La cementita pro es la fase
+        "derecha": W = (C₀ − 0.77)/(6.67 − 0.77) = 0.11. Despejas:
+        <div class="calc">C₀ = 0.77 + 0.11 × (6.67 − 0.77)
+   = 0.77 + 0.11 × 5.90
+   = 0.77 + 0.649
+   = 1.42 %C → acero HIPEREUTECTOIDE</div>
+      </li>
+      <li><b>4a) — el lado conocido, con otros %.</b> Ferrita proeutectoide + perlita → extremos 0.022 y 0.77,
+        y la perlita es la fase derecha con W = 0.53:
+        <div class="calc">C₀ = 0.022 + 0.53 × (0.77 − 0.022)
+   = 0.022 + 0.53 × 0.748
+   = 0.022 + 0.396
+   = 0.418 %C → hipoeutectoide</div>
+      </li>
+      <li><b>4b) — la mezcla es otro promedio pesado.</b> Quieres llevar 1600 g de acero al 0.418 %C hasta el 0.77 %C
+        agregando cementita pura (6.67 %C). Sea x la masa de cementita; el carbono total entre la masa total debe dar 0.77 %:
+        <div class="calc">Carbono inicial: 1600 × 0.00418 = 6.69 g de C
+(6.69 + 0.0667·x) / (1600 + x) = 0.0077
+6.69 + 0.0667·x = 12.32 + 0.0077·x
+0.0590·x = 5.63 → x ≈ 95 g</div>
+      </li>
+      <li><b>Chequeo del 4b):</b> masa final ≈ 1695 g con ≈ 13.0 g de C → 13.0/1695 = 0.77 % ✓.
+        (La Serie reporta <b>94.86 g</b>; la diferencia con el ≈95 g de aquí es solo redondeo de C₀ y del 6.67.)
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>3b) C₀ = 1.42 %C → acero hipereutectoide</b></p>
+      <p><b>4a) C₀ = 0.418 %C → hipoeutectoide · 4b) agregar ≈ 95 g de cementita (la Serie reporta 94.86 g; masa final ≈ 1695 g)</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> el microconstituyente "pro" te dice el lado sin calcular: ferrita pro = izquierda del 0.77, cementita pro = derecha. Y la mezcla del 4b) no es magia: es la misma palanca disfrazada de balance — carbono que entra entre masa total, igual al % que quieres.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 3 · HALL-PETCH Cu-Zn ============ -->
+  <section id="s3">
+    <div class="sec-head">
+      <div class="num">3</div>
+      <div>
+        <h2>Hall-Petch con cuatro datos: la recta se comprueba sola (Cu-Zn)</h2>
+        <div class="tag">Ejercicios resueltos Serie 2 del profesor — aleación Cu-Zn con tabla de 4 tamaños de grano</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p>Una aleación de <b>Cu y Zn</b> tiene las propiedades siguientes:</p>
+      <table>
+        <tr><th>Diámetro de grano (mm)</th><th>0.015</th><th>0.025</th><th>0.035</th><th>0.050</th></tr>
+        <tr><td>Resistencia (MPa)</td><td>170</td><td>158</td><td>151</td><td>145</td></tr>
+      </table>
+      <p>Determine: <b>a)</b> las constantes de la ecuación de Hall-Petch. <b>b)</b> El número de tamaño de grano
+      <b>ASTM</b> para los diámetros de grano de <b>0.015 mm</b> y <b>0.050 mm</b> (grano circular, N = 2^(n−1) a 100×).</p>
+    </div>
+
+    <h3 class="blk">Visualización — mueve el tamaño de grano</h3>
+    <div class="viz">
+      <canvas id="hpCanvas" width="640" height="380" aria-label="Gráfica de Hall-Petch de la aleación Cu-Zn: resistencia contra d a la menos un medio, con los cuatro datos de la tabla"></canvas>
+      <div class="rangelab"><span>d = 0.005 mm · fino</span><span>grueso · 0.080 mm</span></div>
+      <input type="range" id="hpSlider" min="5" max="80" step="1" value="25" aria-label="Tamaño de grano en micrómetros" />
+      <div class="readout" id="hpOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real (versión corta, ya lo viste)</h3>
+    <div class="ancla">
+      <div class="obj">🚪</div>
+      <p>El cuarto con puertas de siempre. Lo nuevo: con <b>cuatro</b> parejas (d, σ) la recta ya no depende de
+      qué dos puntos elijas — si un dato no cae sobre la recta, ese dato (o tu cuenta) está mal. Y el inciso b)
+      corre la conversión ASTM <b>al revés</b>: te dan d y te piden el número n.</p>
+    </div>
+    <div class="caja">ENTRADA: tabla de 4 (d, σ) → d^(−1/2) → SALIDA: σ₀ y k que cumplan con TODOS; y de d a n: d → área → N → n = 1 + log₂N</div>
+
+    <h3 class="blk">Fórmulas generales</h3>
+    <div class="formulas">
+      <p>σy = σ₀ + k · d^(−1/2)</p>
+      <p>k = (σ₂ − σ₁) / ( d₂^(−1/2) − d₁^(−1/2) ) · σ₀ = σ₁ − k · d₁^(−1/2)</p>
+      <p>ASTM al revés: d_imagen = d × 100 (en mm) → a pulgadas → A = π·d²/4 → N = 1/A → n = 1 + log₂(N)</p>
+      <p class="note">Con 4 datos, usa los dos EXTREMOS para sacar k (0.015 y 0.050: el tramo más largo, el error se reparte menos) y verifica con los dos de en medio. Si los de en medio no caen, no promedies a ciegas: revisa los d^(−1/2).</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>Convierte los cuatro d a d^(−1/2)</b> (raíz primero, luego 1 entre):
+        <div class="calc">d = 0.015 → 8.165 · d = 0.025 → 6.325 · d = 0.035 → 5.345 · d = 0.050 → 4.472  (mm^(−1/2))</div>
+      </li>
+      <li><b>k con los extremos</b> (σ₀ se cancela al restar):
+        <div class="calc">170 = σ₀ + k · 8.165
+145 = σ₀ + k · 4.472
+170 − 145 = k · (8.165 − 4.472) → k = 25/3.693 = 6.77 MPa√mm</div>
+      </li>
+      <li><b>σ₀ y la verificación con los puntos de en medio:</b>
+        <div class="calc">σ₀ = 145 − 6.77 × 4.472 = 145 − 30.3 = 114.7 ≈ 115 MPa
+Chequeo d = 0.025: 115 + 6.77 × 6.325 = 157.7 ≈ 158 ✓
+Chequeo d = 0.035: 115 + 6.77 × 5.345 = 151.0 ≈ 151 ✓</div>
+        Los cuatro datos caen en la misma recta: las constantes son esas.
+      </li>
+      <li><b>Inciso b) — de d a ASTM, para d = 0.015 mm.</b> La foto a 100× lo agranda: d_imagen = 1.5 mm = 0.0591 in.
+        Área de un grano (círculo) y cuántos caben en 1 in²:
+        <div class="calc">A = π × (0.0591)²/4 = 0.00274 in² → N = 1/A = 365 granos/in²
+n = 1 + log₂(365) = 1 + 8.51 = 9.5 → ASTM ≈ 9.5</div>
+      </li>
+      <li><b>Para d = 0.050 mm:</b> d_imagen = 5 mm = 0.1969 in:
+        <div class="calc">A = π × (0.1969)²/4 = 0.0304 in² → N = 1/A = 32.9 granos/in²
+n = 1 + log₂(32.9) = 1 + 5.04 = 6.0 → ASTM ≈ 6</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>σ₀ ≈ 115 MPa · k ≈ 6.77 MPa√mm (la recta reproduce los 4 datos: 170 / 158 / 151 / 145)</b></p>
+      <p><b>d = 0.015 mm → ASTM ≈ 9.5 · d = 0.050 mm → ASTM ≈ 6</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> d chico = ASTM grande, siempre: 0.015 mm → 9.5 contra 0.050 mm → 6. Si tu conversión da al revés, olvidaste el logaritmo o el ×100 de la foto. Y con tabla de 4 datos, los dos de en medio son tu detector de errores gratis: úsalos.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 4 · K_Ic (FORMULAZO) ============ -->
+  <section id="s4" class="wild">
+    <div class="sec-head">
+      <div class="num">4</div>
+      <div>
+        <h2>K_Ic: el comodín, hoy con grieta externa e Y ≠ 1</h2>
+        <div class="tag">Ejercicios resueltos Serie 2 del profesor — NO se aprende: se copian las 3 fórmulas y se tacha. La grieta es EXTERNA: entra el factor Y</div>
+      </div>
+    </div>
+
+    <div class="warn"><b>Regla de esta sección:</b> es el cuarto problema, el de emergencia. Lo único nuevo hoy es dónde vive la grieta:
+    las veces pasadas era <b>interna</b> (Y = 1.0); hoy es <b>externa</b> (superficial) y el problema da <b>Y = 1.1</b>.
+    Grieta en la superficie = punta más libre para abrirse = K más grande con el mismo esfuerzo. Todo lo demás es el mismo formulazo.</div>
+
+    <div class="enunciado">
+      <p>Una barra cilíndrica de <b>100 mm de longitud</b> y <b>20 mm de diámetro</b> se somete a tracción.
+      La barra no debe experimentar deformación plástica ni una elongación superior a <b>0.05 mm</b> cuando se aplica
+      una carga de <b>20 000 N</b>, y no debe fracturarse si existen <b>grietas externas de 3 mm</b> (Y = 1.1).
+      ¿Cuáles de los cuatro materiales de la tabla son posibles candidatos?</p>
+      <table>
+        <tr><th>Material</th><th>E (GPa)</th><th>σy (MPa)</th><th>K_Ic (MPa√m)</th></tr>
+        <tr><td>Hierro</td><td>211</td><td>50</td><td>80</td></tr>
+        <tr><td>Acero dulce</td><td>210</td><td>220</td><td>140</td></tr>
+        <tr><td>Hierro fundido</td><td>152</td><td>175</td><td>6</td></tr>
+        <tr><td>Aluminio</td><td>70</td><td>125</td><td>45</td></tr>
+      </table>
+    </div>
+
+    <h3 class="blk">Visualización — toca cada material y mira dónde cae</h3>
+    <div class="viz">
+      <div class="btnrow" id="kBtns">
+        <button data-k="fe">Hierro</button>
+        <button data-k="ac" class="on">Acero dulce</button>
+        <button data-k="hf">Hierro fundido</button>
+        <button data-k="al">Aluminio</button>
+      </div>
+      <div class="readout" id="kOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real (versión mínima, es comodín)</h3>
+    <div class="ancla">
+      <div class="obj">🔍</div>
+      <p>La punta de la grieta sigue siendo la <b>lupa de esfuerzo</b> de siempre, pero una grieta <b>en la superficie</b>
+      es una lupa más fuerte que una enterrada: por eso Y sube de 1.0 a 1.1. El K_Ic [tenacidad a la fractura]
+      sigue siendo cuánto aguanta esa punta antes de que la grieta se dispare.</p>
+    </div>
+    <div class="caja">ENTRADA: F, d, L, a EXTERNA y la tabla → FORMULAZO: σ y K (¡con Y!) una vez → 3 chequeos por material → SALIDA: el que pase los 3</div>
+
+    <h3 class="blk">Las fórmulas, tal cual se copian</h3>
+    <div class="formulas">
+      <p>A = π·d²/4</p>
+      <p>σ = F / A &nbsp;&nbsp;→ chequeo 1: σ &lt; σy (si no, fluye)</p>
+      <p>ΔL = σ·L / E &nbsp;→ chequeo 2: ΔL ≤ ΔL_máx (si no, se estira de más)</p>
+      <p>K = Y · σ · √(π·a) &nbsp;→ chequeo 3: K &lt; K_Ic (si no, la grieta corre) · grieta interna Y = 1.0, externa Y &gt; 1</p>
+      <p class="note">a SIEMPRE en metros dentro de la raíz. Y ojo al enunciado: "grieta externa/de superficie" = busca el Y que te den; si no te dan ninguno, el de la tabla de factores para superficial es mayor que 1, nunca lo dejes en 1.0 por costumbre.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso — lo común primero, la tabla después</h3>
+    <ol class="steps">
+      <li><b>El esfuerzo es del componente, no del material</b> — se calcula UNA vez:
+        <div class="calc">A = π × (20 mm)²/4 = 314.16 mm²
+σ = 20 000 N / 314.16 mm² = 63.66 MPa</div>
+      </li>
+      <li><b>El K también es uno solo</b>, pero hoy lleva el Y de grieta externa:
+        <div class="calc">K = 1.1 × 63.66 × √(π × 0.003 m) = 1.1 × 63.66 × 0.09708 = 6.80 MPa√m</div>
+        Sin el Y saldría 6.18: ese 10 % extra es justo lo que tumba al hierro fundido en el chequeo 3.
+      </li>
+      <li><b>Lo único que cambia por material es ΔL</b> = σ·L/E = 63.66 × 100 / E:
+        <div class="calc">Hierro:        63.66 × 100 / 211 000 = 0.030 mm
+Acero dulce:   63.66 × 100 / 210 000 = 0.030 mm
+Hierro fundido: 63.66 × 100 / 152 000 = 0.042 mm
+Aluminio:      63.66 × 100 / 70 000  = 0.091 mm</div>
+      </li>
+      <li><b>La tabla de chequeos.</b> Cada material contra los mismos tres números: σ = 63.66, ΔL ≤ 0.05, K = 6.80:
+        <div class="calc">Hierro:   σ 63.66 &gt; σy 50 ✗ (fluye: muere en el chequeo 1, su K_Ic 80 no importa) → NO
+Acero dulce: σ 63.66 &lt; 220 ✓ · ΔL 0.030 ≤ 0.05 ✓ · K 6.80 &lt; K_Ic 140 ✓          → SÍ
+Hierro fundido: σ ✓ · ΔL 0.042 ≤ 0.05 ✓ · K 6.80 &gt; K_Ic 6 ✗ (la grieta corre)      → NO
+Aluminio: σ 63.66 &lt; 125 ✓ · ΔL 0.091 &gt; 0.05 ✗ (se estira de más)                → NO</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>σ = 63.66 MPa · K = 6.80 MPa√m (con Y = 1.1, una sola vez, para todos)</b></p>
+      <p><b>Solo el ACERO DULCE pasa los 3 chequeos — y es además la mejor opción</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> cada material muere en un chequeo distinto hoy — el hierro por blando (σy), el aluminio por elástico (E bajo → ΔL), el fundido por frágil (K_Ic) — y eso es la señal de que aplicaste bien el orden σ → ΔL → K. Si dos materiales mueren en el mismo chequeo, revisa: casi siempre es un error de unidades en ΔL o el a en mm dentro de la raíz.</p>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+  <div class="cheat">
+    <h2>Resumen de métodos — los 4 en una línea cada uno</h2>
+    <ol>
+      <li><b>Diagrama:</b> ¿hay compuesto? → línea vertical en medio, dos subdiagramas. Zona de 1 fase = su nombre; de 2 = vecinos con +; punto = fusión, reacción o máxima solubilidad.</li>
+      <li><b>Palanca al revés:</b> el "pro" dice el lado: ferrita pro → extremos 0.022–0.77; cementita pro → extremos 0.77–6.67. C₀ = promedio pesado. Mezcla = balance de carbono.</li>
+      <li><b>Hall-Petch:</b> d → d^(−1/2) → extremos para k → σ₀ → verifica con los datos de en medio. ASTM al revés: d → A → N → n = 1 + log₂N.</li>
+      <li><b>K_Ic (comodín):</b> A, σ y K una sola vez, con el Y que pida la grieta (interna 1.0, externa &gt; 1) → por material: σ &lt; σy, ΔL = σL/E ≤ máx, K &lt; K_Ic. Gana el que pase los 3.</li>
+    </ol>
+    <p style="color:var(--muted);margin-bottom:0">Con esto quedan los tres juegos de P2: el sábado estrenaste los métodos, el domingo los repetiste con otros datos y hoy cerraste con las variantes que faltaban — compuesto intermedio, lado hipereutectoide, ASTM al revés y grieta externa. Mañana es el examen: la teoría va primero y estos 4 son el bloque de problemas que sigue.</p>
+  </div>
+
+</div>
+
+<script>
+// ---------- Utilidades ----------
+function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+// ---------- Sección 1: Diagrama A-B con AB ----------
+(function(){
+  var zonas = {
+    a:'<b>Zona a = α</b> — una sola fase: solución sólida de B en A, rica en A. Es la franja pegada al eje de A, debajo de su solvus.',
+    b:'<b>Zona b = β</b> — una sola fase: solución sólida de A en B, rica en B. El espejo de la zona a, pegada al eje de B.',
+    c:'<b>Zona c = γ</b> — una sola fase: la solución sólida γ del lado de A. Es la fase que al enfriar se descompone en el eutectoide (punto 3).',
+    d:'<b>Zona d = AB</b> — el compuesto intermedio: composición FIJA (50 %B), por eso se dibuja como línea vertical y no como zona ancha. Parte el diagrama en dos subdiagramas.',
+    e:'<b>Zona e = γ + AB</b> — dos fases sólidas: γ conviviendo con el compuesto. Está entre el campo de γ y la línea del AB, donde γ ya no puede disolver más AB (su límite es el punto 7).',
+    f:'<b>Zona f = AB + β</b> — dos fases sólidas: el compuesto con la solución β, del lado rico en B y a baja temperatura.',
+    g:'<b>Zona g = α + AB</b> — dos fases sólidas: lo que queda del lado de A cuando γ se descompuso en el eutectoide: α + AB.',
+    h:'<b>Zona h = γ + L</b> — líquido y sólido γ: la franja entre el liquidus y el solidus del lado de A.',
+    i:'<b>Zona i = AB + L</b> — líquido y compuesto, del lado derecho del pico de fusión del AB.',
+    j:'<b>Zona j = L + AB</b> — líquido y compuesto, del lado izquierdo del pico de fusión del AB. Es la misma pareja de fases que la zona i: la figura las distingue porque el pico del AB las separa.',
+    k:'<b>Zona k = L</b> — todo líquido, 1 fase. Arriba del liquidus no hay nada que repartir ni que nombrar: es la única zona que toca todo el ancho del diagrama.',
+    lb:'<b>Franja L+β</b> — líquido y sólido β, entre el liquidus del lado de B y el campo de β. En la Figura 5 esta franja no trae letra propia: se nombra por sus dos fases, como todas.'
+  };
+  var puntos = {
+    '1':'<b>Punto 1 — máxima solubilidad de B en A:</b> el pie de la solvus de α a la temperatura eutectoide. Más B que eso, el A ya no puede disolverlo: el exceso sale como AB.',
+    '2':'<b>Punto 2 — máxima solubilidad de A en B:</b> el pie de la solvus de β. Es el espejo del punto 1, del lado de B.',
+    '3':'<b>Punto 3 — EUTECTOIDE:</b> al enfriar, γ se descompone de golpe en α + AB, a temperatura fija. Es la versión en sólido de la eutéctica: γ → α + AB.',
+    '4':'<b>Punto 4 — EUTÉCTICA:</b> el fondo de la V del liquidus del lado de A: ahí el líquido se congela de golpe en dos sólidos a la vez, L → γ + AB, a temperatura fija.',
+    '5':'<b>Punto 5 — punto de fusión de A:</b> el extremo izquierdo del liquidus, composición 0 %B. Un metal puro no tiene intervalo de solidificación: funde a una sola T.',
+    '6':'<b>Punto 6 — punto de fusión de B:</b> el extremo derecho del liquidus, composición 100 %B. El espejo del punto 5.',
+    '7':'<b>Punto 7 — máxima solubilidad de AB en γ:</b> donde la frontera de γ toca su extremo contra la zona γ+AB. Más AB que eso, γ ya no lo disuelve y aparece la segunda fase.',
+    '8':'<b>Punto 8 — máxima solubilidad de γ en AB:</b> el punto donde el campo del compuesto toca la zona γ+AB por arriba: lo máximo que el AB "acepta" de γ antes de separarse.',
+    '9':'<b>Punto 9 — máxima solubilidad de α en AB:</b> el punto bajo de la línea del compuesto, contra la zona α+AB: el límite de la mezcla α–AB a baja temperatura.'
+  };
+  var out = document.getElementById('abOut');
+  var regions = document.querySelectorAll('#abSvg .region');
+  var zBtns = document.querySelectorAll('#abZoneBtns [data-r]');
+  var pBtns = document.querySelectorAll('#abPtBtns [data-p]');
+  var dots = document.querySelectorAll('#abPts .ptdot');
+  function showZona(key){
+    regions.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-r')===key); });
+    zBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-r')===key); });
+    dots.forEach(function(d){ d.classList.remove('on'); });
+    pBtns.forEach(function(b){ b.classList.remove('on'); });
+    out.innerHTML = zonas[key];
+  }
+  function showPunto(key){
+    dots.forEach(function(d){ d.classList.toggle('on', d.getAttribute('data-p')===key); });
+    pBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-p')===key); });
+    regions.forEach(function(p){ p.classList.remove('on'); });
+    zBtns.forEach(function(b){ b.classList.remove('on'); });
+    out.innerHTML = puntos[key];
+  }
+  zBtns.forEach(function(b){ b.addEventListener('click', function(){ showZona(b.getAttribute('data-r')); }); });
+  pBtns.forEach(function(b){ b.addEventListener('click', function(){ showPunto(b.getAttribute('data-p')); }); });
+  regions.forEach(function(p){ p.addEventListener('click', function(){ showZona(p.getAttribute('data-r')); }); });
+  showZona('k');
+})();
+
+// ---------- Sección 2: Palanca al revés ----------
+(function(){
+  var datos = {
+    hiper:{ a:11, b:89, la:'11 %', lb:'Perlita · 89 %',
+      txt:'El "pro" es <b>CEMENTITA</b> → el acero vive a la <b>DERECHA</b> del 0.77: extremos <b>0.77</b> y <b>6.67</b><br>W_cem = (C₀ − 0.77)/(6.67 − 0.77) = 0.11 → C₀ = 0.77 + 0.11 × 5.90 = <b>1.42 %C</b><br>1.42 &gt; 0.77 → <b>acero HIPEREUTECTOIDE</b>. Es el primer "hiper" de todos los juegos: los del domingo salieron hipo los dos.'},
+    hipo:{ a:47, b:53, la:'α pro · 47 %', lb:'Perlita · 53 %',
+      txt:'El "pro" es <b>FERRITA</b> → el acero vive a la <b>IZQUIERDA</b> del 0.77: extremos <b>0.022</b> y <b>0.77</b><br>W_perlita = (C₀ − 0.022)/(0.77 − 0.022) = 0.53 → C₀ = 0.022 + 0.53 × 0.748 = <b>0.418 %C</b><br>0.418 &lt; 0.77 → <b>acero HIPOEUTECTOIDE</b>. Y es el acero del inciso b): a ese 0.418 hay que subirlo a 0.77 agregando ≈95 g de cementita por cada 1.6 kg (la Serie reporta 94.86 g).'}
+  };
+  var segA = document.getElementById('levSegA'), segB = document.getElementById('levSegB');
+  var out = document.getElementById('levOut');
+  var btns = document.querySelectorAll('#levBtns button');
+  function show(k){
+    var d = datos[k];
+    segA.style.width = d.a + '%'; segB.style.width = d.b + '%';
+    segA.textContent = d.la; segB.textContent = d.lb;
+    out.innerHTML = d.txt + '<br><span style="color:var(--muted)">La barra está a escala en % de masa dado por el problema, no en composición.</span>';
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-l')===k); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-l')); }); });
+  show('hiper');
+})();
+
+// ---------- Sección 3: Hall-Petch Cu-Zn ----------
+(function(){
+  var cv = document.getElementById('hpCanvas'); if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var S0 = 114.8, K = 6.78;
+  var pts = [[8.165,170,'d = 0.015'],[6.325,158,'d = 0.025'],[5.345,151,'d = 0.035'],[4.472,145,'d = 0.050']];
+  var X0=64, X1=616, Y0=330, Y1=26, XMIN=0, XMAX=15, YMIN=100, YMAX=195;
+  function X(v){ return X0 + ((v-XMIN)/(XMAX-XMIN))*(X1-X0); }
+  function Y(v){ return Y0 - ((v-YMIN)/(YMAX-YMIN))*(Y0-Y1); }
+  function astmFromD(dmm){
+    var dimgIn = dmm*100/25.4;
+    var A = Math.PI*dimgIn*dimgIn/4;
+    var N = 1/A;
+    return { N:N, n:1 + Math.log2(N) };
+  }
+  function draw(dmm){
+    var ink=cssVar('--ink'), muted=cssVar('--muted'), blue=cssVar('--blue'), orange=cssVar('--orange'), line=cssVar('--line');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle=line; ctx.lineWidth=1;
+    for(var g=110; g<=190; g+=20){ ctx.beginPath(); ctx.moveTo(X0,Y(g)); ctx.lineTo(X1,Y(g)); ctx.stroke(); }
+    ctx.strokeStyle=muted; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X1,Y0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.stroke();
+    ctx.fillStyle=muted; ctx.font='600 13px IBM Plex Mono, monospace';
+    ctx.fillText('d^(−1/2)  (mm^(−1/2))', X1-190, Y0+26);
+    ctx.save(); ctx.translate(20,(Y0+Y1)/2); ctx.rotate(-Math.PI/2); ctx.textAlign='center'; ctx.fillText('σ (MPa)',0,0); ctx.restore();
+    for(var t=120;t<=180;t+=20){ ctx.fillText(String(t), X0-38, Y(t)+4); }
+    ctx.strokeStyle=blue; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(X(0),Y(S0)); ctx.lineTo(X(XMAX),Y(S0+K*XMAX)); ctx.stroke();
+    ctx.fillStyle=ink;
+    pts.forEach(function(p){
+      ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]),5,0,7); ctx.fill();
+      ctx.font='700 12px IBM Plex Mono, monospace'; ctx.fillText(p[2], X(p[0])-24, Y(p[1])-12);
+    });
+    var inv = 1/Math.sqrt(dmm), sy = S0 + K*inv;
+    ctx.fillStyle=orange; ctx.beginPath(); ctx.arc(X(inv),Y(sy),8,0,7); ctx.fill();
+    ctx.strokeStyle=orange; ctx.setLineDash([4,4]); ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.moveTo(X(inv),Y0); ctx.lineTo(X(inv),Y(sy)); ctx.lineTo(X0,Y(sy)); ctx.stroke();
+    ctx.setLineDash([]);
+    return { inv:inv, sy:sy };
+  }
+  var slider = document.getElementById('hpSlider'), out = document.getElementById('hpOut');
+  function update(){
+    var um = parseInt(slider.value, 10);
+    var dmm = um/1000;
+    var r = draw(dmm);
+    var a = astmFromD(dmm);
+    var note = '';
+    if(um===15){ note = '<br>👉 Dato de la tabla: 170 MPa ✓ y es el del inciso b): <b>ASTM ≈ 9.5</b>.'; }
+    if(um===25){ note = '<br>👉 Dato de la tabla: 158 MPa ✓ (punto de verificación de la recta).'; }
+    if(um===35){ note = '<br>👉 Dato de la tabla: 151 MPa ✓ (punto de verificación de la recta).'; }
+    if(um===50){ note = '<br>👉 Dato de la tabla: 145 MPa ✓ y es el del inciso b): <b>ASTM ≈ 6</b>.'; }
+    out.innerHTML = 'd = <b>'+dmm.toFixed(3)+' mm</b> · d^(−1/2) = '+r.inv.toFixed(3)+' mm^(−1/2) · ese d equivale a <b>ASTM ≈ '+a.n.toFixed(1)+'</b><br>σ = 114.8 + 6.78 × '+r.inv.toFixed(3)+' = <b>'+r.sy.toFixed(1)+' MPa</b>' + note;
+  }
+  slider.addEventListener('input', update);
+  update();
+})();
+
+// ---------- Sección 4: K_Ic ----------
+(function(){
+  var mats = {
+    fe:{ nombre:'Hierro', sy:50, E:211, kic:80, dl:0.030 },
+    ac:{ nombre:'Acero dulce', sy:220, E:210, kic:140, dl:0.030 },
+    hf:{ nombre:'Hierro fundido', sy:175, E:152, kic:6, dl:0.042 },
+    al:{ nombre:'Aluminio', sy:125, E:70, kic:45, dl:0.091 }
+  };
+  var SIG = 63.66, KK = 6.80, DLMAX = 0.05;
+  var out = document.getElementById('kOut');
+  var btns = document.querySelectorAll('#kBtns button');
+  function mark(ok){ return ok ? '<span class="ok">✓ PASA</span>' : '<span class="no">✗ FALLA</span>'; }
+  function show(k){
+    var m = mats[k];
+    var c1 = SIG < m.sy, c2 = m.dl <= DLMAX, c3 = KK < m.kic;
+    var veredicto = (c1 && c2 && c3)
+      ? '<b>VEREDICTO: CUMPLE los 3 → es candidato (y el único).</b>'
+      : '<b>VEREDICTO: NO cumple → descartado.</b>';
+    var extra = '';
+    if(k==='fe'){ extra = '<br>Su K_Ic = 80 es de los más altos de la tabla y no sirve de nada: murió en el chequeo 1. El orden σ → ΔL → K te ahorró sus otros dos cálculos.'; }
+    if(k==='hf'){ extra = '<br>Pasó σ y ΔL y murió en el último: su K_Ic = 6 es bajísimo. Y ojo: sin el Y = 1.1 de grieta externa, K saldría 6.18 y aun así fallaría… pero por mucho menos. Con grietas internas este material ya habría perdido igual.'; }
+    if(k==='al'){ extra = '<br>Su σy alcanza y su K_Ic sobra, pero su E = 70 GPa es el más bajo: se estira 0.091 mm, casi el doble del límite.'; }
+    out.innerHTML = '<b>'+m.nombre+'</b> (σy = '+m.sy+' MPa · E = '+m.E+' GPa · K_Ic = '+m.kic+' MPa√m)<br>' +
+      '1) σ = '+SIG+' MPa &lt; σy = '+m.sy+' → '+mark(c1)+'<br>' +
+      '2) ΔL = σL/E = '+m.dl.toFixed(3)+' mm ≤ '+DLMAX.toFixed(2)+' mm → '+mark(c2)+'<br>' +
+      '3) K = '+KK+' MPa√m &lt; K_Ic = '+m.kic+' → '+mark(c3)+'<br>' + veredicto + extra;
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-k')===k); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-k')); }); });
+  show('ac');
+})();
+</script>
+</body>
+</html>

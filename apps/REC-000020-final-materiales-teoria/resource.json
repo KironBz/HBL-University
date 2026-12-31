@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000020",
+  "nombre": "Examen final · Teórico · 80 preguntas",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "SMC",
+  "descripcion": "Simulacro de 30 minutos con tres modos de sesión, corrección y repaso de errores.",
+  "destinos": [
+    "FI-MEC-2016-1570",
+    "FI-MEC-2016-1570-2",
+    "FI-MEC-2016-1570-3",
+    "FI-MEC-2016-1570-4",
+    "FI-MEC-2016-1570-5",
+    "FI-MEC-2016-1570-6",
+    "FI-MEC-2016-1570-7"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 790,
+    "altoMinimo": 420
+  }
+}

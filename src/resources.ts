@@ -66,6 +66,9 @@ export function initResources(
   }
   const categoryInfo: Record<string, [string, string]> = {
     Ejercicio: ['Ejercicios', 'M5 3h11v5M5 3v18h14v-7M8 8h4M8 12h2M13 17l-3 1 1-3L20 6l2 2z'],
+    'Laboratorio didáctico': ['Laboratorios didácticos', 'M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10'],
+    Herramienta: ['Herramientas', 'M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16'],
+    Simulacro: ['Simulacros', 'M9 2h6M12 2v3M18 7l2-2M12 9v5l3 2M12 5a8 8 0 1 0 .01 0'],
     Simulador: ['Simuladores', 'M3 6h5m4 0h9M3 18h9m4 0h5M8 4h4v4H8zM12 16h4v4h-4z'],
     Diagrama: ['Diagramas', 'M9 3h6v5H9zM2 16h7v5H2zM15 16h7v5h-7zM12 8v4M5 16v-4h14v4'],
     Formulario: ['Formularios', 'M19 7V4H5l8 8-8 8h14v-3'],
@@ -173,6 +176,14 @@ export function initResources(
   }
   function pick(i: number) {
     scope = Number(i)
+    const types = live.typesFor(subject, scope)
+    const select = $('kind')
+    const current = select.value
+    select.replaceChildren(new Option('Todos los tipos', ''))
+    for (const type of types) select.add(new Option(type, type))
+    if (types.has(current)) select.value = current
+    select.hidden = types.size === 0
+    $('bib').hidden = !types.has('Bibliografía')
     $('mobileTopics').value = String(scope)
     Array.from($('side').children).forEach((b, k) => b.classList.toggle('selected', k === scope + 1))
     render()
@@ -184,8 +195,6 @@ export function initResources(
     $('bib').setAttribute('aria-pressed', String(kind === 'Bibliografía'))
     live.render(subject, scope, kind, key, selectedNode)
   }
-  const available = Object.values(library.porId).map((x) => names[x.categoria]!)
-  $('kind').innerHTML += [...new Set(available)].map((k) => '<option>' + k + '</option>').join('')
   $('filter').oninput = () => render()
   $('kind').onchange = () => render()
   $('mobileTopics').onchange = () => pick(Number($('mobileTopics').value))

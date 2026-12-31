@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Fuerzas interatómicas 2.1</title>
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#fffdf8; --surface2:#ece7db; --ink:#1a1e1c; --muted:#5c665f; --line:#d8d0bf;
+  --teal:#0f766e; --teal-bg:#ccfbf1; --amber:#b45309; --amber-bg:#fef3c7; --red:#b91c1c; --red-bg:#fee2e2;
+  --blue:#1d4ed8; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121512; --surface:#1c201d; --surface2:#262b27; --ink:#edf2ee; --muted:#a7b3aa; --line:#39423c; --teal:#2dd4bf; --teal-bg:#134e4a; --amber:#fbbf24; --amber-bg:#451a03; --red:#fca5a5; --red-bg:#450a0a; --blue:#93c5fd; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:28px;line-height:1.05;margin:6px 0 4px;letter-spacing:-.02em}
+h1 span{color:var(--teal)}
+.sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+h2{font-size:19px;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.num{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.card p{margin:0 0 8px;font-size:15px}
+.card p:last-child{margin-bottom:0}
+.label{font-weight:700}
+.frozen{background:var(--surface2);border-radius:8px;padding:10px 12px;font-size:14px}
+.blackbox{background:var(--ink);color:var(--bg);border-radius:10px;padding:14px}
+.blackbox b{color:#fbbf24}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.flow div{background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13.5px;font-weight:600;text-align:center;flex:1;min-width:120px}
+.flow i{font-style:normal;font-weight:800}
+canvas{width:100%;height:auto;display:block;background:#0f1a17;border-radius:10px}
+@media (prefers-color-scheme: light){ canvas{background:#12211d} }
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+@media(max-width:640px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{background:var(--surface2);border-radius:10px;padding:10px}
+.tile small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tile strong{font-family:"IBM Plex Mono",monospace;font-size:19px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px}
+.badge.eq{background:var(--teal-bg);color:var(--teal)} .badge.rep{background:var(--red-bg);color:var(--red)} .badge.atr{background:var(--amber-bg);color:var(--amber)} .badge.roto{background:var(--surface2);color:var(--muted)}
+.ctrl{padding:12px 0;border-top:1px dashed var(--line)}
+.ctrl label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14.5px;align-items:baseline}
+.ctrl label output{font-family:"IBM Plex Mono",monospace;background:var(--surface2);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.ctrl small{color:var(--muted);display:block;margin-top:2px;font-size:13px}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.chip{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;font-size:13.5px}
+.chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.rule{background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;padding:12px 14px;font-size:15px}
+.rule b{color:var(--amber)}
+.btn{min-height:48px;width:100%;border:0;border-radius:10px;background:var(--teal);color:#fff;font-weight:800;font-size:16px;cursor:pointer;padding:12px}
+.btn2{background:var(--ink);color:var(--bg)}
+.challenge{margin-top:10px;background:var(--surface2);border-radius:10px;padding:12px 14px;font-size:14.5px;display:none}
+.challenge.show{display:block}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{padding:12px 0 12px 46px;position:relative;border-top:1px dashed var(--line);font-size:15px}
+.steps li:first-child{border-top:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-family:"IBM Plex Mono",monospace}
+.mono{font-family:"IBM Plex Mono",monospace;background:var(--surface2);padding:2px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}
+.formula{background:var(--surface2);border-radius:10px;padding:14px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.7;white-space:normal;overflow-wrap:anywhere;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+details{margin-top:10px} summary{min-height:40px;cursor:pointer;font-weight:700;padding:8px 0}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.num.fx{background:var(--teal);color:#fff;font-size:17px}
+.fgroup{padding:14px 0;border-top:1px dashed var(--line)}
+.fgroup:first-of-type{border-top:0;padding-top:4px}
+.fgroup h3{font-size:16px;margin:0 0 2px;line-height:1.3}
+.fgroup h3 .fn{font-family:"IBM Plex Mono",monospace;color:var(--teal);margin-right:6px}
+.vars{list-style:none;padding:0;margin:2px 0 0}
+.vars li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;display:flex;gap:10px;align-items:baseline}
+.vars li:last-child{border-bottom:0}
+.vars .sym{font-family:"IBM Plex Mono",monospace;background:var(--surface2);padding:2px 7px;border-radius:5px;font-size:.9em;white-space:nowrap;flex:0 0 auto;min-width:52px;text-align:center}
+.warn{background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.warn b{color:var(--amber)}
+.conv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+@media(max-width:640px){.conv{grid-template-columns:1fr}}
+.conv div{background:var(--surface2);border-radius:10px;padding:10px 12px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="kicker">Ingeniería de Materiales · Tema 2 · Subtema 2.1</p>
+<h1>Una barra es una cadena de átomos: <span>jálala y vuelve, jálala de más y se rompe</span></h1>
+<p class="sub">Ese es todo el punto del subtema. Si entiendes qué pasa entre dos átomos vecinos de la cadena, entiendes por qué un alambre se estira, por qué regresa y por qué un día se parte.</p>
+
+<!-- 0 -->
+<section class="card">
+<h2><span class="num">0</span> Aduana del temario y limpieza de ruido viejo</h2>
+<p><span class="label">Ubicación exacta:</span> Tema 2 “Fuerzas interatómicas y ordenamiento cristalino”, <strong>2.1 Fuerzas interatómicas e intermoleculares</strong>. Es el primer escalón: antes de ordenar átomos en redes (2.2–2.4), hay que ver por qué la cadena de átomos de una barra se comporta como una liga.</p>
+<p><span class="label">Qué tirar a la basura:</span> la imagen anterior de dos bolas sueltas con imán y espuma. No era falsa, pero no se toca. Una barra sí: la agarras, la jalas, la sueltas. También tira la lista memorizada de tipos de pegamento como cajones separados; lo que resuelve en el examen es leer qué hace cada eslabón de la cadena.</p>
+<p><span class="label">Dónde encaja lo útil:</span> del Tema 1 sí sirve — y mucho — la <strong>[electrones de la última capa que deciden si se comparte, se cede o se forma nube] (electrones de valencia)</strong> y la <strong>[qué tan fuerte jala un átomo a los electrones] (electronegatividad)</strong>. Eso decide qué tan fuerte es cada eslabón de la cadena de abajo.</p>
+<p class="frozen">🧊 <strong>Esto es de otro tema (lo congelamos para después):</strong> [las 14 formas de acomodar puntos en el espacio] (Redes de Bravais, 2.2), [cómo se acomodan muchos átomos en los metales] (arreglos típicos, 2.3) y [cómo nombrar caras y direcciones dentro del cristal] (Índices de Miller, 2.4). Hoy no ordenamos la cadena en 3D: hoy solo la estiramos.</p>
+</section>
+
+<!-- 1 -->
+<section class="card">
+<h2><span class="num">1</span> El objeto real y la caja negra</h2>
+<div class="blackbox">
+<p style="margin:0"><b>Objeto cotidiano:</b> un alambre que jalas con las dos manos, como una liga. Jalón chico: se estira y al soltarlo vuelve solo. Jalón enorme: los eslabones se sueltan y se rompe. ¿Y si lo aprietas de los extremos? No se deja aplastar: los átomos chocan y empujan de regreso. Una barra entera es millones de estas cadenas en paralelo, pero cada cadena hace exactamente esto.</p>
+<div class="flow"><div>ENTRADA<br>Una barra quieta, cadena de átomos pegados</div><i>→</i><div>PALANCA<br>Jalar o apretar: cuánto se separan los vecinos (distancia r)</div><i>→</i><div>SALIDA<br>Se estira y vuelve · se rompe · o empuja y no se aplasta</div></div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="card">
+<h2><span class="num">2</span> Sandbox interactivo — agarra la barra y jala</h2>
+<canvas id="cv" width="840" height="400" aria-label="Simulador de una barra-cadena de átomos que se estira, se rompe o se resiste a aplastarse, con su curva de energía"></canvas>
+
+<div class="tiles">
+<div class="tile"><small>Separación entre vecinos · r</small><strong id="tR">—</strong></div>
+<div class="tile"><small>Separación de descanso · r₀</small><strong id="tR0">—</strong></div>
+<div class="tile"><small>Energía guardada · U</small><strong id="tU">—</strong></div>
+<div class="tile"><small>Fuerza en cada eslabón · F</small><strong id="tF">—</strong></div>
+</div>
+<p>La barra ahora: <span id="badge" class="badge eq">—</span> &nbsp;<span id="stateTxt" style="color:var(--muted);font-size:14px"></span></p>
+
+<div class="chips" role="group" aria-label="Materiales reales para la barra">
+<button class="chip" data-preset="vdw">💨 Argón — cadena que casi ni se pega (van der Waals)</button>
+<button class="chip active" data-preset="metal">🔩 Alambre de metal típico — eslabones medios</button>
+<button class="chip" data-preset="cov">💎 Barra de diamante — eslabones fortísimos (covalente)</button>
+</div>
+
+<div class="ctrl">
+<label for="sR">Jalar o apretar la barra con las manos <span style="font-weight:400;color:var(--muted)">(distancia interatómica, r)</span> <output id="oR"></output></label>
+<small>Esto es agarrar los dos extremos: a la derecha del punto de descanso la barra se estira, a la izquierda la estás aplastando. Mira cómo la cadena de arriba obedece.</small>
+<input type="range" id="sR" min="2" max="8" step="0.05" value="3.15">
+</div>
+<div class="ctrl">
+<label for="sE">Qué tan fuerte se pega cada eslabón de la cadena <span style="font-weight:400;color:var(--muted)">(profundidad del pozo, ε)</span> <output id="oE"></output></label>
+<small>Es la [energía que hay que meter para soltar un eslabón hasta separarlo del todo] (energía de enlace). Eslabón más fuerte = barra que aguanta más jalón, se funde más difícil y se rompe más difícil.</small>
+<input type="range" id="sE" min="0.2" max="3" step="0.1" value="1.2">
+</div>
+<div class="ctrl">
+<label for="sS">Qué tan gordos son los átomos de la cadena <span style="font-weight:400;color:var(--muted)">(tamaño / σ)</span> <output id="oS"></output></label>
+<small>Átomo más gordo = al apretar, los vecinos chocan desde más lejos: la barra se resiste antes y su largo de descanso crece.</small>
+<input type="range" id="sS" min="2" max="3.4" step="0.1" value="2.8">
+</div>
+
+<div class="rule"><b>Regla de dedo:</b> <span id="rule">Mueve un slider y esta frase cambia contigo.</span></div>
+
+<button class="btn" id="btnReto" style="margin-top:12px">🎯 Reto rápido</button>
+<div class="challenge" id="challengeBox"><strong id="chTitle"></strong><br><span id="chTxt"></span><br><span id="chProg" style="font-weight:700"></span></div>
+<p style="color:var(--muted);font-size:13.5px;margin-top:10px">La gráfica de abajo es la misma historia vista como energía: el <strong>fondo del pozo</strong> es el largo de descanso de la barra. Su profundidad es ε y su posición es r₀. Si estiras, subes por la pared derecha y la cadena jala de regreso; si aprietas, subes por la pared izquierda, casi vertical: por eso aplastar un sólido cuesta muchísimo más que estirarlo un poco.</p>
+</section>
+
+<!-- Formulario 2.1 -->
+<section class="card">
+<h2><span class="num fx">ƒ</span> Formulario 2.1 — todo lo del subtema, en una sola hoja</h2>
+<p>Son las fórmulas de <strong>Fórmulas 1, Módulo 1</strong> que ya jugaste en el sandbox.</p>
+<p>Cada una dice qué hace cada variable. Nada de 2.2 en adelante: aquí no hay Miller ni densidad.</p>
+
+<div class="fgroup">
+<h3><span class="fn">1</span>[empuje total que queda en el eslabón] (fuerza neta)</h3>
+<div class="formula">F<sub>N</sub> = F<sub>A</sub> + F<sub>R</sub><br>En descanso: F<sub>N</sub> = 0 &nbsp;en&nbsp; r = r<sub>0</sub></div>
+<ul class="vars">
+<li><span class="sym">F<sub>N</sub></span><span>[empuje total que queda] (fuerza neta) — N</span></li>
+<li><span class="sym">F<sub>A</sub></span><span>[jalón que acerca a los vecinos] (atracción) — N</span></li>
+<li><span class="sym">F<sub>R</sub></span><span>[empuje que separa a los vecinos al chocar] (repulsión) — N</span></li>
+<li><span class="sym">r</span><span>[qué tan separados están los vecinos] (distancia interatómica) — m o nm</span></li>
+<li><span class="sym">r<sub>0</sub></span><span>[separación donde el eslabón ni jala ni empuja] (distancia de equilibrio) — m o nm</span></li>
+</ul>
+</div>
+
+<div class="fgroup">
+<h3><span class="fn">2</span>[qué tan abajo está el par en el pozo] (energía potencial) y [lo que cuesta soltar el eslabón] (energía de enlace)</h3>
+<div class="formula">F = −dE/dr<br>E<sub>N</sub> = E<sub>A</sub> + E<sub>R</sub><br>E<sub>N</sub>(r<sub>0</sub>) = −E<sub>0</sub></div>
+<ul class="vars">
+<li><span class="sym">E<sub>N</sub></span><span>[energía total guardada en el par] (energía potencial neta) — J o eV</span></li>
+<li><span class="sym">E<sub>A</sub></span><span>[parte de la energía que jala] (energía de atracción)</span></li>
+<li><span class="sym">E<sub>R</sub></span><span>[parte de la energía que empuja] (energía de repulsión)</span></li>
+<li><span class="sym">E<sub>0</sub></span><span>[profundidad del pozo en descanso; lo que cuesta separar el par del todo] (energía de enlace) — J o eV</span></li>
+</ul>
+<p class="warn">⚠ <b>Aviso:</b> la hoja del profesor trae F = dE/dr, <b>le falta el menos</b>. La correcta es <span class="mono">F = −dE/dr</span>.</p>
+</div>
+
+<div class="fgroup">
+<h3><span class="fn">3</span>[qué tan rígida es la barra al estirarla] (módulo de elasticidad)</h3>
+<div class="formula">E ∝ (dF/dr) &nbsp;en&nbsp; r = r<sub>0</sub></div>
+<ul class="vars">
+<li><span class="sym">E</span><span>[qué tan rígido es el material] (módulo de Young) — Pa o GPa</span></li>
+<li><span class="sym">dF/dr</span><span>[qué tan empinada es la curva de fuerza justo en descanso] (pendiente de la curva de fuerza en equilibrio, en r<sub>0</sub>)</span></li>
+</ul>
+<p>Pozo empinado en r<sub>0</sub> = barra rígida. Pozo suave = barra que se estira fácil.</p>
+</div>
+
+<div class="fgroup">
+<h3><span class="fn">4</span>[pegamento entre iones de carga opuesta] (enlace iónico) — [jalón entre cargas] (fuerza de Coulomb)</h3>
+<div class="formula">F<sub>A</sub> = |Z<sub>1</sub>|·|Z<sub>2</sub>|·e² / (4π·ε<sub>0</sub>·r²)<br>E<sub>A</sub> = −A/r = −|Z<sub>1</sub>|·|Z<sub>2</sub>|·e² / (4π·ε<sub>0</sub>·r)<br>E<sub>R</sub> = B/r<sup>n</sup><br>E<sub>N</sub> = −A/r + B/r<sup>n</sup><br>En descanso: r<sub>0</sub> = (nB/A)<sup>1/(n−1)</sup></div>
+<ul class="vars">
+<li><span class="sym">Z<sub>1</sub>, Z<sub>2</sub></span><span>[cuánta carga trae cada ion, sin signo] (cargas de los iones en valor absoluto)</span></li>
+<li><span class="sym">e</span><span>[carga de un solo electrón] (carga elemental) = 1.602×10<sup>−19</sup> C</span></li>
+<li><span class="sym">ε<sub>0</sub></span><span>[qué tan fácil pasa el campo eléctrico en el vacío] (permitividad del vacío) = 8.85×10<sup>−12</sup> F/m</span></li>
+<li><span class="sym">A</span><span>[qué tan fuerte es el jalón entre los iones] (constante de atracción)</span></li>
+<li><span class="sym">B, n</span><span>[qué tan fuerte y qué tan de golpe empujan al chocar] (constantes de repulsión) — n ≈ 8</span></li>
+</ul>
+</div>
+
+<div class="fgroup">
+<h3><span class="fn">5</span>[la curva que mueve el sandbox de arriba] (potencial de Lennard-Jones)</h3>
+<div class="formula">E(r) = 4ε · [ (σ/r)<sup>12</sup> − (σ/r)<sup>6</sup> ]<br>F(r) = (24ε/r) · [ 2(σ/r)<sup>12</sup> − (σ/r)<sup>6</sup> ]<br>r<sub>0</sub> = 1.122·σ &nbsp;·&nbsp; E(r<sub>0</sub>) = −ε &nbsp;·&nbsp; E = 0 en r = σ</div>
+<ul class="vars">
+<li><span class="sym">ε</span><span>[qué tan profundo es el pozo; lo que cuesta soltar el eslabón] (profundidad del pozo) — eV o J</span></li>
+<li><span class="sym">σ</span><span>[qué tan gordos son los átomos; donde empiezan a chocar y la energía cruza por cero] (tamaño / parámetro σ) — Å o m</span></li>
+</ul>
+<p><strong>Nota:</strong> esta no viene así escrita en Fórmulas 1.</p>
+<p>Es la misma idea de las fórmulas 1 y 2, con [jalón que decae como] (atracción) 1/r<sup>6</sup> y [empuje que decae como] (repulsión) 1/r<sup>12</sup>.</p>
+<p>Se usa para el argón y para la [atracción débil entre moléculas que no se pegan de verdad] (fuerza de van der Waals): la misma curva, con ε chico.</p>
+</div>
+
+<div class="fgroup">
+<h3><span class="fn">↔</span>[cambios de unidades que vas a ocupar] (conversiones)</h3>
+<div class="conv">
+<div>1 Å = 1×10<sup>−10</sup> m</div>
+<div>1 eV = 1.602×10<sup>−19</sup> J</div>
+<div>1 eV por par = 96.485 kJ/mol</div>
+</div>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="card">
+<h2><span class="num">3</span> Receta de lápiz — solo para el examen, sin saltar álgebra</h2>
+<p>Ejercicio típico de este subtema: te dan los datos de un par de átomos vecinos de la cadena y te piden <strong>r₀</strong>, la <strong>energía de enlace</strong> y si a cierta separación <strong>el eslabón jala o empuja, y con qué fuerza</strong>. Usa este modelo, el mismo que mueve la barra de arriba:</p>
+<div class="formula">U(r) = 4ε · [ (σ/r)¹² − (σ/r)⁶ ] &nbsp;&nbsp;|&nbsp;&nbsp; F(r) = 24ε/r · [ 2(σ/r)¹² − (σ/r)⁶ ]</div>
+<table>
+<tr><th>Símbolo</th><th>[Qué hace físicamente] (nombre)</th></tr>
+<tr><td class="mono">r</td><td>[qué tan separados quedaron los vecinos al jalar o apretar] (distancia interatómica)</td></tr>
+<tr><td class="mono">σ</td><td>[qué tan gordo es el átomo; donde la energía cruza por cero al aplastar] (parámetro de tamaño)</td></tr>
+<tr><td class="mono">ε</td><td>[qué tan profundo es el pozo; lo que cuesta soltar el eslabón] (energía de enlace por par)</td></tr>
+<tr><td class="mono">r₀</td><td>[la separación de descanso, donde la cadena ni jala ni empuja] (distancia de equilibrio)</td></tr>
+<tr><td class="mono">F</td><td>[empuje si sale +, jalón de regreso si sale −] (fuerza neta interatómica)</td></tr>
+</table>
+
+<ol class="steps">
+<li><strong>Marca el régimen sin calcular:</strong> compara la <span class="mono">r</span> que te dan contra <span class="mono">r₀</span>. Si <span class="mono">r &lt; r₀</span> → estás aplastando: empujan. Si <span class="mono">r &gt; r₀</span> → estás estirando: jalan de regreso. Si <span class="mono">r = r₀</span> → <span class="mono">F = 0</span>, barra en descanso.</li>
+<li><strong>Saca r₀ derivando o con la fórmula ya despejada:</strong> en el mínimo, <span class="mono">dU/dr = 0</span> y queda <span class="mono">r₀ = 2<sup>1/6</sup> · σ ≈ 1.122 · σ</span>. No hay más álgebra: es memorizar el 1.122.</li>
+<li><strong>Energía de enlace:</strong> sustituye <span class="mono">r₀</span> en <span class="mono">U(r)</span> y sale siempre <span class="mono">U<sub>mín</sub> = −ε</span>. La energía de enlace es el valor positivo: <span class="mono">ε</span>. Si la piden por mol, multiplica: <span class="mono">ε [eV] × 96.485 = kJ/mol</span>.</li>
+<li><strong>Fuerza a una separación dada:</strong> calcula primero <span class="mono">x = σ/r</span>, luego <span class="mono">x⁶</span> y <span class="mono">x¹² = (x⁶)²</span> — así no elevas a la 12 de golpe — y mete todo en <span class="mono">F(r)</span>. El <strong>signo</strong> es la respuesta verbal; el número es solo el tamaño.</li>
+<li><strong>Cierra en palabras de barra:</strong> “a esa separación la cadena se estira y jala de regreso / se está aplastando y empuja, con F = …”. El profe califica la interpretación, no solo el número.</li>
+</ol>
+
+<details open>
+<summary>Ejemplo numérico resuelto, paso a paso — par con σ = 2.5 Å y ε = 0.80 eV</summary>
+<p><strong>Paso 1 — Régimen:</strong> nos preguntan por <span class="mono">r = 3.5 Å</span>. Todavía no sabemos r₀, así que sigue el Paso 2.</p>
+<p><strong>Paso 2 — r₀:</strong> <span class="mono">r₀ = 1.122 × 2.5 Å = 2.81 Å</span>. Como <span class="mono">3.5 &gt; 2.81</span>, ya sabes sin calcular: la barra está <strong>estirada</strong>, los eslabones <strong>jalan de regreso</strong>.</p>
+<p><strong>Paso 3 — Energía de enlace:</strong> <span class="mono">U<sub>mín</sub> = −0.80 eV</span> por par. Por mol: <span class="mono">0.80 × 96.485 = 77.2 kJ/mol</span>. Eso es lo que hay que meter de energía para soltar todos los eslabones del todo.</p>
+<p><strong>Paso 4 — Fuerza en r = 3.5 Å:</strong> <span class="mono">x = σ/r = 2.5/3.5 = 0.714</span> → <span class="mono">x⁶ = 0.132</span> → <span class="mono">x¹² = 0.132² = 0.0175</span>.<br>
+<span class="mono">F = 24(0.80)/3.5 × [ 2(0.0175) − 0.132 ] = 5.49 × (−0.097) = −0.53 eV/Å</span></p>
+<p><strong>Paso 5 — Cierre:</strong> el signo <strong>negativo confirma el jalón de regreso</strong> que predijiste en el Paso 1: con la barra estirada hasta 3.5 Å, cada eslabón <strong>jala de regreso con 0.53 eV/Å</strong> (≈ 0.85 nN por par). Si tu signo contradice tu Paso 1, revisa el álgebra: la física ya te dijo la respuesta.</p>
+</details>
+
+<details>
+<summary>¿Y las fuerzas intermoleculares? La misma cadena, eslabones de juguete</summary>
+<p>Entre <em>moléculas</em> que no comparten ni ceden electrones (gases nobles, plásticos, líquidos) manda la <strong>[atracción débil y temporal por cargas que aparecen y desaparecen] (fuerza de van der Waals)</strong>: la misma cadena, pero con ε de 0.01–0.1 eV en vez de 1–3 eV. Por eso el argón ni barra forma — es gas — y el diamante aguanta lo que aguanta: no es otra física, es un eslabón 100 veces más débil o más fuerte. Pruébalo con el chip de Argón del sandbox.</p>
+</details>
+</section>
+
+<p style="color:var(--muted);font-size:13px;text-align:center">Siguiente cuando tú digas: 2.2 Redes de Bravais — ahora sí, a acomodar muchas cadenas como esta en 3D.</p>
+</div>
+
+<script>
+var sR=document.getElementById('sR'), sE=document.getElementById('sE'), sS=document.getElementById('sS');
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+var lastMoved='r';
+var challenges=[
+ {t:'Reto 1 — Estira la barra sin romperla', d:'Jala hasta que cada eslabón quede entre 15% y 45% más abierto que su descanso (r entre 1.15·r₀ y 1.45·r₀). Estirada, pero viva.', test:function(st){return st.r>1.15*st.r0 && st.r<1.45*st.r0;}, prog:function(st){return 'Ahora r/r₀ = '+(st.r/st.r0).toFixed(2)+' · necesitas entre 1.15 y 1.45 (r₀ = '+st.r0.toFixed(2)+' Å)';}},
+ {t:'Reto 2 — Ahora sí, rómpela', d:'Jala con todo hasta que los eslabones se suelten y la cadena se parta en dos pedazos.', test:function(st){return st.r>2.3*st.sig;}, prog:function(st){return 'Llevas r = '+st.r.toFixed(2)+' Å · se suelta pasando '+(2.3*st.sig).toFixed(2)+' Å';}},
+ {t:'Reto 3 — Intenta aplastarla', d:'Aprieta la barra de los extremos hasta que empuje de regreso con F mayor a +2 eV/Å, sin cambiar ε.', test:function(st){return st.F>2;}, prog:function(st){return 'F actual = '+st.F.toFixed(2)+' eV/Å · necesitas > +2.00';}},
+ {t:'Reto 4 — Barra de diamante, en descanso', d:'Eslabones fortísimos (ε ≥ 2.2 eV) Y la cadena quieta en su largo de descanso r₀. Las dos cosas a la vez.', test:function(st){return st.eps>=2.2 && Math.abs(st.r-st.r0)<0.15;}, prog:function(st){return 'ε = '+st.eps.toFixed(1)+' eV · distancia a r₀ = '+Math.abs(st.r-st.r0).toFixed(2)+' Å';}}
+];
+var chIdx=-1;
+function state(){
+ var r=parseFloat(sR.value), eps=parseFloat(sE.value), sig=parseFloat(sS.value);
+ var x=sig/r, x6=Math.pow(x,6), x12=x6*x6;
+ var U=4*eps*(x12-x6);
+ var F=24*eps*(2*x12-x6)/r;
+ var r0=Math.pow(2,1/6)*sig;
+ return {r:r,eps:eps,sig:sig,U:U,F:F,r0:r0,x:x};
+}
+function regime(st){
+ if(st.r>2.3*st.sig) return {k:'roto',label:'✂ BARRA ROTA',txt:'Jalaste de más: los eslabones se soltaron y la cadena se partió en dos. U ≈ 0 entre pedazos: ya no hay barra, hay dos pedazos sueltos.'};
+ if(Math.abs(st.r-st.r0)<=0.13) return {k:'eq',label:'✓ EN DESCANSO',txt:'Largo natural de la barra. Cada eslabón ni jala ni empuja: así se queda quieta, para siempre.'};
+ if(st.r<st.r0) return {k:'rep',label:'⬅ EMPUJA ➡ NO SE DEJA APLASTAR',txt:'Estás apretando la barra y los átomos chocan entre sí: empujan hacia afuera con todo. Por eso un sólido no se comprime como una esponja.'};
+ return {k:'atr',label:'➡ JALA DE REGRESO ⬅ BARRA ESTIRADA',txt:'La barra está estirada como liga: cada eslabón jala hacia adentro. Si sueltas los extremos, regresa sola a su largo natural.'};
+}
+function ruleText(st){
+ var reg=regime(st);
+ if(lastMoved==='e') return 'Al aumentar [qué tan fuerte se pega cada eslabón], ocurre [la barra aguanta jalones más grandes antes de romperse] porque [soltar un eslabón cuesta más energía; ojo: el largo de descanso r₀ no cambia, eso lo manda el tamaño].';
+ if(lastMoved==='s') return 'Al aumentar [qué tan gordos son los átomos], ocurre [la barra en descanso se hace más larga y se resiste desde más lejos al apretarla] porque [los vecinos gordos chocan antes, aunque el pegamento sea el mismo].';
+ if(reg.k==='rep') return 'Al aumentar [cuánto aprietas la barra], ocurre [empuja de regreso cada vez más fuerte y la energía se dispara] porque [los átomos están chocando y no tienen a dónde hacerse: aplastar un sólido cuesta muchísimo].';
+ if(reg.k==='atr') return 'Al aumentar [cuánto estiras la barra], ocurre [cada eslabón jala de regreso más fuerte, como una liga] porque [los vecinos se separaron pero el pegamento todavía los alcanza].';
+ if(reg.k==='roto') return 'Al aumentar [cuánto estiras la barra] más allá del límite, ocurre [los eslabones se sueltan y la barra se rompe] porque [a esa separación el pegamento ya no alcanza: no hay jalón que regrese].';
+ return 'Al aumentar o disminuir [el jalón] hasta dejar la barra en r₀, ocurre [la fuerza en cada eslabón se hace cero y la energía es mínima, −ε] porque [el jalón de regreso y el empuje al aplastar se cancelan exactamente].';
+}
+function draw(st){
+ var W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H);
+ var reg=regime(st), broken=(reg.k==='roto');
+ // --- bar: chain of atoms (top) ---
+ var cy=86, N=7;
+ var rad=15+st.sig*5.5;                       // atom radius grows with σ
+ var gap=Math.min(Math.max(st.r*26, 2*rad*0.55), 100); // spacing between neighbours, clamped to fit
+ var total=gap*(N-1)+(broken?70:0);
+ var x0=(W-total)/2;
+ var midX=W/2;
+ function posX(i){ return x0 + i*gap + (broken && i>=4 ? 70 : 0); }
+ // hand grips at both ends
+ ctx.fillStyle='#475569';
+ ctx.fillRect(posX(0)-rad-26, cy-rad-8, 16, 2*rad+16);
+ ctx.fillRect(posX(N-1)+rad+10, cy-rad-8, 16, 2*rad+16);
+ ctx.fillStyle='#e5e7eb'; ctx.font='11px sans-serif'; ctx.textAlign='center';
+ ctx.fillText('✋ mano', posX(0)-rad-18, cy-rad-16);
+ ctx.fillText('mano ✋', posX(N-1)+rad+18, cy-rad-16);
+ // links (springs) between neighbours
+ for(var i=0;i<N-1;i++){
+   var ax=posX(i), bx=posX(i+1);
+   if(broken && i===3){ // the snapped link: two dangling ends
+     ctx.strokeStyle='#f87171'; ctx.lineWidth=3; ctx.beginPath();
+     ctx.moveTo(ax+rad,cy); ctx.lineTo(ax+rad+16,cy-8); ctx.lineTo(ax+rad+24,cy+6); ctx.stroke();
+     ctx.beginPath(); ctx.moveTo(bx-rad,cy); ctx.lineTo(bx-rad-16,cy+8); ctx.lineTo(bx-rad-24,cy-6); ctx.stroke();
+     continue;
+   }
+   ctx.strokeStyle= st.r<st.r0 ? '#fca5a5' : '#fbbf24'; ctx.lineWidth=3; ctx.beginPath();
+   var n=6, amp= st.r<st.r0?4:9, span=(bx-rad)-(ax+rad);
+   for(var j=0;j<=n*8;j++){ var t=j/(n*8); var px=ax+rad + t*span; var py=cy+Math.sin(t*Math.PI*n*2)*amp*(j===0||j===n*8?0:1); j===0?ctx.moveTo(px,cy):ctx.lineTo(px,py);} ctx.stroke();
+ }
+ // atoms
+ for(var k=0;k<N;k++){
+   var ax2=posX(k);
+   var g=ctx.createRadialGradient(ax2-8,cy-10,4,ax2,cy,rad); g.addColorStop(0,'#7dd3fc'); g.addColorStop(1,'#0369a1');
+   ctx.fillStyle=g; ctx.beginPath(); ctx.arc(ax2,cy,rad,0,7); ctx.fill();
+ }
+ // force arrows at the ends of the bar
+ var aw=Math.min(Math.abs(st.F)*22,58);
+ ctx.lineWidth=4;
+ if(reg.k==='atr'){ ctx.fillStyle='#fbbf24'; ctx.strokeStyle='#fbbf24'; arrow(posX(0)-rad-52,cy,aw); arrow(posX(N-1)+rad+52,cy,-aw); }
+ if(reg.k==='rep'){ ctx.fillStyle='#f87171'; ctx.strokeStyle='#f87171'; arrow(posX(0)-rad-52,cy,-aw); arrow(posX(N-1)+rad+52,cy,aw); }
+ function arrow(x,y,dx){ ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+dx,y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x+dx,y); ctx.lineTo(x+dx-Math.sign(dx)*10,y-6); ctx.lineTo(x+dx-Math.sign(dx)*10,y+6); ctx.closePath(); ctx.fill(); }
+ ctx.fillStyle='#e5e7eb'; ctx.font='13px sans-serif'; ctx.textAlign='center';
+ var verdict= broken?'¡se partió en dos!' : (reg.k==='eq'?'largo natural: ni jala ni empuja':(reg.k==='rep'?'aplastada: empuja hacia afuera':'estirada: jala de regreso'));
+ ctx.fillText('Cadena de la barra · vecinos a r = '+st.r.toFixed(2)+' Å · '+verdict, midX, cy+rad+30);
+ // --- curve (bottom) ---
+ var gx0=70,gx1=W-30,gy0=205,gy1=H-38;
+ var rMin=1.6, rMax=8;
+ function X(r){return gx0+(r-rMin)/(rMax-rMin)*(gx1-gx0);}
+ var uMin=-st.eps*1.25, uMax=st.eps*2.2+0.6;
+ function Y(u){return gy1-(u-uMin)/(uMax-uMin)*(gy1-gy0);}
+ ctx.strokeStyle='rgba(255,255,255,.25)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(gx0,Y(0)); ctx.lineTo(gx1,Y(0)); ctx.stroke();
+ ctx.setLineDash([4,4]); ctx.strokeStyle='rgba(52,211,153,.7)'; ctx.beginPath(); ctx.moveTo(X(st.r0),gy0); ctx.lineTo(X(st.r0),gy1); ctx.stroke(); ctx.setLineDash([]);
+ ctx.strokeStyle='#38bdf8'; ctx.lineWidth=3; ctx.beginPath();
+ for(var px2=gx0;px2<=gx1;px2+=3){ var rr=rMin+(px2-gx0)/(gx1-gx0)*(rMax-rMin); var xx=st.sig/rr, x6=Math.pow(xx,6); var uu=4*st.eps*(x6*x6-x6); uu=Math.max(uu,uMin-1); var yy=Y(uu); px2===gx0?ctx.moveTo(px2,yy):ctx.lineTo(px2,yy);} ctx.stroke();
+ ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.arc(X(st.r),Y(Math.max(st.U,uMin)),9,0,7); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke();
+ ctx.fillStyle='#e5e7eb'; ctx.font='12px sans-serif'; ctx.textAlign='left';
+ ctx.fillText('U(r) — energía guardada en cada eslabón',gx0,gy0-8);
+ ctx.fillStyle='#34d399'; ctx.fillText('r₀',X(st.r0)-6,gy1+18);
+ ctx.fillStyle='#9ca3af'; ctx.fillText('fondo del pozo = −ε = −'+st.eps.toFixed(1)+' eV (largo de descanso)',X(st.r0)+10,Y(-st.eps)+4);
+}
+function fmt(n,d){return (n>=0?'+':'')+n.toFixed(d);}
+function update(){
+ var st=state(), reg=regime(st);
+ document.getElementById('oR').textContent=st.r.toFixed(2)+' Å';
+ document.getElementById('oE').textContent=st.eps.toFixed(1)+' eV';
+ document.getElementById('oS').textContent=st.sig.toFixed(1)+' Å';
+ document.getElementById('tR').textContent=st.r.toFixed(2)+' Å';
+ document.getElementById('tR0').textContent=st.r0.toFixed(2)+' Å';
+ document.getElementById('tU').textContent=st.U.toFixed(2)+' eV';
+ document.getElementById('tF').textContent=fmt(st.F,2)+' eV/Å';
+ var b=document.getElementById('badge'); b.textContent=reg.label; b.className='badge '+reg.k;
+ document.getElementById('stateTxt').textContent=reg.txt;
+ document.getElementById('rule').textContent=ruleText(st);
+ draw(st);
+ if(chIdx>=0){
+   var ch=challenges[chIdx];
+   if(ch.test(st)){ document.getElementById('chProg').textContent='✅ ¡Logrado! Toca “Reto rápido” para el siguiente.'; chIdx=-2; }
+   else document.getElementById('chProg').textContent='⏳ '+ch.prog(st);
+ }
+}
+sR.addEventListener('input',function(){lastMoved='r'; clearChips(); update();});
+sE.addEventListener('input',function(){lastMoved='e'; clearChips(); update();});
+sS.addEventListener('input',function(){lastMoved='s'; clearChips(); update();});
+function clearChips(){document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active');});}
+var presets={vdw:{e:0.3,s:3.4,r:3.81},metal:{e:1.2,s:2.8,r:3.15},cov:{e:3.0,s:2.0,r:2.24}};
+document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click',function(){
+ clearChips(); c.classList.add('active'); var p=presets[c.dataset.preset];
+ sE.value=p.e; sS.value=p.s; sR.value=p.r; lastMoved='e'; update();
+});});
+var retoCount=0;
+document.getElementById('btnReto').addEventListener('click',function(){
+ retoCount++; chIdx=(retoCount-1)%challenges.length;
+ var ch=challenges[chIdx], box=document.getElementById('challengeBox');
+ box.classList.add('show');
+ document.getElementById('chTitle').textContent=ch.t;
+ document.getElementById('chTxt').textContent=ch.d;
+ update();
+});
+window.addEventListener('resize',function(){update();});
+update();
+</script>
+</body>
+</html>

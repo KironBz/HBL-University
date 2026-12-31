@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000015",
+  "nombre": "Examen final · Práctico 02 · Iridio",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "SMC",
+  "descripcion": "Radio atómico a partir de la densidad del iridio, índices de Miller, tamaño de grano y vacancias.",
+  "destinos": [
+    "FI-MEC-2016-1570",
+    "FI-MEC-2016-1570-2.3",
+    "FI-MEC-2016-1570-2.4",
+    "FI-MEC-2016-1570-3.2",
+    "FI-MEC-2016-1570-7.2"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 790,
+    "altoMinimo": 420
+  }
+}

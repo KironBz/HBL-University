@@ -3,7 +3,7 @@
   "esquema": 1,
   "id": "REC-000004",
   "nombre": "Parcial 2 · Vigas y engranes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "estado": "activo",
   "categoria": "EXA",
   "descripcion": "Viga laminada, viga de sección I y flechas acopladas por engranes. El parcial 3 retoma las dos vigas y cambia el tercer ejercicio.",
@@ -30,10 +30,6 @@
     {
       "titulo": "Resolución y diagramas",
       "ruta": "index.html"
-    },
-    {
-      "titulo": "Desarrollo detallado",
-      "ruta": "desarrollo.md"
     }
   ],
   "apertura": {

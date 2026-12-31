@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Átomo 1.1 — Sandbox</title>
+    <style>
+      :root{
+        --paper:#fbfbf8;
+        --dot:rgba(27,35,48,.13);
+        --ink:#1b2330;
+        --ink-soft:#48536a;
+        --card:#ffffff;
+        --line:#d9dee6;
+        --accent:#c2410c;
+        --accent-soft:#fdeee6;
+        --proton:#d93a2b;
+        --neutron:#7c879c;
+        --electron:#0f766e;
+        --ok:#157347;
+        --ok-soft:#e5f4ec;
+        --warn:#b45309;
+        --warn-soft:#fdf1e0;
+        --chip:#eef1f5;
+        --shadow:0 1px 2px rgba(27,35,48,.06),0 8px 24px rgba(27,35,48,.06);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --paper:#12161d;
+          --dot:rgba(230,236,245,.10);
+          --ink:#e8edf5;
+          --ink-soft:#a3aec2;
+          --card:#1a2029;
+          --line:#2e3745;
+          --accent:#fb923c;
+          --accent-soft:#3a2417;
+          --proton:#f0563f;
+          --neutron:#98a3b8;
+          --electron:#2dd4bf;
+          --ok:#4ade80;
+          --ok-soft:#173325;
+          --warn:#fbbf24;
+          --warn-soft:#3a2c10;
+          --chip:#242c38;
+          --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;
+        font-family:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        color:var(--ink);
+        background-color:var(--paper);
+        background-image:radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+        background-size:14px 14px;
+        line-height:1.5;
+      }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      .wrap{max-width:1020px;margin:0 auto;padding:20px 16px 56px}
+      h1,h2{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;margin:0}
+      .mono{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace}
+
+      /* ---------- encabezado de lección ---------- */
+      .lesson-head{padding:14px 0 6px}
+      .lesson-head .tema{
+        display:inline-block;font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;font-size:.8rem;font-weight:600;
+        letter-spacing:.04em;background:var(--ink);color:var(--paper);
+        padding:5px 10px;border-radius:6px;
+      }
+      .lesson-head h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.01em;margin:12px 0 6px}
+      .lesson-head p{margin:0;color:var(--ink-soft);max-width:56ch}
+
+      /* ---------- secciones ---------- */
+      section{margin-top:34px}
+      .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+      .sec-num{
+        font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:800;font-size:1.9rem;line-height:1;
+        color:var(--accent);min-width:2rem;
+      }
+      .sec-head h2{font-size:1.25rem;font-weight:700}
+      .card{
+        background:var(--card);border:1px solid var(--line);border-radius:14px;
+        box-shadow:var(--shadow);padding:18px;
+      }
+      .card p{margin:0 0 10px}
+      .card p:last-child{margin-bottom:0}
+      .tag{
+        font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.05em;
+        text-transform:uppercase;color:var(--accent);display:block;margin-bottom:3px;
+      }
+      .aduana-grid{display:grid;gap:14px}
+      @media (min-width:720px){.aduana-grid{grid-template-columns:1fr 1fr 1fr}}
+      .aduana-grid .card{padding:15px}
+      .freeze{border-style:dashed}
+
+      /* ---------- caja negra ---------- */
+      .blackbox{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:4px}
+      .bb{
+        flex:1 1 150px;background:var(--chip);border-radius:10px;padding:10px 12px;
+      }
+      .bb b{display:block;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-size:.95rem}
+      .bb span{color:var(--ink-soft);font-size:.9rem}
+      .bb-arrow{align-self:center;font-weight:800;color:var(--accent);font-size:1.2rem}
+      .objeto{font-size:1.05rem}
+      .flow{margin-top:8px}
+      .flow .arr{color:var(--accent);font-weight:800}
+
+      /* ---------- sandbox ---------- */
+      .sandbox{display:grid;gap:16px}
+      @media (min-width:860px){.sandbox{grid-template-columns:1.15fr .85fr}}
+      .stage{position:relative}
+      canvas#atomCanvas{width:100%;height:auto;display:block;border-radius:10px;background:
+        radial-gradient(circle at 50% 50%, transparent 0, transparent 100%)}
+      .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:.88rem;color:var(--ink-soft)}
+      .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+      .dot-p{background:var(--proton)} .dot-n{background:var(--neutron)} .dot-e{background:var(--electron)}
+
+      .readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+      .ro{background:var(--chip);border-radius:10px;padding:9px 11px}
+      .ro .k{font-size:.74rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+      .ro .v{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;font-size:1.12rem;font-weight:600}
+      .ro.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+      .ro.wide .v{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-size:1.3rem}
+      .badge{
+        font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:.8rem;
+        padding:6px 10px;border-radius:999px;white-space:nowrap;
+      }
+      .badge.ok{background:var(--ok-soft);color:var(--ok)}
+      .badge.warn{background:var(--warn-soft);color:var(--warn)}
+
+      .slider-block{margin:16px 0}
+      .slider-block label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;font-size:.97rem}
+      .slider-block label .val{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;font-weight:600;color:var(--accent);font-size:1.05rem}
+      .slider-block .hint{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
+      input[type="range"]{width:100%;height:36px;accent-color:var(--accent);cursor:pointer;margin:2px 0 0;padding:0}
+
+      .regla{
+        background:var(--accent-soft);border-radius:10px;padding:12px 14px;
+        grid-column:1/-1;
+      }
+      .regla .tag{color:var(--accent)}
+      .regla p{margin:0;font-size:.98rem}
+
+      .reto{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+      .reto p{margin:0 0 10px}
+      .reto .reto-text{font-weight:600}
+      .reto-status{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:.9rem}
+      .reto-status.done{color:var(--ok)}
+      .reto-status.wait{color:var(--ink-soft)}
+      .btn{
+        font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:.95rem;
+        background:var(--ink);color:var(--paper);border:0;border-radius:9px;
+        padding:10px 16px;cursor:pointer;min-height:44px;
+      }
+      .btn:active{transform:translateY(1px)}
+      .btn.accent{background:var(--accent);color:#fff}
+      @media (prefers-color-scheme: dark){.btn.accent{color:#1b1208}}
+      .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+      .presets span{font-size:.85rem;color:var(--ink-soft);align-self:center;margin-right:2px}
+      .chip-btn{
+        font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;font-weight:600;font-size:.88rem;
+        background:var(--chip);color:var(--ink);border:1px solid var(--line);
+        border-radius:999px;padding:8px 13px;cursor:pointer;min-height:38px;
+      }
+
+      /* ---------- receta ---------- */
+      ol.steps{margin:0;padding-left:1.4rem}
+      ol.steps li{margin-bottom:12px}
+      ol.steps li:last-child{margin-bottom:0}
+      .formula{
+        font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;background:var(--chip);border-radius:8px;
+        padding:8px 12px;display:block;margin-top:5px;font-size:.98rem;overflow-x:auto;white-space:nowrap;
+      }
+      .ejemplo{margin-top:16px}
+      .ejemplo h3{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-size:1.02rem;margin:0 0 10px}
+      .ejemplo .dato{background:var(--accent-soft);border-radius:10px;padding:11px 14px;margin-bottom:12px}
+      .ejemplo .dato p{margin:0}
+      .formula.wrap{white-space:normal;overflow-x:visible;line-height:2}
+      .check{
+        margin-top:14px;background:var(--ok-soft);color:var(--ok);border-radius:10px;
+        padding:11px 14px;font-weight:600;
+      }
+      .check p{margin:0;color:var(--ink)}
+      .prof-route{margin:0;padding-left:1.15rem}
+      .prof-route li{margin-bottom:2px}
+      .prof-route li:last-child{margin-bottom:0}
+      .prof-route .now{font-weight:700;color:var(--accent)}
+      .preset-note{font-size:.85rem;color:var(--ink-soft);margin:10px 0 0;flex-basis:100%}
+      .ro.valence{background:var(--accent-soft)}
+      .auto{margin-top:18px}
+      .auto h3{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-size:1.02rem;margin:0 0 10px}
+      .auto-grid{display:grid;gap:10px}
+      @media (min-width:720px){.auto-grid{grid-template-columns:1fr 1fr}}
+      .auto-item{background:var(--chip);border-radius:10px;padding:12px 14px}
+      .auto-item p{margin:0 0 6px}
+      .auto-item p:last-child{margin-bottom:0}
+      .auto-item .ans{font-weight:700}
+      footer{margin-top:40px;color:var(--ink-soft);font-size:.85rem}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="lesson-head">
+        <span class="tema">TEMA 1 · SUBTEMA 1.1</span>
+        <h1>Estructura del átomo</h1>
+        <p>Primero lo juegas hasta que haga clic. La receta para el examen va hasta el final, separada.</p>
+      </div>
+
+      <!-- ============ 0. ADUANA ============ -->
+      <section aria-labelledby="s0">
+        <div class="sec-head"><span class="sec-num">0</span><h2 id="s0">Aduana del temario y limpieza de ruido viejo</h2></div>
+        <div class="aduana-grid">
+          <div class="card">
+            <span class="tag">Ubicación exacta</span>
+            <p>Estás en el <strong>Tema 1, subtema 1.1: Estructura del átomo</strong>, de Ingeniería de Materiales (2027-1).</p>
+            <p>Así recorre el Tema 1 tu profesor en IM_03, en este orden:</p>
+            <ol class="prof-route">
+              <li class="now">1.1 Estructura del átomo ← estás aquí</li>
+              <li>Números cuánticos n, l, m<sub>l</sub>, m<sub>s</sub> y Pauli</li>
+              <li>Configuraciones electrónicas</li>
+              <li>Enlaces primarios y secundarios</li>
+              <li>Curvas de fuerza y energía: F<sub>A</sub> + F<sub>R</sub> = 0, r<sub>0</sub>, E<sub>0</sub></li>
+            </ol>
+          </div>
+          <div class="card">
+            <span class="tag">Qué tirar a la basura</span>
+            <p>Memorizar nombres y fechas de modelos sin saber qué hace cada pieza.</p>
+            <p>Memorizar la tabla de memoria: hoy solo consultas Z → elemento, como diccionario.</p>
+          </div>
+          <div class="card freeze">
+            <span class="tag">Esto es de otro tema (lo congelamos para después)</span>
+            <p>1.2 Modelo atómico (Bohr y mecánica ondulatoria), números cuánticos, 1.3 Configuración electrónica, 1.4 Tabla periódica, enlaces y curvas F<sub>A</sub> + F<sub>R</sub>.</p>
+            <p>Se nombran solo para ubicarte: hoy no se enseñan.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <span class="tag">Dónde encaja lo útil</span>
+          <p>En la Serie 1 resuelta no hay ejercicio numérico propio del Tema 1: la receta de 1.1 es <strong>contar bolitas</strong> — cuántas identifican (Z), cuánto pesa el centro (A) y qué carga sobra.</p>
+          <p>Ese conteo alimenta todo lo demás: sin él no hay configuración, ni valencia, ni enlaces que entender después.</p>
+        </div>
+      </section>
+
+      <!-- ============ 1. OBJETO REAL Y CAJA NEGRA ============ -->
+      <section aria-labelledby="s1">
+        <div class="sec-head"><span class="sec-num">1</span><h2 id="s1">El objeto real y la caja negra</h2></div>
+        <div class="card">
+          <p class="objeto"><strong>Objeto cotidiano:</strong> una bola de boliche en el centro de una cancha — casi todo el peso en poquito espacio — con canicas ligerísimas rodando en círculos enormes alrededor, repartidas en capas.</p>
+          <p>Las canicas de la capa de afuera son las que luego deciden cómo se une el átomo con otros; por hoy solo las cuentas, no las ordenas.</p>
+          <p class="flow"><strong>Entrada:</strong> bolitas con +, sin carga y con − (protones, neutrones y electrones) <span class="arr">→</span> <strong>Palanca:</strong> cuántas metes de cada una <span class="arr">→</span> <strong>Salida:</strong> qué elemento es, cuánto pesa el centro (número másico, A), qué carga sobra (carga neta) y cuántas quedan en la capa de afuera (electrones de valencia).</p>
+        </div>
+      </section>
+
+      <!-- ============ 2. SANDBOX ============ -->
+      <section aria-labelledby="s2">
+        <div class="sec-head"><span class="sec-num">2</span><h2 id="s2">Sandbox interactivo</h2></div>
+        <div class="card sandbox">
+          <div class="stage">
+            <canvas id="atomCanvas" width="520" height="520" aria-label="Dibujo del átomo: centro con protones y neutrones, electrones girando en órbitas"></canvas>
+            <div class="legend">
+              <span><i class="dot-p"></i>Los que mandan quién es el elemento (protones)</span>
+              <span><i class="dot-n"></i>Los que solo agregan peso al centro (neutrones)</span>
+              <span><i class="dot-e"></i>Los ligeros que dan vueltas (electrones)</span>
+            </div>
+            <div class="presets">
+              <span>Átomos listos:</span>
+              <button type="button" class="chip-btn" data-preset="1,0,1">H</button>
+              <button type="button" class="chip-btn" data-preset="2,2,2">He</button>
+              <button type="button" class="chip-btn" data-preset="6,6,6">C</button>
+              <button type="button" class="chip-btn" data-preset="8,8,8">O</button>
+              <button type="button" class="chip-btn" data-preset="11,12,11">Na</button>
+              <button type="button" class="chip-btn" data-preset="11,12,10">Na⁺</button>
+              <button type="button" class="chip-btn" data-preset="20,20,20">Ca</button>
+              <p class="preset-note">Na y Na⁺ son el ejemplo de tu profesor en IM_03: el sodio neutro y el sodio que ya perdió una canica de afuera, el mismo que luego forma el enlace iónico del NaCl. Compara sus capas: 2 · 8 · 1 contra 2 · 8.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="readouts" aria-live="polite">
+              <div class="ro wide">
+                <div>
+                  <div class="k">Qué elemento salió</div>
+                  <div class="v"><span id="roSymbol">C</span> · <span id="roName">Carbono</span></div>
+                </div>
+                <span class="badge ok" id="roStable">Centro estable</span>
+              </div>
+              <div class="ro">
+                <div class="k">Los que identifican (Z)</div>
+                <div class="v" id="roZ">6</div>
+              </div>
+              <div class="ro">
+                <div class="k">Peso total del centro (A)</div>
+                <div class="v" id="roA">12</div>
+              </div>
+              <div class="ro">
+                <div class="k">Carga que sobra</div>
+                <div class="v" id="roCharge">0 · neutro</div>
+              </div>
+              <div class="ro">
+                <div class="k">Bolitas − girando en cada capa (electrones por capa)</div>
+                <div class="v" id="roShells">6</div>
+              </div>
+              <div class="ro valence">
+                <div class="k">Electrones de la capa de afuera (electrones de valencia)</div>
+                <div class="v" id="roValence">6</div>
+              </div>
+            </div>
+
+            <div class="slider-block">
+              <label for="slP"><span>Meter bolitas con carga + al centro <span style="font-weight:400">(protones, Z)</span></span> <span class="val" id="valP">6</span></label>
+              <input type="range" id="slP" min="1" max="20" step="1" value="6" />
+              <div class="hint">Son la cédula del átomo: si cambias este número, cambia el elemento.</div>
+            </div>
+
+            <div class="slider-block">
+              <label for="slN"><span>Meter bolitas sin carga al centro <span style="font-weight:400">(neutrones, N)</span></span> <span class="val" id="valN">6</span></label>
+              <input type="range" id="slN" min="0" max="28" step="1" value="6" />
+              <div class="hint">Solo agregan peso y pegamento al centro. No cambian el elemento ni la carga.</div>
+            </div>
+
+            <div class="slider-block">
+              <label for="slE"><span>Poner bolitas ligeras a dar vueltas <span style="font-weight:400">(electrones, e⁻)</span></span> <span class="val" id="valE">6</span></label>
+              <input type="range" id="slE" min="0" max="24" step="1" value="6" />
+              <div class="hint">Cada una trae una carga −. Si no igualan a los protones, el átomo queda cargado: se vuelve un ion.</div>
+            </div>
+
+            <div class="reto">
+              <span class="tag">Reto rápido</span>
+              <p class="reto-text" id="retoText">Pulsa el botón y te pongo un escenario para resolver solo con los controles.</p>
+              <p><span class="reto-status wait" id="retoStatus">Sin reto activo</span></p>
+              <button type="button" class="btn accent" id="btnReto">Reto rápido</button>
+            </div>
+          </div>
+
+          <div class="regla" aria-live="polite">
+            <span class="tag">Regla de dedo</span>
+            <p id="reglaText">Al aumentar los protones del centro, ocurre que el átomo cambia de elemento, porque Z es su cédula de identidad.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. RECETA DE LÁPIZ ============ -->
+      <section aria-labelledby="s3">
+        <div class="sec-head"><span class="sec-num">3</span><h2 id="s3">Receta de lápiz (algoritmo para examen)</h2></div>
+        <div class="card">
+          <p>Ejercicio típico de 1.1: te dan dos datos del átomo y te piden el tercero, el elemento y la carga. Ejecuta en orden, sin saltarte pasos:</p>
+          <ol class="steps">
+            <li><strong>Paso 1.</strong> Anota los datos con su etiqueta de acción: los que identifican al elemento (protones, Z), el peso total del centro (número másico, A) y los que dan vueltas (electrones, e⁻).</li>
+            <li><strong>Paso 2.</strong> Si te falta cuántos sin carga hay en el centro (neutrones, N), despeja de la suma del centro:
+              <span class="formula">A = Z + N &nbsp;→&nbsp; N = A − Z</span>
+            </li>
+            <li><strong>Paso 3.</strong> Traduce Z a nombre con la mini-lista de abajo: es solo un diccionario Z → elemento, no el tema 1.4. Z manda: ni N ni los electrones cambian quién es.
+              <span class="formula wrap">1 H · 2 He · 3 Li · 4 Be · 5 B · 6 C · 7 N · 8 O · 9 F · 10 Ne · 11 Na · 12 Mg · 13 Al · 14 Si · 15 P · 16 S · 17 Cl · 18 Ar · 19 K · 20 Ca</span>
+            </li>
+            <li><strong>Paso 4.</strong> Calcula la carga que sobra restando los que dan vueltas a los del centro:
+              <span class="formula">carga = Z − e⁻</span>
+              Si da 0 es átomo neutro; si da positivo, ion positivo (catión); si da negativo, ion negativo (anión).
+            </li>
+            <li><strong>Paso 5.</strong> Verifica: vuelve a sumar Z + N y confirma que da A. Si no cuadra, el error está en el Paso 2.</li>
+          </ol>
+
+          <div class="ejemplo">
+            <h3>Ejemplo resuelto: un átomo tiene A = 23, Z = 11 y 10 electrones. ¿Cuántos neutrones tiene, qué elemento es y qué carga lleva?</h3>
+            <div class="dato">
+              <p><strong>Paso 1 · Datos:</strong> <span class="mono">A = 23</span> [peso total del centro] · <span class="mono">Z = 11</span> [los que identifican] · <span class="mono">e⁻ = 10</span> [los que dan vueltas]. Falta N.</p>
+            </div>
+            <ol class="steps">
+              <li><strong>Paso 2.</strong> Despeja N: <span class="mono">N = A − Z = 23 − 11 = 12</span>. Tiene <strong>12 neutrones</strong>.</li>
+              <li><strong>Paso 3.</strong> Z = 11 en la mini-lista → <strong>Sodio (Na)</strong>.</li>
+              <li><strong>Paso 4.</strong> Carga: <span class="mono">carga = Z − e⁻ = 11 − 10 = +1</span>. Sobra un protón sin compensar → es un <strong>ion positivo (catión)</strong>, se escribe Na⁺.</li>
+              <li><strong>Paso 5.</strong> Verificación: <span class="mono">Z + N = 11 + 12 = 23 = A</span> ✓ Cuadra.</li>
+            </ol>
+            <div class="check"><p>Respuesta completa: Sodio, 12 neutrones, carga +1. Tres datos, tres pasos de resta o suma. Nada más entra en 1.1.</p></div>
+          </div>
+
+          <div class="auto">
+            <h3>Autocorrección: los dos ejercicios que ya resolviste en el chat</h3>
+            <p>Primero cúbrelos y hazlos a lápiz con los 5 pasos; luego destapa la respuesta y compara línea por línea.</p>
+            <div class="auto-grid">
+              <div class="auto-item">
+                <p><strong>Ejercicio 1:</strong> <span class="mono">A = 16, Z = 8, e⁻ = 10</span></p>
+                <p><span class="mono">N = A − Z = 16 − 8 = 8</span> neutrones · Z = 8 → Oxígeno (O)</p>
+                <p><span class="mono">carga = Z − e⁻ = 8 − 10 = −2</span></p>
+                <p class="ans">Respuesta: O²⁻, ion negativo (anión). Capas: 2 · 8.</p>
+              </div>
+              <div class="auto-item">
+                <p><strong>Ejercicio 2:</strong> <span class="mono">A = 40, Z = 20, e⁻ = 18</span></p>
+                <p><span class="mono">N = A − Z = 40 − 20 = 20</span> neutrones · Z = 20 → Calcio (Ca)</p>
+                <p><span class="mono">carga = Z − e⁻ = 20 − 18 = +2</span></p>
+                <p class="ans">Respuesta: Ca²⁺, ion positivo (catión). Capas: 2 · 8 · 8.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>Si algo no hace clic, el ancla cambia: pide recalibrar y el sandbox se reconstruye desde otro objeto (hidráulico o electrónico), no con la misma explicación repetida.</footer>
+    </div>
+
+    <script>
+      (function(){
+        "use strict";
+        var ELEMENTS = [
+          null,
+          {s:"H", n:"Hidrógeno", sn:[0,1]},
+          {s:"He", n:"Helio", sn:[1,2]},
+          {s:"Li", n:"Litio", sn:[3,4]},
+          {s:"Be", n:"Berilio", sn:[5,5]},
+          {s:"B", n:"Boro", sn:[5,6]},
+          {s:"C", n:"Carbono", sn:[6,7]},
+          {s:"N", n:"Nitrógeno", sn:[7,8]},
+          {s:"O", n:"Oxígeno", sn:[8,10]},
+          {s:"F", n:"Flúor", sn:[10,10]},
+          {s:"Ne", n:"Neón", sn:[10,12]},
+          {s:"Na", n:"Sodio", sn:[12,12]},
+          {s:"Mg", n:"Magnesio", sn:[12,14]},
+          {s:"Al", n:"Aluminio", sn:[14,14]},
+          {s:"Si", n:"Silicio", sn:[14,16]},
+          {s:"P", n:"Fósforo", sn:[16,16]},
+          {s:"S", n:"Azufre", sn:[16,20]},
+          {s:"Cl", n:"Cloro", sn:[18,20]},
+          {s:"Ar", n:"Argón", sn:[18,22]},
+          {s:"K", n:"Potasio", sn:[20,22]},
+          {s:"Ca", n:"Calcio", sn:[20,26]}
+        ];
+
+        var slP = document.getElementById("slP"),
+            slN = document.getElementById("slN"),
+            slE = document.getElementById("slE"),
+            valP = document.getElementById("valP"),
+            valN = document.getElementById("valN"),
+            valE = document.getElementById("valE"),
+            roSymbol = document.getElementById("roSymbol"),
+            roName = document.getElementById("roName"),
+            roZ = document.getElementById("roZ"),
+            roA = document.getElementById("roA"),
+            roCharge = document.getElementById("roCharge"),
+            roShells = document.getElementById("roShells"),
+            roValence = document.getElementById("roValence"),
+            roStable = document.getElementById("roStable"),
+            reglaText = document.getElementById("reglaText"),
+            retoText = document.getElementById("retoText"),
+            retoStatus = document.getElementById("retoStatus"),
+            btnReto = document.getElementById("btnReto"),
+            canvas = document.getElementById("atomCanvas"),
+            ctx = canvas.getContext("2d");
+
+        var state = { p:6, n:6, e:6 };
+        var lastMoved = null;
+
+        function shells(e){
+          var caps = [2,8,8,18], out = [], left = e;
+          for (var i=0;i<caps.length && left>0;i++){
+            var take = Math.min(caps[i], left);
+            out.push(take); left -= take;
+          }
+          return out;
+        }
+        function isStable(p, n){
+          var el = ELEMENTS[p]; if(!el) return false;
+          return n >= el.sn[0] && n <= el.sn[1];
+        }
+        function charge(){ return state.p - state.e; }
+        function fmtCharge(c){
+          if (c === 0) return "0 · neutro";
+          if (c > 0) return "+" + c + " · ion positivo (catión)";
+          return c + " · ion negativo (anión)";
+        }
+
+        var REGLAS = {
+          pUp:   "Al aumentar los protones del centro, ocurre que el átomo cambia de elemento, porque Z es su cédula de identidad.",
+          pDown: "Al disminuir los protones del centro, ocurre que el átomo se vuelve otro elemento, porque cambió Z, su identidad.",
+          nUp:   "Al aumentar los neutrones del centro, ocurre que sube el peso (A) sin cambiar el elemento, porque no dan identidad ni carga.",
+          nDown: "Al disminuir los neutrones del centro, ocurre que baja el peso (A) sin cambiar el elemento, porque Z quedó intacto.",
+          eUp:   "Al aumentar los electrones en órbita, ocurre que el átomo se carga negativo, porque cada uno trae una carga −.",
+          eDown: "Al disminuir los electrones en órbita, ocurre que el átomo se carga positivo, porque sobran protones sin compensar."
+        };
+
+        /* ---------- retos ---------- */
+        var RETOS = [
+          { text:"Arma un átomo de carbono neutro y con el centro estable.",
+            test:function(s){ return s.p===6 && charge()===0 && isStable(s.p,s.n); } },
+          { text:"Haz que el átomo falle: deja el centro inestable sin cambiar de elemento (sigue en carbono).",
+            test:function(s){ return s.p===6 && !isStable(s.p,s.n); } },
+          { text:"Carga el átomo a +2: que sobren exactamente dos protones sin compensar.",
+            test:function(){ return charge()===2; } },
+          { text:"Arma un ion negativo (anión) de oxígeno: elemento oxígeno y que sobren electrones.",
+            test:function(s){ return s.p===8 && charge()<0; } },
+          { text:"Reconstruye el átomo listo de sodio: neutro y con A = 23.",
+            test:function(s){ return s.p===11 && (s.p+s.n)===23 && charge()===0; } },
+          { text:"Arma el Na⁺ del profesor: sodio con carga +1 y con la capa de afuera ya vacía (solo quedan 2 capas con electrones).",
+            test:function(s){ return s.p===11 && charge()===1 && shells(s.e).length===2; } }
+        ];
+        var retoActivo = -1;
+        btnReto.addEventListener("click", function(){
+          var next;
+          do { next = Math.floor(Math.random()*RETOS.length); } while (next === retoActivo && RETOS.length > 1);
+          retoActivo = next;
+          retoText.textContent = RETOS[retoActivo].text;
+          btnReto.textContent = "Otro reto";
+          checkReto();
+        });
+        function checkReto(){
+          if (retoActivo < 0){
+            retoStatus.textContent = "Sin reto activo";
+            retoStatus.className = "reto-status wait";
+            return;
+          }
+          if (RETOS[retoActivo].test(state)){
+            retoStatus.textContent = "✓ Reto logrado. Pulsa «Otro reto» para seguir.";
+            retoStatus.className = "reto-status done";
+          } else {
+            retoStatus.textContent = "Todavía no… mueve los controles.";
+            retoStatus.className = "reto-status wait";
+          }
+        }
+
+        /* ---------- actualización de textos ---------- */
+        function update(movedKey, dir){
+          state.p = parseInt(slP.value,10);
+          state.n = parseInt(slN.value,10);
+          state.e = parseInt(slE.value,10);
+          valP.textContent = state.p;
+          valN.textContent = state.n;
+          valE.textContent = state.e;
+
+          var el = ELEMENTS[state.p];
+          roSymbol.textContent = el.s;
+          roName.textContent = el.n;
+          roZ.textContent = state.p;
+          roA.textContent = state.p + state.n;
+          roCharge.textContent = fmtCharge(charge());
+          var sh = shells(state.e);
+          roShells.textContent = state.e === 0 ? "sin electrones" : sh.join(" · ");
+          roValence.textContent = state.e === 0 ? "0 · sin capas" : sh[sh.length - 1] + (sh.length > 1 ? " · capa " + sh.length : " · capa 1");
+
+          var stable = isStable(state.p, state.n);
+          roStable.textContent = stable ? "Centro estable" : "Centro inestable";
+          roStable.className = "badge " + (stable ? "ok" : "warn");
+
+          if (movedKey){
+            var key = movedKey + (dir >= 0 ? "Up" : "Down");
+            if (REGLAS[key]) reglaText.textContent = REGLAS[key];
+          }
+          checkReto();
+        }
+
+        function bindSlider(sl, key){
+          var prev = parseInt(sl.value,10);
+          sl.addEventListener("input", function(){
+            var now = parseInt(sl.value,10);
+            var dir = now >= prev ? 1 : -1;
+            prev = now;
+            lastMoved = key;
+            update(key, dir);
+          });
+        }
+        bindSlider(slP, "p");
+        bindSlider(slN, "n");
+        bindSlider(slE, "e");
+
+        document.querySelectorAll("[data-preset]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var parts = btn.getAttribute("data-preset").split(",");
+            slP.value = parts[0]; slN.value = parts[1]; slE.value = parts[2];
+            update(null, 0);
+            if (charge() === 0){
+              reglaText.textContent = "Al cargar un átomo listo, ocurre que partes de un átomo neutro; mira sus capas y cuántas bolitas − quedaron en la de afuera.";
+            } else {
+              reglaText.textContent = "Al cargar Na⁺, ocurre que el sodio quedó con carga +1, porque perdió la única bolita − de su capa de afuera: le quedan 2 · 8.";
+            }
+          });
+        });
+
+        /* ---------- dibujo del átomo ---------- */
+        var W = 520, H = 520, CX = W/2, CY = H/2;
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var COL = {
+          orbit: dark ? "rgba(230,236,245,.22)" : "rgba(27,35,48,.20)",
+          proton: dark ? "#f0563f" : "#d93a2b",
+          protonInk: "#ffffff",
+          neutron: dark ? "#98a3b8" : "#7c879c",
+          neutronInk: dark ? "#12161d" : "#ffffff",
+          electron: dark ? "#2dd4bf" : "#0f766e"
+        };
+        // Posiciones deterministas dentro del núcleo (espiral dorada)
+        function nucleusPos(i, total, radius){
+          if (total <= 1) return [0,0];
+          var r = radius * Math.sqrt((i + 0.5) / total);
+          var a = i * 2.399963;
+          return [r * Math.cos(a), r * Math.sin(a)];
+        }
+        var startTime = null;
+        function draw(ts){
+          if (!startTime) startTime = ts;
+          var t = (ts - startTime) / 1000;
+          ctx.clearRect(0,0,W,H);
+
+          var sh = shells(state.e);
+          var shellR = [86, 138, 188, 232];
+          // órbitas
+          for (var i=0;i<sh.length;i++){
+            ctx.beginPath();
+            ctx.arc(CX, CY, shellR[i], 0, Math.PI*2);
+            ctx.strokeStyle = COL.orbit;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          }
+          // electrones
+          for (var s=0;s<sh.length;s++){
+            var count = sh[s], speed = 0.55 / (s+1), r = shellR[s];
+            for (var k=0;k<count;k++){
+              var ang = t * speed + (k * (Math.PI*2) / count) + s * 0.7;
+              var x = CX + r * Math.cos(ang), y = CY + r * Math.sin(ang);
+              ctx.beginPath();
+              ctx.arc(x, y, 9, 0, Math.PI*2);
+              ctx.fillStyle = COL.electron;
+              ctx.fill();
+              ctx.fillStyle = "#ffffff";
+              ctx.font = "700 11px system-ui, sans-serif";
+              ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              ctx.fillText("−", x, y + 0.5);
+            }
+          }
+          // núcleo
+          var total = state.p + state.n;
+          var nucR = Math.max(24, Math.min(58, 16 + total * 1.55));
+          var pr = Math.max(8.5, Math.min(15, nucR * 0.42));
+          var idx = 0, i2, pos;
+          // neutrones primero (fondo), protones encima
+          for (i2=0;i2<state.n;i2++){
+            pos = nucleusPos(idx, total, nucR - pr*0.55); idx++;
+            ctx.beginPath();
+            ctx.arc(CX + pos[0], CY + pos[1], pr, 0, Math.PI*2);
+            ctx.fillStyle = COL.neutron; ctx.fill();
+          }
+          for (i2=0;i2<state.p;i2++){
+            pos = nucleusPos(idx, total, nucR - pr*0.55); idx++;
+            ctx.beginPath();
+            ctx.arc(CX + pos[0], CY + pos[1], pr, 0, Math.PI*2);
+            ctx.fillStyle = COL.proton; ctx.fill();
+            ctx.fillStyle = COL.protonInk;
+            ctx.font = "700 " + Math.round(pr) + "px system-ui, sans-serif";
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText("+", CX + pos[0], CY + pos[1] + 0.5);
+          }
+          requestAnimationFrame(draw);
+        }
+
+        update(null, 0);
+        reglaText.textContent = "Al aumentar los protones del centro, ocurre que el átomo cambia de elemento, porque Z es su cédula de identidad.";
+        requestAnimationFrame(draw);
+      })();
+    </script>
+  </body>
+</html>

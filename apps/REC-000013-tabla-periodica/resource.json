@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000013",
+  "nombre": "Tabla periódica interactiva · FI UNAM",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "HER",
+  "descripcion": "Compara elementos, propiedades físicas, estructura cristalina, enlaces e isótopos.",
+  "destinos": [
+    "FI-MEC-2016-1570-1.4",
+    "FI-MEC-2016-1570-2.1",
+    "FI-MEC-2016-1570-2.3"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 1100,
+    "altoMinimo": 420
+  }
+}

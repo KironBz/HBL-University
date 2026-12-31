@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000012",
+  "nombre": "Fuerzas interatómicas",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "LAB",
+  "descripcion": "Estira cadenas de átomos y compara la respuesta del argón, el metal y el diamante.",
+  "destinos": [
+    "FI-MEC-2016-1570-2.1"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 790,
+    "altoMinimo": 420
+  }
+}

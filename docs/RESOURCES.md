@@ -52,8 +52,9 @@ El visor usa un iframe aislado, también al abrir otra pestaña. Para imágenes 
 | Códigos | Categorías en el mismo orden |
 | --- | --- |
 | TEO · APU · EJE · DIA | Teoría · Apuntes · Ejercicios · Diagramas |
+| SMC | Simulacros de examen |
 | SIM · CAL · FOR · GUI | Simuladores · Calculadoras · Formularios · Guías |
-| EXA · LAB · PRO · DOC | Exámenes · Laboratorios · Proyectos · Documentos |
+| EXA · LAB · PRO · DOC | Exámenes · Laboratorios didácticos · Proyectos · Documentos |
 | VID · NBK · HER · OTR | Videos · Notebooks · Herramientas · Otros |
 | PRM · BIB | Prompts · Bibliografía |
 

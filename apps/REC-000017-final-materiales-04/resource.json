@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000017",
+  "nombre": "Examen final · Práctico 04 · Latón",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "SMC",
+  "descripcion": "Densidad del latón, intersección de planos de Miller, Hall-Petch inversa y cálculo de vacancias.",
+  "destinos": [
+    "FI-MEC-2016-1570",
+    "FI-MEC-2016-1570-2.3",
+    "FI-MEC-2016-1570-2.4",
+    "FI-MEC-2016-1570-3.2",
+    "FI-MEC-2016-1570-7.2"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 790,
+    "altoMinimo": 420
+  }
+}

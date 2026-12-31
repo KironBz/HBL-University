@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000010",
+  "nombre": "Reacciones invariantes",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "SIM",
+  "descripcion": "Inspecciona regiones, líneas de unión y fases en seis diagramas de equilibrio.",
+  "destinos": [
+    "FI-MEC-2016-1570-5.1",
+    "FI-MEC-2016-1570-5.2"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 790,
+    "altoMinimo": 420
+  }
+}

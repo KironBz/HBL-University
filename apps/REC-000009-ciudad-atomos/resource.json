@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000009",
+  "nombre": "Tabla periódica · La ciudad de los átomos",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "LAB",
+  "descripcion": "Explora la ubicación de los elementos y las tendencias periódicas.",
+  "destinos": [
+    "FI-MEC-2016-1570-1.4"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 790,
+    "altoMinimo": 420
+  }
+}

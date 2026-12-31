@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000006",
+  "nombre": "Estructura del átomo",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "LAB",
+  "descripcion": "Protones, neutrones, electrones e iones. Experimenta con el número atómico y el número de masa.",
+  "destinos": [
+    "FI-MEC-2016-1570-1.1"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 790,
+    "altoMinimo": 420
+  }
+}

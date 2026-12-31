@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Átomo 1.2 - Modelo atómico</title>
+    <style>
+      :root {
+        --bg: #f4f1ea;
+        --panel: #fffdf8;
+        --panel-2: #ece7db;
+        --ink: #1e2430;
+        --ink-soft: #4a5261;
+        --line: #d8d2c2;
+        --acc: #b45309;
+        --acc-ink: #92400e;
+        --acc-soft: #fdf0dd;
+        --teal: #0f766e;
+        --blue: #2563eb;
+        --photon: #d97706;
+        --ok: #15803d;
+        --ok-soft: #e3f4e5;
+        --shadow: 0 1px 2px rgba(30, 36, 48, .06), 0 8px 24px rgba(30, 36, 48, .06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12161c;
+          --panel: #1b212b;
+          --panel-2: #232b37;
+          --ink: #ece9e0;
+          --ink-soft: #a9b2c0;
+          --line: #333e4e;
+          --acc: #f2a33c;
+          --acc-ink: #f6c177;
+          --acc-soft: #2e2417;
+          --teal: #2dd4bf;
+          --blue: #7aa5ff;
+          --photon: #fbbf24;
+          --ok: #4ade80;
+          --ok-soft: #17301f;
+          --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.45;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+      h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; margin: 0; }
+      h1 { font-size: 1.9rem; letter-spacing: -.01em; }
+      h2 { font-size: 1.35rem; margin-bottom: 10px; }
+      h2 .num {
+        display: inline-block;
+        font-family: system-ui, sans-serif;
+        font-size: .8rem;
+        font-weight: 700;
+        color: var(--acc-ink);
+        background: var(--acc-soft);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 2px 10px;
+        vertical-align: 3px;
+        margin-right: 8px;
+      }
+      p { margin: 0 0 8px; }
+      section { margin-top: 30px; }
+      .lede { color: var(--ink-soft); font-size: 1.02rem; margin-top: 6px; max-width: 34rem; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 16px;
+      }
+      /* ---------- Aduana ---------- */
+      .aduana { display: grid; gap: 10px; }
+      .aduana .row { display: grid; grid-template-columns: 128px 1fr; gap: 10px; align-items: start; }
+      .aduana .tag {
+        font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+        color: var(--acc-ink); background: var(--acc-soft);
+        border-radius: 8px; padding: 5px 8px; text-align: center;
+      }
+      .aduana p { margin: 2px 0 0; font-size: .95rem; }
+      @media (max-width: 560px) {
+        .aduana .row { grid-template-columns: 1fr; gap: 4px; }
+        .aduana .tag { text-align: left; width: fit-content; }
+      }
+      /* ---------- Caja negra ---------- */
+      .flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      .flow .box {
+        flex: 1 1 150px;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .flow .box b { display: block; font-size: .78rem; color: var(--acc-ink); margin-bottom: 2px; }
+      .flow .box span { font-size: .95rem; }
+      .flow .arrow { align-self: center; font-size: 1.2rem; color: var(--ink-soft); }
+      /* ---------- Sandbox ---------- */
+      .canvas-wrap { position: relative; }
+      canvas {
+        display: block; width: 100%; height: auto;
+        border-radius: 10px;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        touch-action: pan-y;
+      }
+      .readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+      @media (max-width: 640px) { .readouts { grid-template-columns: 1fr; } }
+      .readout {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: .92rem;
+      }
+      .readout b { display: block; font-size: .78rem; color: var(--acc-ink); margin-bottom: 3px; }
+      .counts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-variant-numeric: tabular-nums; }
+      .counts span { white-space: nowrap; }
+      .luz-si { color: var(--photon); font-weight: 700; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+      .chip {
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        font: inherit; font-weight: 600; font-size: .95rem;
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--acc);
+        border-color: var(--acc);
+        color: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        .chip[aria-pressed="true"] { color: #1a1206; }
+      }
+      .controls { display: grid; gap: 16px; margin-top: 12px; }
+      .control label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 600; font-size: .98rem; margin-bottom: 6px; }
+      .control label .val {
+        font-variant-numeric: tabular-nums;
+        color: var(--acc-ink);
+        background: var(--acc-soft);
+        border-radius: 8px;
+        padding: 2px 10px;
+        font-size: .88rem;
+        white-space: nowrap;
+      }
+      input[type="range"] {
+        width: 100%;
+        min-height: 36px;
+        accent-color: var(--acc);
+        cursor: pointer;
+        margin: 0;
+      }
+      .ticks { display: flex; justify-content: space-between; font-size: .78rem; color: var(--ink-soft); margin-top: -2px; }
+      .regla {
+        margin-top: 16px;
+        border: 1.5px dashed var(--acc);
+        border-radius: 10px;
+        background: var(--acc-soft);
+        padding: 10px 14px;
+        font-size: .98rem;
+      }
+      .regla b { color: var(--acc-ink); }
+      .reto-zone { margin-top: 16px; display: grid; gap: 10px; }
+      .btn {
+        min-height: 44px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: 1.5px solid var(--acc);
+        background: var(--acc);
+        color: #fff;
+        font: inherit; font-weight: 700; font-size: 1rem;
+        cursor: pointer;
+        width: fit-content;
+      }
+      @media (prefers-color-scheme: dark) { .btn { color: #1a1206; } }
+      .btn.ghost { background: transparent; color: var(--acc-ink); }
+      .reto-panel {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: var(--panel);
+        display: none;
+      }
+      .reto-panel.visible { display: block; }
+      .reto-panel .reto-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .reto-panel .reto-title { font-weight: 700; }
+      .reto-panel .reto-prog { font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      .reto-panel .reto-text { margin-top: 4px; font-size: 1rem; }
+      .reto-panel .reto-estado { margin-top: 8px; font-size: .93rem; color: var(--ink-soft); }
+      .reto-panel .reto-estado.ok { color: var(--ok); font-weight: 700; }
+      .reto-panel.done { background: var(--ok-soft); border-color: var(--ok); }
+      /* ---------- Receta ---------- */
+      ol.pasos { margin: 0; padding-left: 1.4rem; display: grid; gap: 9px; }
+      ol.pasos li { font-size: .97rem; }
+      ol.pasos li::marker { font-weight: 700; color: var(--acc-ink); }
+      .ejemplo {
+        margin-top: 14px;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: .96rem;
+      }
+      .ejemplo b.tit { display: block; margin-bottom: 6px; }
+      .ejemplo .formula {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin: 8px 0;
+        white-space: normal;
+        overflow-wrap: break-word;
+        font-size: .93rem;
+      }
+      .ejemplo p { margin-bottom: 6px; }
+      .ejemplo p:last-child { margin-bottom: 0; }
+      footer { margin-top: 34px; color: var(--ink-soft); font-size: .85rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>1.2 · Modelo atómico</h1>
+        <p class="lede">Una caja cerrada. No la abres: disparas canicas y, por cómo rebotan, adivinas qué hay dentro.</p>
+      </header>
+
+      <!-- ============ 0. ADUANA ============ -->
+      <section aria-labelledby="h-aduana">
+        <h2 id="h-aduana"><span class="num">0</span>Aduana del temario y limpieza de ruido viejo</h2>
+        <div class="card aduana">
+          <div class="row">
+            <span class="tag">Ubicación exacta</span>
+            <p>Ingeniería de Materiales, Tema 1, subtema <strong>1.2 Modelo atómico</strong>. Programa oficial UNAM, material IM_03.</p>
+          </div>
+          <div class="row">
+            <span class="tag">A la basura</span>
+            <p>Memorizar nombres y fechas de los modelos. Un nombre no te dice dónde viven las bolitas; el patrón de rebote sí.</p>
+          </div>
+          <div class="row">
+            <span class="tag">Congelado</span>
+            <p>Esto es de otro tema (lo congelamos para después): 1.3 Configuración electrónica y los [números que dicen dónde vive cada electrón] (números cuánticos n, l, m<sub>l</sub>, m<sub>s</sub>); 1.4 Tabla periódica, enlaces y curvas de fuerza y energía.</p>
+          </div>
+          <div class="row">
+            <span class="tag">Dónde encaja</span>
+            <p>El 1.1 ya cerrado es la base: contar [bolitas + del centro] (protones), [bolitas sin carga del centro] (neutrones) y [bolitas − que giran] (electrones), con Z, A y carga, y el sodio Na y Na<sup>+</sup>. Ahora cada modelo es una forma distinta de adivinar dónde viven esas bolitas sin abrir la caja.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 1. OBJETO REAL Y CAJA NEGRA ============ -->
+      <section aria-labelledby="h-objeto">
+        <h2 id="h-objeto"><span class="num">1</span>El objeto real y la caja negra</h2>
+        <div class="card">
+          <p><strong>Objeto:</strong> una caja cerrada con algo adentro. No la abres: disparas canicas y por cómo rebotan adivinas qué hay dentro.</p>
+          <div class="flow" role="img" aria-label="Entrada: canicas disparadas. Palanca: cambiar el modelo de la caja. Salida: patrón de rebote, dónde viven las bolitas y si hay luz.">
+            <div class="box"><b>ENTRADA</b><span>Canicas disparadas contra la caja [las bolitas + que vuelan] (Partículas alfa)</span></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="box"><b>PALANCA</b><span>Cambiar el modelo de la caja: qué hay dentro y cómo está acomodado</span></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="box"><b>SALIDA</b><span>El patrón de rebote, dónde viven las bolitas y si sale luz</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. SANDBOX ============ -->
+      <section aria-labelledby="h-sandbox">
+        <h2 id="h-sandbox"><span class="num">2</span>Sandbox interactivo: dispara y adivina</h2>
+        <div class="card">
+          <div class="canvas-wrap">
+            <canvas id="lienzo" width="720" height="400" aria-label="Simulación: canicas disparadas contra la caja cerrada según el modelo elegido"></canvas>
+          </div>
+
+          <div class="readouts">
+            <div class="readout">
+              <b>¿DÓNDE VIVEN LAS BOLITAS?</b>
+              <span id="ro-viven">—</span>
+            </div>
+            <div class="readout">
+              <b>¿QUÉ HACEN LAS CANICAS?</b>
+              <div class="counts">
+                <span>Disparadas: <strong id="c-total">0</strong></span>
+                <span>Pasan derecho: <strong id="c-derecho">0</strong></span>
+                <span>Desvío poquito: <strong id="c-desvio">0</strong></span>
+                <span>Rebotan atrás: <strong id="c-atras">0</strong></span>
+              </div>
+              <span id="ro-pat"></span>
+            </div>
+            <div class="readout">
+              <b>¿HAY LUZ?</b>
+              <span id="ro-luz">Todavía no. La luz solo sale en Bohr, cuando una bolita − baja de pista.</span>
+            </div>
+          </div>
+
+          <div class="chips" role="group" aria-label="Modelos atómicos">
+            <button type="button" class="chip" data-model="0" aria-pressed="false">Dalton · bola maciza</button>
+            <button type="button" class="chip" data-model="1" aria-pressed="false">Thomson · panqué con pasas</button>
+            <button type="button" class="chip" data-model="2" aria-pressed="true">Rutherford · núcleo chiquito</button>
+            <button type="button" class="chip" data-model="3" aria-pressed="false">Bohr · pistas fijas</button>
+          </div>
+
+          <div class="controls">
+            <div class="control">
+              <label for="s-modelo">Cambiar el modelo de la caja (Modelo atómico)
+                <span class="val" id="v-modelo">Rutherford</span></label>
+              <input type="range" id="s-modelo" min="0" max="3" step="1" value="2" />
+              <div class="ticks"><span>Dalton</span><span>Thomson</span><span>Rutherford</span><span>Bohr</span></div>
+            </div>
+            <div class="control">
+              <label for="s-ritmo">Disparar canicas a la caja (Partículas alfa)
+                <span class="val" id="v-ritmo">4 por segundo</span></label>
+              <input type="range" id="s-ritmo" min="0" max="10" step="1" value="4" />
+              <div class="ticks"><span>Pausa</span><span>Lento</span><span>Rápido</span></div>
+            </div>
+            <div class="control">
+              <label for="s-nivel">Subir o bajar la canica de pista (Nivel de energía n)
+                <span class="val" id="v-nivel">n = 1</span></label>
+              <input type="range" id="s-nivel" min="1" max="4" step="1" value="1" />
+              <div class="ticks"><span>n = 1</span><span>n = 2</span><span>n = 3</span><span>n = 4</span></div>
+            </div>
+          </div>
+
+          <div class="regla" aria-live="polite">
+            <b>Regla de dedo:</b> <span id="regla-texto">Al aumentar las canicas disparadas, ocurre que ves el patrón de rebote más rápido porque más canicas prueban la caja por segundo.</span>
+          </div>
+
+          <div class="reto-zone">
+            <button type="button" class="btn" id="btn-reto">Reto rápido</button>
+            <div class="reto-panel" id="reto-panel" aria-live="polite">
+              <div class="reto-head">
+                <span class="reto-title" id="reto-titulo">Reto 1 de 6</span>
+                <span class="reto-prog" id="reto-prog">Logrados: 0 / 6</span>
+              </div>
+              <p class="reto-text" id="reto-texto"></p>
+              <p class="reto-estado" id="reto-estado">El reto se verifica solo: hazlo en el sandbox y observa.</p>
+              <button type="button" class="btn ghost" id="btn-siguiente" hidden>Siguiente reto →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. RECETA DE LÁPIZ ============ -->
+      <section aria-labelledby="h-receta">
+        <h2 id="h-receta"><span class="num">3</span>La receta de lápiz (algoritmo para examen)</h2>
+        <div class="card">
+          <p>Ejercicio típico: te dan el patrón de rebote de las canicas. Identifica el modelo y di dónde viven las bolitas y por qué.</p>
+          <ol class="pasos">
+            <li><strong>Paso 1:</strong> Clasifica el patrón. Cuenta: ¿cuántas pasan derecho, cuántas se desvían poquito, cuántas rebotan atrás?</li>
+            <li><strong>Paso 2:</strong> ¿Rebotan atrás <em>todas</em> las que pegan? → Bola maciza sin huecos: <strong>Dalton</strong>. Todas las bolitas viven apretadas en una sola bola.</li>
+            <li><strong>Paso 3:</strong> ¿Pasan todas con desvío poquito y <em>ninguna</em> rebota atrás? → La carga + está repartida como panqué: <strong>Thomson</strong>. Las bolitas − están incrustadas como pasas.</li>
+            <li><strong>Paso 4:</strong> ¿Casi todas pasan derecho y 1 de cada muchas rebota atrás? → Casi todo es vacío con algo chiquito y duro al centro: <strong>Rutherford</strong>. Las bolitas + y sin carga viven apretadas en el [centro diminuto y pesado] (núcleo); las − giran lejos.</li>
+            <li><strong>Paso 5:</strong> ¿Además las bolitas − solo viven en pistas fijas y sueltan luz al bajar de pista? → <strong>Bohr</strong>. Mismo núcleo que Rutherford, pero con pistas permitidas n = 1, 2, 3, 4.</li>
+            <li><strong>Paso 6:</strong> Escribe la respuesta en dos partes: el modelo + dónde viven las bolitas, y el porqué: el patrón de rebote que lo delata.</li>
+          </ol>
+
+          <div class="ejemplo">
+            <b class="tit">Ejemplo numérico resuelto: la luz que suelta Bohr</b>
+            <p>En Bohr, una bolita − baja de la pista n = 2 a la pista n = 1. ¿Cuánta luz suelta? Piensa en pistas de un estadio: la pista de arriba está más lejos del centro y la canica trae energía de sobra; al caer a la pista baja, ese sobrante no desaparece: sale como luz.</p>
+            <p>[La energía que trae la canica según su pista] (Energía del nivel) se calcula así: E<sub>n</sub> = −13.6 / n², en [paquetes de energía chiquitos] (electronvoltios, eV). El signo menos dice que la canica está amarrada al centro: entre más arriba la pista, menos amarrada está.</p>
+            <div class="formula">Pista 2: E₂ = −13.6 / 2² = −13.6 / 4 = −3.40 eV</div>
+            <div class="formula">Pista 1: E₁ = −13.6 / 1² = −13.6 / 1 = −13.60 eV</div>
+            <p>La luz soltada es lo que traía arriba menos lo que trae abajo, sin saltar el despeje:</p>
+            <div class="formula">Luz = E₂ − E₁ = (−3.40) − (−13.60) = −3.40 + 13.60 = 10.20 eV</div>
+            <p><strong>Respuesta:</strong> suelta un [paquete de luz] (fotón) de <strong>10.2 eV</strong>. En el sandbox: pon Bohr, sube la canica a la pista 2 y bájala a la 1; el lector de luz marca esos 10.2 eV.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>Ingeniería de Materiales · Tema 1 · Subtema 1.2 — El 1.3 (configuración electrónica) queda congelado hasta cerrar este.</footer>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ================= Estado ================= */
+        var MODELOS = ['dalton', 'thomson', 'rutherford', 'bohr'];
+        var NOMBRES = ['Dalton', 'Thomson', 'Rutherford', 'Bohr'];
+        var modelo = 2;            // Rutherford por defecto
+        var ritmo = 4;             // canicas por segundo
+        var nivel = 1;             // pista n actual
+        var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducido) { ritmo = 2; }
+
+        var stats = null;
+        function resetStats() {
+          stats = { total: 0, derecho: 0, desvio: 0, atras: 0,
+                    nucleoVisto: false, ultimoFoton: null };
+        }
+        resetStats();
+
+        /* ================= DOM ================= */
+        var canvas = document.getElementById('lienzo');
+        var ctx = canvas.getContext('2d');
+        var sModelo = document.getElementById('s-modelo');
+        var sRitmo = document.getElementById('s-ritmo');
+        var sNivel = document.getElementById('s-nivel');
+        var vModelo = document.getElementById('v-modelo');
+        var vRitmo = document.getElementById('v-ritmo');
+        var vNivel = document.getElementById('v-nivel');
+        var roViven = document.getElementById('ro-viven');
+        var roPat = document.getElementById('ro-pat');
+        var roLuz = document.getElementById('ro-luz');
+        var cTotal = document.getElementById('c-total');
+        var cDerecho = document.getElementById('c-derecho');
+        var cDesvio = document.getElementById('c-desvio');
+        var cAtras = document.getElementById('c-atras');
+        var reglaTexto = document.getElementById('regla-texto');
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+
+        sRitmo.value = ritmo;
+        vRitmo.textContent = ritmo + ' por segundo';
+
+        /* ================= Textos por modelo ================= */
+        var VIVEN = {
+          dalton: 'Todo junto y macizo: las bolitas +, sin carga y − viven apretadas en una sola bola. No hay huecos ni centro separado.',
+          thomson: 'La carga + está repartida como panqué en toda la bola; las bolitas − (electrones) están incrustadas dentro, como pasas.',
+          rutherford: 'Casi todo vacío: las bolitas + y sin carga viven apretadas en un centro diminuto (núcleo); las bolitas − giran lejos, en el vacío.',
+          bohr: 'Como Rutherford, pero las bolitas − solo pueden vivir en pistas fijas alrededor del núcleo: n = 1, 2, 3, 4. Entre pistas no hay nada.'
+        };
+        var REGLA_MODELO = {
+          dalton: 'Al cambiar la caja a bola maciza, ocurre que toda canica que pega rebota atrás porque no hay ningún hueco por donde pasar.',
+          thomson: 'Al cambiar la caja a panqué con pasas, ocurre que las canicas solo se desvían poquito porque la carga + está repartida y empuja suave.',
+          rutherford: 'Al cambiar la caja a núcleo chiquito, ocurre que casi todas las canicas pasan derecho porque casi todo el interior es vacío.',
+          bohr: 'Al cambiar la caja a pistas fijas, ocurre que la bolita − solo puede vivir en ciertas pistas porque entre pista y pista no hay lugar permitido.'
+        };
+
+        function setRegla(txt) { reglaTexto.textContent = txt; }
+
+        /* ================= Canvas: geometría ================= */
+        var W = 720, H = 400;
+        var CX = 478, CY = 200, R = 104;         // centro y radio de la caja (átomo)
+        var PISTAS = [28, 52, 76, 100];          // radios de n = 1..4 en Bohr
+        var SPEED = 305;                          // px/s de cada canica alfa
+
+        function resize() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var wCss = canvas.clientWidth || W;
+          canvas.width = Math.round(wCss * dpr);
+          canvas.height = Math.round(wCss * (H / W) * dpr);
+          ctx.setTransform(canvas.width / W, 0, 0, canvas.width / W, 0, 0);
+        }
+        window.addEventListener('resize', resize);
+
+        function cssVar(name) {
+          return getComputedStyle(document.body).getPropertyValue(name).trim();
+        }
+
+        /* ================= Partículas alfa ================= */
+        var particulas = [];
+        var spawnAcc = 0;
+        var spawnCount = 0;
+
+        function spawn() {
+          var b;
+          var m = MODELOS[modelo];
+          if (m === 'dalton') {
+            b = (Math.random() * 2 - 1) * R * 0.55;         // todas pegan en la bola
+          } else {
+            b = (Math.random() * 2 - 1) * R;
+            spawnCount++;
+            if (spawnCount % 7 === 3) b = (Math.random() * 2 - 1) * 5; // una bien apuntada al centro
+          }
+          particulas.push({
+            x: 36, y: CY + b, vx: SPEED, vy: 0,
+            trail: [], minR: 1e9, viva: true
+          });
+          if (particulas.length > 70) particulas.shift();
+        }
+
+        function clasificar(p) {
+          var ang = Math.abs(Math.atan2(p.vy, p.vx)) * 180 / Math.PI;
+          if (p.vx < 0) return 'atras';
+          if (ang <= 2.5) return 'derecho';
+          return 'desvio';
+        }
+
+        function pasoParticula(p, dt) {
+          var m = MODELOS[modelo];
+          var sub = 4, h = dt / sub, i;
+          for (i = 0; i < sub; i++) {
+            var dx = p.x - CX, dy = p.y - CY;
+            var r2 = dx * dx + dy * dy;
+            var r = Math.sqrt(r2) || 0.001;
+            if (r < p.minR) p.minR = r;
+
+            if (m === 'dalton') {
+              if (r < R && (p.vx * dx + p.vy * dy) < 0) {
+                var nx = dx / r, ny = dy / r;
+                var dot = p.vx * nx + p.vy * ny;
+                p.vx -= 2 * dot * nx;
+                p.vy -= 2 * dot * ny;
+                p.x = CX + nx * (R + 0.6);
+                p.y = CY + ny * (R + 0.6);
+              }
+            } else if (m === 'thomson') {
+              if (r < R) {                       // empuje suave, repartido como panqué
+                p.vx += 1.0 * dx * h;
+                p.vy += 1.0 * dy * h;
+              }
+            } else {                             // rutherford y bohr: núcleo puntual
+              if (r < 190) {
+                var K = 4.5e5;
+                var corte = Math.max(0, 1 - r / 95);   // la nube de − cancela el empuje lejos del centro
+                var a = K * corte / Math.max(r2, 36);
+                p.vx += a * (dx / r) * h;
+                p.vy += a * (dy / r) * h;
+              }
+            }
+            p.x += p.vx * h;
+            p.y += p.vy * h;
+          }
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > 14) p.trail.shift();
+
+          if (p.minR < 16 && !stats.nucleoVisto && (m === 'rutherford' || m === 'bohr')) {
+            stats.nucleoVisto = true;
+          }
+          if (p.x > W + 24 || p.x < -24 || p.y < -24 || p.y > H + 24) {
+            p.viva = false;
+            var c = clasificar(p);
+            stats.total++;
+            stats[c]++;
+            actualizarLecturas();
+            verificarReto();
+          }
+        }
+
+        /* ================= Fotones (luz de Bohr) ================= */
+        var fotones = [];       // animación
+        var destello = 0;       // 0..1 brillo al soltar luz
+        var dropStart = null, lastDropTime = 0;
+
+        function energiaSalto(desde, hasta) {
+          return 13.6 * (1 / (hasta * hasta) - 1 / (desde * desde));
+        }
+        function fmtE(x) {
+          return (Math.round(x * 100) / 100).toString().replace('.', ',');
+        }
+
+        function soltarLuz(desde, hasta) {
+          var e = energiaSalto(desde, hasta);
+          fotones.push({ t: 0, x: CX + PISTAS[hasta - 1], y: CY - 10, e: e });
+          destello = 1;
+          stats.ultimoFoton = { desde: desde, hasta: hasta, e: e };
+          roLuz.innerHTML = '<span class="luz-si">¡Sí, hay luz!</span> Soltó un [paquete de luz] (fotón) de <strong>' +
+            fmtE(e) + ' eV</strong>: la bolita − bajó de la pista ' + desde + ' a la ' + hasta + '.';
+        }
+
+        /* ================= Dibujo ================= */
+        var angElectron = 0;
+        var angsRuth = [0.5, 2.4, 4.4];
+        var pasas = [];
+        (function () {
+          var i, a, rr;
+          for (i = 0; i < 9; i++) {
+            a = Math.random() * Math.PI * 2;
+            rr = Math.sqrt(Math.random()) * (R - 16);
+            pasas.push({ x: CX + Math.cos(a) * rr, y: CY + Math.sin(a) * rr });
+          }
+        })();
+
+        function dibujar(dt) {
+          var m = MODELOS[modelo];
+          var cInk = cssVar('--ink'), cSoft = cssVar('--ink-soft'),
+              cAcc = cssVar('--acc'), cTeal = cssVar('--teal'),
+              cBlue = cssVar('--blue'), cPhoton = cssVar('--photon'),
+              cPanel = cssVar('--panel');
+          ctx.clearRect(0, 0, W, H);
+
+          /* disparador */
+          ctx.fillStyle = cSoft;
+          ctx.fillRect(8, CY - 13, 26, 26);
+          ctx.fillStyle = cPanel;
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('dispara', 21, CY + 30);
+
+          /* la caja cerrada */
+          ctx.save();
+          ctx.strokeStyle = cSoft;
+          ctx.setLineDash([6, 5]);
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(CX - R - 16, CY - R - 16, (R + 16) * 2, (R + 16) * 2);
+          ctx.restore();
+          ctx.fillStyle = cSoft;
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('la caja cerrada', CX - R - 16, CY - R - 24);
+
+          if (m === 'dalton') {
+            ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2);
+            ctx.fillStyle = cAcc; ctx.globalAlpha = 0.32; ctx.fill(); ctx.globalAlpha = 1;
+            ctx.lineWidth = 2.5; ctx.strokeStyle = cAcc; ctx.stroke();
+            ctx.fillStyle = cInk; ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('bola maciza', CX, CY - 4);
+            ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = cSoft;
+            ctx.fillText('todo apretado, sin huecos', CX, CY + 14);
+          } else if (m === 'thomson') {
+            ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2);
+            ctx.fillStyle = cAcc; ctx.globalAlpha = 0.16; ctx.fill(); ctx.globalAlpha = 1;
+            ctx.lineWidth = 2; ctx.strokeStyle = cAcc; ctx.stroke();
+            ctx.fillStyle = cSoft; ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('carga + repartida', CX, CY - R + 16);
+            pasas.forEach(function (p) {
+              ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+              ctx.fillStyle = cBlue; ctx.fill();
+              ctx.fillStyle = cPanel; ctx.font = '700 9px system-ui, sans-serif';
+              ctx.fillText('−', p.x, p.y + 3);
+            });
+          } else {
+            /* rutherford y bohr: borde tenue del átomo */
+            ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2);
+            ctx.strokeStyle = cSoft; ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+
+            if (m === 'bohr') {
+              PISTAS.forEach(function (rr, idx) {
+                ctx.beginPath(); ctx.arc(CX, CY, rr, 0, Math.PI * 2);
+                ctx.strokeStyle = (idx === nivel - 1) ? cBlue : cSoft;
+                ctx.globalAlpha = (idx === nivel - 1) ? 0.95 : 0.35;
+                ctx.lineWidth = (idx === nivel - 1) ? 2 : 1;
+                ctx.stroke(); ctx.globalAlpha = 1;
+                ctx.fillStyle = cSoft; ctx.font = '10px system-ui, sans-serif'; ctx.textAlign = 'left';
+                ctx.fillText('n=' + (idx + 1), CX + rr * 0.72 + 2, CY - rr * 0.72);
+              });
+              /* la canica (electrón) en su pista */
+              angElectron += dt * (reducido ? 0.5 : 1.1);
+              var ex = CX + Math.cos(angElectron) * PISTAS[nivel - 1];
+              var ey = CY + Math.sin(angElectron) * PISTAS[nivel - 1];
+              ctx.beginPath(); ctx.arc(ex, ey, 8, 0, Math.PI * 2);
+              ctx.fillStyle = cBlue; ctx.fill();
+              ctx.fillStyle = cPanel; ctx.font = '700 11px system-ui, sans-serif'; ctx.textAlign = 'center';
+              ctx.fillText('−', ex, ey + 4);
+              if (destello > 0) {
+                ctx.beginPath(); ctx.arc(CX, CY, R + 10, 0, Math.PI * 2);
+                ctx.strokeStyle = cPhoton; ctx.globalAlpha = destello * 0.8; ctx.lineWidth = 3;
+                ctx.stroke(); ctx.globalAlpha = 1;
+              }
+            } else {
+              angsRuth = angsRuth.map(function (a, i) { return a + dt * (0.5 + i * 0.22); });
+              angsRuth.forEach(function (a, i) {
+                var rr = 42 + i * 26;
+                var ex2 = CX + Math.cos(a) * rr, ey2 = CY + Math.sin(a) * rr;
+                ctx.beginPath(); ctx.arc(ex2, ey2, 5.5, 0, Math.PI * 2);
+                ctx.fillStyle = cBlue; ctx.fill();
+              });
+            }
+            /* núcleo diminuto */
+            ctx.beginPath(); ctx.arc(CX, CY, 7, 0, Math.PI * 2);
+            ctx.fillStyle = cTeal; ctx.fill();
+            ctx.lineWidth = 1.5; ctx.strokeStyle = cInk; ctx.globalAlpha = 0.4; ctx.stroke(); ctx.globalAlpha = 1;
+            ctx.fillStyle = cSoft; ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('núcleo', CX, CY + 24);
+          }
+
+          /* fotones en vuelo */
+          fotones.forEach(function (f) {
+            var fx = f.x + f.t * 190, fy = f.y - f.t * 46;
+            ctx.beginPath();
+            for (var s = 0; s <= 26; s += 2) {
+              var wx = fx + s, wy = fy + Math.sin(s * 0.55) * 4;
+              if (s === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+            }
+            ctx.strokeStyle = cPhoton; ctx.lineWidth = 2.5;
+            ctx.globalAlpha = Math.max(0, 1 - f.t);
+            ctx.stroke(); ctx.globalAlpha = 1;
+            ctx.fillStyle = cPhoton; ctx.font = '700 12px system-ui, sans-serif'; ctx.textAlign = 'left';
+            ctx.globalAlpha = Math.max(0, 1 - f.t);
+            ctx.fillText('luz ' + fmtE(f.e) + ' eV', fx, fy - 12);
+            ctx.globalAlpha = 1;
+          });
+
+          /* canicas alfa */
+          particulas.forEach(function (p) {
+            if (p.trail.length > 1) {
+              ctx.beginPath();
+              ctx.moveTo(p.trail[0].x, p.trail[0].y);
+              p.trail.forEach(function (t) { ctx.lineTo(t.x, t.y); });
+              ctx.strokeStyle = cAcc; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.5; ctx.stroke();
+              ctx.globalAlpha = 1;
+            }
+            ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = cAcc; ctx.fill();
+          });
+        }
+
+        /* ================= Bucle principal ================= */
+        var ultimoT = null;
+        function bucle(t) {
+          if (ultimoT === null) ultimoT = t;
+          var dt = Math.min((t - ultimoT) / 1000, 0.033);
+          ultimoT = t;
+
+          spawnAcc += dt * ritmo;
+          while (spawnAcc >= 1) { spawn(); spawnAcc -= 1; }
+
+          particulas.forEach(function (p) { pasoParticula(p, dt); });
+          particulas = particulas.filter(function (p) { return p.viva; });
+
+          fotones.forEach(function (f) { f.t += dt / 1.3; });
+          fotones = fotones.filter(function (f) { return f.t < 1; });
+          if (destello > 0) destello = Math.max(0, destello - dt * 1.4);
+
+          dibujar(dt);
+          requestAnimationFrame(bucle);
+        }
+
+        /* ================= Lecturas en vivo ================= */
+        function actualizarLecturas() {
+          cTotal.textContent = stats.total;
+          cDerecho.textContent = stats.derecho;
+          cDesvio.textContent = stats.desvio;
+          cAtras.textContent = stats.atras;
+          if (stats.total === 0) { roPat.textContent = ''; return; }
+          var m = MODELOS[modelo], txt = '';
+          if (m === 'dalton') txt = 'Patrón: todo lo que pega, rebota. No hay por dónde pasar.';
+          else if (m === 'thomson') txt = 'Patrón: desvíos chiquitos y ningún rebote atrás. El empuje es suave y repartido.';
+          else if (stats.atras > 0) txt = 'Patrón: casi todas pasan… pero alguna rebotó atrás. Hay algo chiquito y duro al centro.';
+          else txt = 'Patrón: casi todas pasan derecho, como si no hubiera nada. Sigue disparando: la que pegue al centro rebota.';
+          roPat.textContent = txt;
+        }
+
+        /* ================= Controles ================= */
+        function setModelo(nuevo, desdeSlider) {
+          if (nuevo === modelo && !desdeSlider) { /* chips: mismo modelo, solo refresca */ }
+          modelo = nuevo;
+          sModelo.value = nuevo;
+          vModelo.textContent = NOMBRES[nuevo];
+          chips.forEach(function (ch) {
+            ch.setAttribute('aria-pressed', String(parseInt(ch.getAttribute('data-model'), 10) === nuevo));
+          });
+          roViven.textContent = VIVEN[MODELOS[nuevo]];
+          resetStats();
+          particulas = [];
+          actualizarLecturas();
+          setRegla(REGLA_MODELO[MODELOS[nuevo]]);
+          if (MODELOS[nuevo] !== 'bohr') {
+            roLuz.textContent = 'En este modelo no hay pistas: la luz solo sale en Bohr, cuando una bolita − baja de pista.';
+          } else if (!stats.ultimoFoton) {
+            roLuz.textContent = 'Todavía no. Sube la canica de pista y luego bájala: al bajar, suelta luz.';
+          }
+          verificarReto();
+        }
+
+        sModelo.addEventListener('input', function () {
+          setModelo(parseInt(sModelo.value, 10), true);
+        });
+        chips.forEach(function (ch) {
+          ch.addEventListener('click', function () {
+            setModelo(parseInt(ch.getAttribute('data-model'), 10), false);
+          });
+        });
+
+        sRitmo.addEventListener('input', function () {
+          var viejo = ritmo;
+          ritmo = parseInt(sRitmo.value, 10);
+          vRitmo.textContent = ritmo === 0 ? 'en pausa' : ritmo + ' por segundo';
+          if (ritmo > viejo) setRegla('Al aumentar las canicas disparadas, ocurre que el patrón de rebote se revela más rápido porque más canicas prueban la caja cada segundo.');
+          else if (ritmo < viejo) setRegla('Al bajar las canicas disparadas, ocurre que tardas más en ver el patrón porque pocas canicas prueban la caja.');
+        });
+
+        sNivel.addEventListener('input', function () {
+          var viejo = nivel;
+          nivel = parseInt(sNivel.value, 10);
+          vNivel.textContent = 'n = ' + nivel;
+          if (MODELOS[modelo] === 'bohr') {
+            if (nivel < viejo) {
+              var ahora = Date.now();
+              if (!dropStart || ahora - lastDropTime > 700) dropStart = viejo;
+              lastDropTime = ahora;
+              soltarLuz(dropStart, nivel);
+              setRegla('Al bajar la canica de pista, ocurre que suelta luz porque le sobra energía al caer a una pista más cerca del centro.');
+              if (nivel === dropStart) dropStart = null;
+            } else if (nivel > viejo) {
+              dropStart = null;
+              roLuz.textContent = 'Sin luz soltada: para subir de pista la bolita − tiene que tragar luz, no soltarla.';
+              setRegla('Al subir la canica de pista, ocurre que el átomo traga luz porque la canica necesita energía extra para vivir más lejos del centro.');
+            }
+          } else {
+            setRegla('Al mover la canica de pista, ocurre que nada cambia en este modelo porque las pistas fijas solo existen en Bohr.');
+          }
+          verificarReto();
+        });
+
+        /* ================= Retos rápidos ================= */
+        var RETOS = [
+          {
+            texto: 'Logra este patrón: casi todas las canicas pasan derecho y una rebota atrás. ¿Qué modelo de caja lo produce?',
+            check: function () {
+              return MODELOS[modelo] === 'rutherford' && stats.total >= 6 && stats.atras >= 1 && stats.derecho >= 3;
+            },
+            hecho: '¡Eso es Rutherford! Casi todo vacío: solo la canica que pega al núcleo diminuto rebota atrás.'
+          },
+          {
+            texto: 'En Bohr, sube la canica a la pista 3 y luego bájala de golpe hasta la pista 1. Haz que suelte luz.',
+            check: function () {
+              var f = stats.ultimoFoton;
+              return MODELOS[modelo] === 'bohr' && f && f.desde === 3 && f.hasta === 1;
+            },
+            hecho: '¡Luz soltada! Al caer de la pista 3 a la 1, el sobrante de energía sale como un fotón de 12,09 eV.'
+          },
+          {
+            texto: 'Logra que las canicas solo se desvíen poquito, sin que ninguna rebote atrás. Dispara al menos 6.',
+            check: function () {
+              return MODELOS[modelo] === 'thomson' && stats.total >= 6 && stats.atras === 0 && stats.desvio >= 3;
+            },
+            hecho: '¡Eso es Thomson! La carga + repartida como panqué empuja suave: desvío poquito y jamás un rebote atrás.'
+          },
+          {
+            texto: 'Logra que TODAS las canicas que dispares reboten atrás. Ni una sola debe pasar.',
+            check: function () {
+              return MODELOS[modelo] === 'dalton' && stats.total >= 4 && stats.atras === stats.total;
+            },
+            hecho: '¡Eso es Dalton! Bola maciza sin huecos: lo que pega, rebota. No hay por dónde pasar.'
+          },
+          {
+            texto: 'Pon la canica (la bolita −) a vivir en la pista 2. Solo un modelo tiene pistas: encuéntralo.',
+            check: function () {
+              return MODELOS[modelo] === 'bohr' && nivel === 2;
+            },
+            hecho: '¡Pista 2 ocupada! En Bohr la bolita − solo puede vivir en pistas fijas: n = 1, 2, 3, 4.'
+          },
+          {
+            texto: 'Encuentra el núcleo diminuto: en Rutherford, haz que una canica pase rozando el centro y se desvíe fuerte.',
+            check: function () {
+              return MODELOS[modelo] === 'rutherford' && stats.nucleoVisto;
+            },
+            hecho: '¡Núcleo encontrado! Una canica pasó rozando el centro diminuto y el empuje fuerte la desvió.'
+          }
+        ];
+        var retoActivo = -1, retosLogrados = 0, retoPasado = false;
+
+        var btnReto = document.getElementById('btn-reto');
+        var panel = document.getElementById('reto-panel');
+        var retoTitulo = document.getElementById('reto-titulo');
+        var retoProg = document.getElementById('reto-prog');
+        var retoTexto = document.getElementById('reto-texto');
+        var retoEstado = document.getElementById('reto-estado');
+        var btnSig = document.getElementById('btn-siguiente');
+
+        function mostrarReto(i) {
+          retoActivo = i;
+          retoPasado = false;
+          resetStats();
+          actualizarLecturas();
+          panel.classList.add('visible');
+          panel.classList.remove('done');
+          retoTitulo.textContent = 'Reto ' + (i + 1) + ' de 6';
+          retoProg.textContent = 'Logrados: ' + retosLogrados + ' / 6';
+          retoTexto.textContent = RETOS[i].texto;
+          retoEstado.textContent = 'El reto se verifica solo: hazlo en el sandbox y observa.';
+          retoEstado.classList.remove('ok');
+          btnSig.hidden = true;
+          verificarReto();
+        }
+
+        function verificarReto() {
+          if (retoActivo < 0 || retoPasado) return;
+          if (RETOS[retoActivo].check()) {
+            retoPasado = true;
+            retosLogrados++;
+            panel.classList.add('done');
+            retoEstado.textContent = '✓ ' + RETOS[retoActivo].hecho;
+            retoEstado.classList.add('ok');
+            retoProg.textContent = 'Logrados: ' + retosLogrados + ' / 6';
+            if (retoActivo < RETOS.length - 1) {
+              btnSig.textContent = 'Siguiente reto →';
+              btnSig.hidden = false;
+            } else {
+              btnSig.textContent = '↺ Volver a empezar los retos';
+              btnSig.hidden = false;
+              retoTitulo.textContent = '¡Los 6 retos logrados!';
+              retoTexto.textContent = 'Ya lees la caja sin abrirla: del patrón de rebote deduces dónde viven las bolitas.';
+            }
+          }
+        }
+
+        btnReto.addEventListener('click', function () { mostrarReto(0); });
+        btnSig.addEventListener('click', function () {
+          if (retoActivo >= RETOS.length - 1) { retosLogrados = 0; mostrarReto(0); }
+          else mostrarReto(retoActivo + 1);
+        });
+
+        /* ================= Arranque ================= */
+        resize();
+        roViven.textContent = VIVEN[MODELOS[modelo]];
+        actualizarLecturas();
+        requestAnimationFrame(bucle);
+      })();
+    </script>
+  </body>
+</html>

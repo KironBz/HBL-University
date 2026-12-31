@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Simulacro · Examen final · Práctico 02 · Iridio</title>
+<style>
+  :root{
+    --bg:#edf1f4; --surface:#ffffff; --surface2:#f4f7f9; --ink:#15242f; --muted:#4d6373;
+    --line:#c9d6de; --blue:#0b5fa5; --blue-soft:#dcecf7; --orange:#d95d0f; --orange-soft:#fdeadb;
+    --green:#177245; --green-soft:#ddf2e6; --red:#b3261e;
+    --mono:'IBM Plex Mono',ui-monospace,monospace; --sans:'Libre Franklin',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d161d; --surface:#15242f; --surface2:#1a2d3b; --ink:#e9f2f7; --muted:#a7bfcc;
+      --line:#2e4757; --blue:#5db2f0; --blue-soft:#17384f; --orange:#ffa25e; --orange-soft:#452a12;
+      --green:#5fd598; --green-soft:#143626; --red:#ff8a80; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+  h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900;line-height:1.08;margin:6px 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:1.02rem;max-width:62ch;margin:0 0 18px}
+  .route{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 34px}
+  .route a{display:block;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--blue);
+    border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+  .route a.wild{border-top-color:var(--orange)}
+  .route b{display:block;font-size:1rem}
+  .route span{color:var(--muted);font-size:.86rem;font-family:var(--mono)}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px 26px;margin:0 0 30px}
+  section.wild{border:2px dashed var(--orange)}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+  .num{flex:0 0 auto;width:46px;height:46px;border-radius:10px;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.35rem}
+  .wild .num{background:var(--orange)}
+  .sec-head h2{margin:0;font-size:clamp(1.3rem,4vw,1.7rem);font-weight:900;line-height:1.15}
+  .tag{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:3px}
+  .enunciado{background:var(--surface2);border-left:5px solid var(--blue);border-radius:0 8px 8px 0;
+    padding:14px 16px;margin:14px 0;font-size:1rem}
+  .wild .enunciado{border-left-color:var(--orange)}
+  .enunciado p{margin:0 0 8px}.enunciado p:last-child{margin:0}
+  h3.blk{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
+    margin:24px 0 8px;font-weight:800}
+  .wild h3.blk{color:var(--orange)}
+  .ancla{display:flex;gap:12px;align-items:flex-start}
+  .ancla .obj{font-size:1.6rem;line-height:1.2}
+  .ancla p{margin:0;max-width:64ch}
+  .caja{background:var(--blue-soft);border-radius:8px;padding:10px 14px;font-family:var(--mono);
+    font-size:.92rem;margin-top:10px;line-height:1.7}
+  .wild .caja{background:var(--orange-soft)}
+  .formulas{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+  .formulas p{font-family:var(--mono);font-size:1rem;margin:6px 0;line-height:1.65}
+  .formulas .note{font-family:var(--sans);font-size:.88rem;color:var(--muted);white-space:normal}
+  ol.steps{margin:8px 0 0;padding-left:1.4rem}
+  ol.steps>li{margin:0 0 16px;padding-left:4px}
+  ol.steps>li::marker{font-weight:800;color:var(--blue)}
+  .wild ol.steps>li::marker{color:var(--orange)}
+  .calc{font-family:var(--mono);font-size:.94rem;background:var(--surface2);border-radius:8px;
+    padding:10px 14px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+  .result{background:var(--green-soft);border:1px solid var(--green);border-radius:10px;padding:12px 16px;margin-top:14px}
+  .result b{font-family:var(--mono)}
+  .result p{margin:4px 0}
+  .dedo{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;font-size:.95rem}
+  .dedo b{color:var(--orange)}
+  .viz{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+  .viz canvas{width:100%;height:auto;display:block}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .btnrow button{font-family:var(--sans);font-weight:700;font-size:.9rem;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;min-width:44px}
+  .btnrow button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .wild .btnrow button.on{background:var(--orange);border-color:var(--orange)}
+  .readout{font-family:var(--mono);font-size:.95rem;background:var(--surface);border:1px solid var(--line);
+    border-radius:8px;padding:10px 14px;margin-top:10px;line-height:1.8;overflow-x:auto}
+  .readout b{color:var(--blue)} .wild .readout b{color:var(--orange)}
+  input[type=range]{width:100%;accent-color:var(--blue);min-height:2.25rem}
+  .rangelab{font-family:var(--mono);font-size:.9rem;display:flex;justify-content:space-between;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.9rem;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:right}
+  th{background:var(--surface2);text-align:right}
+  td:first-child,th:first-child{text-align:left}
+  .svgrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){ .svgrow{grid-template-columns:1fr} }
+  .svgcell{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+  .svgcell svg{max-width:210px;width:100%;height:auto}
+  .svgcell p{margin:6px 0 0;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+  .ob{text-decoration:overline;text-decoration-thickness:2px}
+  .cheat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .cheat h2{margin:0 0 10px;font-size:1.25rem;font-weight:900}
+  .cheat li{margin-bottom:8px}
+  .warn{background:var(--orange-soft);border-radius:8px;padding:10px 14px;font-size:.95rem;margin-top:12px}
+  .enunciado { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Simulacro · Examen final · Práctico 02 · Iridio</h1>
+  <p class="sub">Segundo bloque de problemas de P1: los mismos 4 métodos del sábado. Las secciones 1 a 3 traen
+  <b>ejercicios nuevos</b>, sacados de los archivos de ejercicios del profesor (Estructuras Cristalinas y Serie 1),
+  para que el método te salga con cualquier dato y no con el número de ayer memorizado. La sección 4 es la excepción
+  a propósito: el comodín en la <b>versión exacta en que vino en tu examen</b>, porque esa es la forma que hay que
+  reconocer el 10 de diciembre. Cada sección trae lo mismo: pregunta + visualización, ancla física corta, fórmulas
+  generales y el desarrollo paso a paso hasta el final.</p>
+
+  <nav class="route">
+    <a href="#s1"><b>1 · Densidad al revés</b><span>Ir FCC: de ρ a R · 15 min · método del Sr</span></a>
+    <a href="#s2"><b>2 · Miller</b><span>direcciones y planos nuevos · 15 min</span></a>
+    <a href="#s3"><b>3 · Hall-Petch</b><span>contando granos A, B, C · 15 min</span></a>
+    <a href="#s4" class="wild"><b>4 · Vacancias ⚠ comodín</b><span>versión FCC del examen · solo formulazo</span></a>
+  </nav>
+
+  <!-- ============ SECCIÓN 1 · DENSIDAD INVERSA (IRIDIO) ============ -->
+  <section id="s1">
+    <div class="sec-head">
+      <div class="num">1</div>
+      <div>
+        <h2>La densidad al revés: ¿qué tan grande es el átomo de iridio?</h2>
+        <div class="tag">Estructuras Cristalinas · Ej. 1 — la misma fórmula del Sr, despejada al revés</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p>Calcular el <b>radio de un átomo de iridio</b>, si el Ir tiene estructura cristalina <b>cúbica centrada en las caras (FCC)</b>,
+      una densidad de <b>22.4 g/cm³</b> y un peso atómico de <b>192.2 g/mol</b>.</p>
+      <p>Dato: N<sub>A</sub> = 6.022×10²³ átomos/mol.</p>
+    </div>
+
+    <h3 class="blk">Visualización — la cadena de despeje, paso a paso</h3>
+    <div class="viz">
+      <div class="svgrow">
+        <div class="svgcell">
+          <svg viewBox="0 0 200 170" aria-label="Celda FCC del iridio: átomos en esquinas y en el centro de cada cara">
+            <g stroke="var(--muted)" fill="none"><path d="M40 130 L130 130 L165 95 L75 95 Z M40 130 L40 55 L75 20 L75 95 M130 130 L130 55 L165 95 M40 55 L130 55 L165 20 L75 20 Z"/></g>
+            <g fill="var(--blue)"><circle cx="40" cy="130" r="9"/><circle cx="130" cy="130" r="9"/><circle cx="165" cy="95" r="9"/><circle cx="75" cy="95" r="9"/><circle cx="40" cy="55" r="9"/><circle cx="130" cy="55" r="9"/><circle cx="165" cy="20" r="9"/><circle cx="75" cy="20" r="9"/></g>
+            <g fill="var(--orange)"><circle cx="85" cy="112" r="8"/><circle cx="120" cy="75" r="8"/><circle cx="102" cy="37" r="8"/><circle cx="57" cy="92" r="8"/><circle cx="147" cy="57" r="8"/><circle cx="102" cy="122" r="8" opacity=".45"/></g>
+          </svg>
+          <p>FCC — 8 esquinas + 6 caras = <b>4 átomos</b></p>
+        </div>
+        <div class="svgcell">
+          <svg viewBox="0 0 200 170" aria-label="Cara de la celda FCC: los átomos se tocan sobre la diagonal de la cara, que mide 4R">
+            <rect x="35" y="25" width="130" height="130" fill="none" stroke="var(--muted)" stroke-width="2"/>
+            <line x1="35" y1="155" x2="165" y2="25" stroke="var(--orange)" stroke-width="3" stroke-dasharray="6 4"/>
+            <circle cx="35" cy="155" r="16" fill="var(--blue)"/>
+            <circle cx="165" cy="25" r="16" fill="var(--blue)"/>
+            <circle cx="100" cy="90" r="16" fill="var(--orange)"/>
+            <circle cx="35" cy="25" r="16" fill="var(--blue)" opacity=".35"/>
+            <circle cx="165" cy="155" r="16" fill="var(--blue)" opacity=".35"/>
+          </svg>
+          <p>En la cara se tocan: diagonal = <b>4R = a√2</b></p>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button data-paso="v" class="on">Paso 1 · V de la celda</button>
+        <button data-paso="a">Paso 2 · a</button>
+        <button data-paso="r">Paso 3 · R</button>
+      </div>
+      <div class="readout" id="irOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real</h3>
+    <div class="ancla">
+      <div class="obj">⚖️</div>
+      <p>Una báscula y una caja de pelotas idénticas. Ayer pesaste la caja conociendo la caja; hoy es al revés:
+      <b>sabes cuánto pesa la caja llena (ρ) y cuántas pelotas trae (n = 4), y de ahí deduces qué tan grande es cada pelota (R)</b>.
+      La fórmula es la misma, solo cambia qué despejas.</p>
+    </div>
+    <div class="caja">ENTRADA: ρ + estructura (FCC → n = 4) → CADENA: ρ → V = a³ → a → SALIDA: R</div>
+
+    <h3 class="blk">Fórmulas generales</h3>
+    <div class="formulas">
+      <p>ρ = n · A / ( V<sub>celda</sub> · N<sub>A</sub> ) &nbsp;→&nbsp; V<sub>celda</sub> = n · A / ( ρ · N<sub>A</sub> )</p>
+      <p>V<sub>celda</sub> = a³ &nbsp;→&nbsp; a = ∛V<sub>celda</sub></p>
+      <p>FCC: a = 2√2·R &nbsp;→&nbsp; R = a / (2√2) = a·√2/4</p>
+      <p>BCC: a = 4R/√3 , n = 2 &nbsp;·&nbsp; CS: a = 2R , n = 1</p>
+      <p class="note">El método del Sr es esta misma cadena en el otro sentido: allá te dan a (o R) y sacas ρ de cada fase; aquí te dan ρ y regresas hasta R. Una sola fórmula, dos direcciones.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>Despeja el volumen de la celda de la fórmula de densidad.</b> FCC → n = 4, y todo en cm porque ρ viene en g/cm³:
+        <div class="calc">V = n·A / (ρ·NA) = (4 × 192.2) / (22.4 × 6.022×10²³)
+  = 768.8 / 1.349×10²⁵
+  = 5.70×10⁻²³ cm³</div>
+      </li>
+      <li><b>De V a a con raíz cúbica</b> (porque V = a³):
+        <div class="calc">a = ∛(5.70×10⁻²³ cm³) = 3.85×10⁻⁸ cm = 0.385 nm</div>
+      </li>
+      <li><b>De a a R con la relación FCC.</b> En FCC los átomos se tocan sobre la diagonal de la cara: 4R = a√2.
+        <div class="calc">R = a·√2 / 4 = (3.85×10⁻⁸ × 1.4142) / 4
+  = 1.36×10⁻⁸ cm = 0.136 nm</div>
+      </li>
+      <li><b>Chequeo de regreso:</b> con ese R, a = 2√2·R = 0.385 nm y ρ = 4×192.2 / (a³·N<sub>A</sub>) = 22.4 g/cm³ ✓. Si al regresar no recuperas el dato, el error está en la raíz cúbica o en n.</li>
+    </ol>
+
+    <div class="result">
+      <p><b>V = 5.70×10⁻²³ cm³ · a = 0.385 nm · R(Ir) = 0.136 nm</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> los radios atómicos metálicos viven entre 0.12 y 0.16 nm. Si tu R sale en 1.36 nm o en 0.0136 nm, es un error de potencias de 10 en la raíz cúbica, no de fórmula.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 2 · MILLER (NUEVO) ============ -->
+  <section id="s2">
+    <div class="sec-head">
+      <div class="num">2</div>
+      <div>
+        <h2>Miller: otras flechas, otras rebanadas</h2>
+        <div class="tag">Estructuras Cristalinas · Ej. 3 y 4 de Miller — direcciones A–D y planos A–B, distintos a los del sábado</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p>Determine los índices de Miller de las <b>direcciones A, B, C y D</b> y los de los <b>planos A y B</b> de las figuras del ejercicio.
+      Las coordenadas de cada flecha y las intersecciones de cada plano vienen en el desarrollo: primero míralas en el cubo, luego sigue la receta.</p>
+    </div>
+
+    <h3 class="blk">Visualización — elige y mira el cubo</h3>
+    <div class="viz">
+      <canvas id="millerCanvas" width="640" height="400" aria-label="Cubo unitario con la dirección o el plano seleccionado"></canvas>
+      <div class="btnrow" id="millerBtns">
+        <button data-m="dA" class="on">Dir. A</button>
+        <button data-m="dB">Dir. B</button>
+        <button data-m="dC">Dir. C</button>
+        <button data-m="dD">Dir. D</button>
+        <button data-m="pA">Plano A</button>
+        <button data-m="pB">Plano B</button>
+      </div>
+      <div class="readout" id="millerOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real</h3>
+    <div class="ancla">
+      <div class="obj">🧭</div>
+      <p>El mismo objeto de ayer: una dirección es <b>caminar dentro del cubo</b> (cuánto avanzas en x, y, z) y un plano es
+      <b>rebanar el cubo con un cuchillo</b> (dónde corta cada eje). Lo que cambia hoy son las caminatas y las rebanadas:
+      hay medios pasos (½) que se limpian multiplicando, y un plano paralelo a un eje.</p>
+    </div>
+    <div class="caja">DIRECCIÓN: punta − cola → enteros mínimos → [uvw] · PLANO: intersecciones → recíprocos → enteros mínimos → (hkl)</div>
+
+    <h3 class="blk">Fórmulas generales (la receta)</h3>
+    <div class="formulas">
+      <p>Dirección: [ (x₂−x₁) , (y₂−y₁) , (z₂−z₁) ] reducido a enteros mínimos</p>
+      <p>Plano: intersecciones (p, q, r) → recíprocos (1/p, 1/q, 1/r) → ×mínimo común → (hkl)</p>
+      <p>Negativo = barra arriba: <span class="ob">1</span> se escribe −1 en el cálculo</p>
+      <p class="note">Si aparece un ½, multiplicas TODO por 2; si aparece un ¼ o ¾, por 4. Nunca limpies un solo componente: se multiplica la terna completa.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso — direcciones</h3>
+    <ol class="steps">
+      <li><b>Dirección A.</b> Cola (1,0,1), punta (0,1,1):
+        <div class="calc">punta − cola = (0−1, 1−0, 1−1) = (−1, 1, 0)  →  [<span class="ob">1</span>10]</div>
+      </li>
+      <li><b>Dirección B.</b> Cola (0,0,0), punta (½,1,½):
+        <div class="calc">punta − cola = (½, 1, ½)
+×2 para quitar las fracciones = (1, 2, 1)  →  [121]</div>
+      </li>
+      <li><b>Dirección C.</b> Cola (1,½,1), punta (1,0,0):
+        <div class="calc">punta − cola = (1−1, 0−½, 0−1) = (0, −½, −1)
+×2 = (0, −1, −2)  →  [0<span class="ob">1</span><span class="ob">2</span>]</div>
+      </li>
+      <li><b>Dirección D.</b> Cola (½,1,0), punta (1,0,½):
+        <div class="calc">punta − cola = (1−½, 0−1, ½−0) = (½, −1, ½)
+×2 = (1, −2, 1)  →  [1<span class="ob">2</span>1]</div>
+      </li>
+    </ol>
+
+    <h3 class="blk">Desarrollo paso a paso — planos</h3>
+    <ol class="steps">
+      <li><b>Plano A.</b> Corta en x = ½, y = −½, z = ∞ (paralelo a z):
+        <div class="calc">recíprocos: (2, −2, 0)   ya son enteros  →  (2<span class="ob">2</span>0)</div>
+      </li>
+      <li><b>Plano B.</b> Corta en x = 1, y = ½, z = ½:
+        <div class="calc">recíprocos: (1, 2, 2)   ya son enteros  →  (122)</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>Direcciones: A [<span class="ob">1</span>10] · B [121] · C [0<span class="ob">1</span><span class="ob">2</span>] · D [1<span class="ob">2</span>1]</b></p>
+      <p><b>Planos: A (2<span class="ob">2</span>0) · B (122)</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> hoy dos de las cuatro flechas traen medios pasos: la señal es el ×2. Y ojo con la C: un componente puede ser 0 en una dirección (no caminas en x) sin que pase nada; el 0 solo es especial en los planos, donde significa “paralelo a ese eje”.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 3 · HALL-PETCH CONTANDO GRANOS ============ -->
+  <section id="s3">
+    <div class="sec-head">
+      <div class="num">3</div>
+      <div>
+        <h2>Hall-Petch: hoy las constantes salen de contar granos</h2>
+        <div class="tag">Serie 1 · Ej. 6 — microestructuras A, B y C en 1 in² a 100×</div>
+      </div>
+    </div>
+
+    <div class="enunciado">
+      <p>Las imágenes muestran <b>1 in² de la microestructura</b> de un acero a 100×, con tres tamaños de grano distintos.
+      De A y B se conoce la resistencia; de C, no.</p>
+      <table>
+        <tr><th>Microestructura</th><th>Granos enteros</th><th>Granos en la orilla</th><th>σy conocido</th></tr>
+        <tr><td>A</td><td>8</td><td>18</td><td>132 MPa</td></tr>
+        <tr><td>B</td><td>17</td><td>22</td><td>138 MPa</td></tr>
+        <tr><td>C</td><td>38</td><td>32</td><td>¿?</td></tr>
+      </table>
+      <p>Determine: <b>a)</b> el tamaño ASTM de cada microestructura, <b>b)</b> las constantes de Hall-Petch, <b>c)</b> la resistencia de C.</p>
+    </div>
+
+    <h3 class="blk">Visualización — el campo de granos y el ASTM en vivo</h3>
+    <div class="viz">
+      <canvas id="grainCanvas" width="640" height="360" aria-label="Esquema de la microestructura seleccionada: granos grandes en A, medianos en B y finos en C"></canvas>
+      <div class="btnrow" id="grainBtns">
+        <button data-g="A" class="on">Micro A · 17 granos</button>
+        <button data-g="B">Micro B · 28 granos</button>
+        <button data-g="C">Micro C · 54 granos</button>
+      </div>
+      <div class="readout" id="grainOut"></div>
+      <div class="rangelab" style="margin-top:14px"><span>ASTM 4 (grano grueso)</span><span>ASTM 8 (grano fino)</span></div>
+      <input type="range" id="astmSlider" min="40" max="80" value="58" aria-label="Número ASTM para predecir la resistencia con las constantes del ejercicio" />
+      <div class="readout" id="astmOut"></div>
+    </div>
+
+    <h3 class="blk">El objeto real</h3>
+    <div class="ancla">
+      <div class="obj">🔬</div>
+      <p>La foto del microscopio es un conteo: los granos que tocan la orilla de la foto solo se ven a la mitad,
+      por eso <b>cuentan como medio</b>. Contar bien la foto es la mitad del problema: de ese conteo sale N,
+      de N sale el ASTM, del ASTM sale d, y recién entonces entra Hall-Petch, igual que ayer.</p>
+    </div>
+    <div class="caja">ENTRADA: conteo en la foto → N = enteros + orilla/2 → ASTM → d real → SALIDA: σ₀, k y σy de C</div>
+
+    <h3 class="blk">Fórmulas generales</h3>
+    <div class="formulas">
+      <p>N = granos enteros + (granos en la orilla)/2 &nbsp;&nbsp;[en 1 in² a 100×]</p>
+      <p>ASTM: N = 2^(n−1) &nbsp;→&nbsp; n = log(N)/log(2) + 1</p>
+      <p>Área por grano: A = 1/N in² · d_imagen = √(4A/π) · d_real = d_imagen × 25.4 / 100 &nbsp;[mm]</p>
+      <p>σy = σ₀ + k · d^(−1/2) &nbsp;·&nbsp; k = (σy₂ − σy₁)/(d₂^(−1/2) − d₁^(−1/2)) &nbsp;·&nbsp; σ₀ = σy₁ − k·d₁^(−1/2)</p>
+      <p class="note">El ÷100 es porque la foto está a 100×: el grano de la foto es 100 veces el grano real. Olvidarlo es LA trampa de este ejercicio.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso</h3>
+    <ol class="steps">
+      <li><b>Inciso a) — conteo y ASTM de cada foto</b> (orilla vale la mitad):
+        <div class="calc">A: N = 8 + 18/2 = 17   → n = log(17)/log(2) + 1 = 5.08
+B: N = 17 + 22/2 = 28  → n = log(28)/log(2) + 1 = 5.80
+C: N = 38 + 32/2 = 54  → n = log(54)/log(2) + 1 = 6.75</div>
+      </li>
+      <li><b>De N a d real</b> (área → diámetro en la foto → mm → ÷100), para A y B que son los que tienen σy:
+        <div class="calc">A: A = 1/17 = 0.0588 in² · d_img = √(4×0.0588/π) = 0.2736 in
+   d = 0.2736 × 25.4 / 100 = 0.0695 mm
+B: A = 1/28 = 0.0357 in² · d_img = √(4×0.0357/π) = 0.2132 in
+   d = 0.2132 × 25.4 / 100 = 0.05415 mm</div>
+      </li>
+      <li><b>Inciso b) — las dos ecuaciones de Hall-Petch y la resta:</b>
+        <div class="calc">Ec.A: 132 = σ₀ + k·(1/√0.0695)  = σ₀ + k·3.793
+Ec.B: 138 = σ₀ + k·(1/√0.05415) = σ₀ + k·4.297
+Resta: 6 = k·(4.297 − 3.793) = k·0.5041
+k = 6 / 0.5041 = 11.9 MPa√mm
+σ₀ = 132 − 11.9 × 3.793 = 86.8 MPa</div>
+      </li>
+      <li><b>Inciso c) — d de C y su resistencia:</b>
+        <div class="calc">C: A = 1/54 = 0.01852 in² · d_img = √(4×0.01852/π) = 0.1536 in
+   d = 0.1536 × 25.4 / 100 = 0.039 mm
+σy = 86.8 + 11.9 × (1/√0.039) = 86.8 + 11.9 × 5.064 = 147 MPa</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>ASTM: A = 5.08 · B = 5.80 · C = 6.75</b></p>
+      <p><b>σ₀ = 86.8 MPa · k = 11.9 MPa√mm · σy de C = 147 MPa</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> más granos en la foto = grano más fino = ASTM más grande = σy más grande. La cadena 132 → 138 → 147 MPa crece junto con el conteo 17 → 28 → 54. Si tu C sale menor que B, invertiste un d en la resta.</p>
+  </section>
+
+  <!-- ============ SECCIÓN 4 · VACANCIAS FCC (FORMULAZO, VERSIÓN EXAMEN) ============ -->
+  <section id="s4" class="wild">
+    <div class="sec-head">
+      <div class="num">4</div>
+      <div>
+        <h2>Vacancias: el comodín, ahora en su versión FCC</h2>
+        <div class="tag">Problema 4 de tu P1 real — NO se aprende, NO se razona: se copian las fórmulas y se meten números</div>
+      </div>
+    </div>
+
+    <div class="warn"><b>Regla de esta sección:</b> sigue siendo el cuarto problema, el de emergencia. La diferencia con ayer: ayer la N salía del cociente de dos estados; hoy la N se <b>construye desde el radio atómico</b>, porque el enunciado da R y la estructura. Es exactamente la forma en que vino en tu examen. Tu único trabajo hoy es verlo resuelto una vez, completo.</div>
+
+    <div class="enunciado">
+      <p>Calcule la <b>temperatura</b> a la cual un elemento con radio atómico <b>R = 1.44×10⁻⁸ cm</b> y estructura <b>FCC</b>
+      tiene <b>2.6×10¹⁶ vacancias/cm³</b>, si a <b>500 °C</b> su concentración de vacancias en equilibrio térmico es de
+      <b>3.92×10¹⁵ vacancias/cm³</b>. Determine también la <b>energía de formación de vacancias</b> en J.</p>
+      <p>Dato: k<sub>B</sub> = 1.38×10⁻²³ J/K.</p>
+    </div>
+
+    <h3 class="blk">Visualización — la recta de Arrhenius</h3>
+    <div class="viz">
+      <canvas id="vacCanvas" width="640" height="380" aria-label="Gráfica de Arrhenius: logaritmo de vacancias contra inverso de temperatura, con el punto conocido a 500 grados y el punto buscado sobre la misma recta"></canvas>
+      <div class="readout">El punto conocido (500 °C, 3.92×10¹⁵) fija dónde pasa la recta junto con N. El punto buscado (2.6×10¹⁶) cae sobre esa misma recta: leer su 1/T es despejar T. <b>Eso es todo el truco.</b></div>
+    </div>
+
+    <h3 class="blk">El objeto real (versión mínima, es comodín)</h3>
+    <div class="ancla">
+      <div class="obj">🎟️</div>
+      <p>El mismo cine de ayer: asientos vacíos [vacancias] que crecen con el calor. La novedad de hoy es solo el primer paso:
+      antes de contar asientos vacíos hay que contar <b>cuántos asientos tiene la sala</b> [N], y eso se saca del tamaño del átomo [R] y de cómo están acomodadas las butacas [FCC].</p>
+    </div>
+    <div class="caja">ENTRADA: R + FCC → N · (T₂, Nv₂) conocido → FORMULAZO: Qv → SALIDA: T para el Nv que pidan</div>
+
+    <h3 class="blk">Las fórmulas, tal cual se copian</h3>
+    <div class="formulas">
+      <p>FCC: a = 2√2·R &nbsp;·&nbsp; V<sub>celda</sub> = a³ &nbsp;·&nbsp; N = 4 / V<sub>celda</sub></p>
+      <p>Nv = N · exp( −Qv / (k<sub>B</sub>·T) )</p>
+      <p>ln(Nv/N) = −Qv / (k<sub>B</sub>·T)</p>
+      <p>Qv = −ln(Nv₂/N) · k<sub>B</sub> · T₂ &nbsp;← con el estado que SÍ tiene T</p>
+      <p>T = Qv / ( k<sub>B</sub> · (−ln(Nv₁/N)) ) &nbsp;← con el estado que NO la tiene</p>
+      <p class="note">Todo en cm y todo en Kelvin: R en cm → N en sitios/cm³ → Nv en vac/cm³, las unidades se cancelan solas dentro del ln. Si conviertes R a metros a la mitad del camino, N y Nv dejan de hablar el mismo idioma.</p>
+    </div>
+
+    <h3 class="blk">Desarrollo paso a paso — meter números y ya</h3>
+    <ol class="steps">
+      <li><b>Paso 0 — N desde el radio</b> (el paso nuevo de esta versión):
+        <div class="calc">a = 2√2 × 1.44×10⁻⁸ = 4.07×10⁻⁸ cm
+V = a³ = (4.07×10⁻⁸)³ = 6.76×10⁻²³ cm³
+N = 4 / 6.76×10⁻²³ = 5.92×10²² sitios/cm³</div>
+      </li>
+      <li><b>Kelvin y los dos logaritmos:</b>
+        <div class="calc">T₂ = 500 + 273 = 773 K
+ln(Nv₂/N) = ln(3.92×10¹⁵ / 5.92×10²²) = ln(6.62×10⁻⁸) = −16.53
+ln(Nv₁/N) = ln(2.6×10¹⁶ / 5.92×10²²)  = ln(4.39×10⁻⁷) = −14.64</div>
+      </li>
+      <li><b>Qv con el estado 2</b> (el que sí tiene temperatura):
+        <div class="calc">Qv = −(−16.53) × 1.38×10⁻²³ × 773
+   = 16.53 × 1.38×10⁻²³ × 773
+   = 1.76×10⁻¹⁹ J   (= 1.10 eV, si lo piden así)</div>
+      </li>
+      <li><b>T con el estado 1</b> (el que la pregunta):
+        <div class="calc">T = Qv / ( kB × 14.64 ) = 1.76×10⁻¹⁹ / (1.38×10⁻²³ × 14.64)
+  = 873 K
+T = 873 − 273 = 600 °C</div>
+      </li>
+    </ol>
+
+    <div class="result">
+      <p><b>N = 5.92×10²² sitios/cm³ · Qv = 1.76×10⁻¹⁹ J (1.10 eV) · T = 873 K = 600 °C</b></p>
+    </div>
+    <p class="dedo"><b>Regla de dedo:</b> el Nv buscado (2.6×10¹⁶) es MAYOR que el conocido (3.92×10¹⁵), así que la T buscada tiene que ser MAYOR que 500 °C. Salió 600 °C ✓. Más vacancias = más calor, siempre; si tu T sale menor, un signo del ln se volteó.</p>
+    <div class="warn"><b>Las dos versiones del comodín, lado a lado:</b> si el enunciado da <b>dos parejas (T, Nv)</b>, el cociente mata la N y no necesitas R (versión de ayer). Si da <b>R + estructura + una sola pareja</b>, primero construyes N con a = 2√2·R y N = 4/a³ (versión de hoy). El resto del formulazo es idéntico.</div>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+  <div class="cheat">
+    <h2>Resumen de métodos — los 4 en una línea cada uno</h2>
+    <ol>
+      <li><b>Densidad:</b> ρ = nA/(V·N<sub>A</sub>) sirve en los dos sentidos: a → ρ (ayer) o ρ → V → a → R (hoy). FCC n = 4, BCC n = 2.</li>
+      <li><b>Miller:</b> dirección = punta − cola [uvw] · plano = intersecciones → recíprocos → (hkl). Fracción en la terna = multiplica TODO.</li>
+      <li><b>Hall-Petch:</b> si hay foto: N = enteros + orilla/2 → ASTM → d (¡÷100!) → dos puntos → restar → k → σ₀.</li>
+      <li><b>Vacancias (comodín):</b> ¿dan R? N = 4/(2√2R)³. ¿Dan dos (T, Nv)? Cociente. Luego Qv con el estado conocido y T con el otro. Kelvin siempre.</li>
+    </ol>
+    <p style="color:var(--muted);margin-bottom:0">Con esto quedan dos versiones practicadas de cada método de P1: la del sábado y la de hoy. El lunes tocan variantes nuevas otra vez, con la misma estructura.</p>
+  </div>
+
+</div>
+
+<script>
+// ---------- Utilidades de canvas ----------
+function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+// ---------- Sección 1: cadena del iridio ----------
+(function(){
+  var datos = {
+    v:{t:'Paso 1 · Volumen de la celda', body:'V = n·A / (ρ·NA) = (4 × 192.2) / (22.4 × 6.022×10²³)<br>= <b>5.70×10⁻²³ cm³</b><br>La densidad se despeja al revés: la celda es lo que pesa 4 átomos repartido entre Avogadro.'},
+    a:{t:'Paso 2 · Parámetro de red', body:'a = ∛V = ∛(5.70×10⁻²³ cm³)<br>= <b>3.85×10⁻⁸ cm = 0.385 nm</b><br>Raíz CÚBICA, porque V = a³. Con raíz cuadrada aquí se cae el problema entero.'},
+    r:{t:'Paso 3 · Radio atómico', body:'FCC: los átomos se tocan en la diagonal de la cara, 4R = a√2<br>R = a·√2/4 = <b>1.36×10⁻⁸ cm = 0.136 nm</b><br>Entre 0.12 y 0.16 nm: tamaño normal de un átomo metálico ✓'}
+  };
+  var out = document.getElementById('irOut');
+  var btns = document.querySelectorAll('[data-paso]');
+  function show(k){
+    var d = datos[k];
+    out.innerHTML = '<b>'+d.t+'</b><br>'+d.body;
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-paso')===k); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-paso')); }); });
+  show('v');
+})();
+
+// ---------- Sección 2: Miller ----------
+(function(){
+  var cv = document.getElementById('millerCanvas'); if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var S = 200, OX = 250, OY = 330;
+  function P(x,y,z){ return [OX + (x - y*0.55)*S, OY + (-z - y*0.32)*S]; }
+  var edges = [[0,0,0,1,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1],[1,0,0,1,1,0],[1,0,0,1,0,1],
+    [0,1,0,1,1,0],[0,1,0,0,1,1],[0,0,1,1,0,1],[0,0,1,0,1,1],[1,1,0,1,1,1],[1,0,1,1,1,1],[0,1,1,1,1,1]];
+  var items = {
+    dA:{t:'dir', tail:[1,0,1], head:[0,1,1], label:'Dirección A → [1̄10]', info:'Cola (1,0,1) → punta (0,1,1). Resta: (−1, 1, 0), ya son enteros mínimos → <b>[1̄10]</b>'},
+    dB:{t:'dir', tail:[0,0,0], head:[0.5,1,0.5], label:'Dirección B → [121]', info:'Cola (0,0,0) → punta (½,1,½). Resta: (½, 1, ½) → ×2 → <b>[121]</b>'},
+    dC:{t:'dir', tail:[1,0.5,1], head:[1,0,0], label:'Dirección C → [01̄2̄]', info:'Cola (1,½,1) → punta (1,0,0). Resta: (0, −½, −1) → ×2 → <b>[01̄2̄]</b>'},
+    dD:{t:'dir', tail:[0.5,1,0], head:[1,0,0.5], label:'Dirección D → [12̄1]', info:'Cola (½,1,0) → punta (1,0,½). Resta: (½, −1, ½) → ×2 → <b>[12̄1]</b>'},
+    pA:{t:'pln', hkl:[2,-2,0], c:1, label:'Plano A → (22̄0)', info:'Intersecciones (½, −½, ∞) → recíprocos (2, −2, 0) → <b>(22̄0)</b>. Paralelo a z: por eso el 0.'},
+    pB:{t:'pln', hkl:[1,2,2], c:1, label:'Plano B → (122)', info:'Intersecciones (1, ½, ½) → recíprocos (1, 2, 2) → <b>(122)</b>. El dibujo es el plano equivalente que corta en (1,0,0), (0,½,0), (0,0,½).'}
+  };
+  function planePoly(hkl,c){
+    var pts=[];
+    edges.forEach(function(e){
+      var p1=[e[0],e[1],e[2]], p2=[e[3],e[4],e[5]];
+      var v1=hkl[0]*p1[0]+hkl[1]*p1[1]+hkl[2]*p1[2]-c;
+      var v2=hkl[0]*p2[0]+hkl[1]*p2[1]+hkl[2]*p2[2]-c;
+      if(v1===0) pts.push(p1);
+      if(v1*v2<0){ var t=v1/(v1-v2); pts.push([p1[0]+(p2[0]-p1[0])*t, p1[1]+(p2[1]-p1[1])*t, p1[2]+(p2[2]-p1[2])*t]); }
+    });
+    var cen=[0,0,0]; pts.forEach(function(p){cen[0]+=p[0]/pts.length;cen[1]+=p[1]/pts.length;cen[2]+=p[2]/pts.length;});
+    var n=hkl, a=Math.abs(n[1])<0.9?[0,1,0]:[1,0,0];
+    var u=[n[1]*a[2]-n[2]*a[1], n[2]*a[0]-n[0]*a[2], n[0]*a[1]-n[1]*a[0]];
+    var v=[n[1]*u[2]-n[2]*u[1], n[2]*u[0]-n[0]*u[2], n[0]*u[1]-n[1]*u[0]];
+    pts.sort(function(p,q){
+      function ang(r){ var d=[r[0]-cen[0],r[1]-cen[1],r[2]-cen[2]]; return Math.atan2(d[0]*v[0]+d[1]*v[1]+d[2]*v[2], d[0]*u[0]+d[1]*u[1]+d[2]*u[2]); }
+      return ang(p)-ang(q);
+    });
+    return pts;
+  }
+  function draw(key){
+    var it = items[key];
+    var ink = cssVar('--ink'), muted = cssVar('--muted'), blue = cssVar('--blue'), orange = cssVar('--orange');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.lineWidth = 1.6; ctx.strokeStyle = muted;
+    edges.forEach(function(e){ var a=P(e[0],e[1],e[2]), b=P(e[3],e[4],e[5]);
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); });
+    ctx.fillStyle = muted; ctx.font = '600 15px IBM Plex Mono, monospace';
+    var o=P(0,0,0); ctx.fillText('O', o[0]-22, o[1]+6);
+    var px=P(1.18,0,0); ctx.fillText('x', px[0], px[1]+5);
+    var py=P(0,1.18,0); ctx.fillText('y', py[0]-4, py[1]);
+    var pz=P(0,0,1.18); ctx.fillText('z', pz[0]-5, pz[1]-8);
+    if(it.t==='dir'){
+      var a=P(it.tail[0],it.tail[1],it.tail[2]), b=P(it.head[0],it.head[1],it.head[2]);
+      ctx.strokeStyle = blue; ctx.fillStyle = blue; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+      var ang = Math.atan2(b[1]-a[1], b[0]-a[0]);
+      ctx.beginPath(); ctx.moveTo(b[0],b[1]);
+      ctx.lineTo(b[0]-16*Math.cos(ang-0.42), b[1]-16*Math.sin(ang-0.42));
+      ctx.lineTo(b[0]-16*Math.cos(ang+0.42), b[1]-16*Math.sin(ang+0.42));
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.arc(a[0],a[1],6,0,7); ctx.fill();
+    } else {
+      var poly = planePoly(it.hkl, it.c);
+      ctx.fillStyle = orange; ctx.globalAlpha = 0.45; ctx.beginPath();
+      poly.forEach(function(p,i){ var s=P(p[0],p[1],p[2]); i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]); });
+      ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = orange; ctx.lineWidth = 2.5; ctx.stroke();
+    }
+    ctx.fillStyle = ink; ctx.font = '700 17px IBM Plex Mono, monospace';
+    ctx.fillText(it.label, 18, 30);
+    document.getElementById('millerOut').innerHTML = it.info;
+    document.querySelectorAll('#millerBtns button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-m')===key); });
+  }
+  document.querySelectorAll('#millerBtns button').forEach(function(b){
+    b.addEventListener('click', function(){ draw(b.getAttribute('data-m')); });
+  });
+  draw('dA');
+})();
+
+// ---------- Sección 3: granos + ASTM ----------
+(function(){
+  var cv = document.getElementById('grainCanvas'); if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var micros = {
+    A:{n:17, cols:4, rows:3, astm:'5.08', d:'0.0695 mm', sy:'132 MPa', extra:'La de grano más grueso: menos fronteras por donde frenar dislocaciones.'},
+    B:{n:28, cols:5, rows:4, astm:'5.80', d:'0.05415 mm', sy:'138 MPa', extra:'Con A define las constantes: σ₀ = 86.8 MPa, k = 11.9 MPa√mm.'},
+    C:{n:54, cols:7, rows:5, astm:'6.75', d:'0.039 mm', sy:'147 MPa ← la incógnita', extra:'La de grano más fino: con las constantes de A y B, su σy sale 147 MPa.'}
+  };
+  function drawGrains(key){
+    var m = micros[key];
+    var ink=cssVar('--ink'), muted=cssVar('--muted'), blue=cssVar('--blue'), line=cssVar('--line');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var x0=70, y0=30, w=500, h=280, cw=w/m.cols, ch=h/m.rows;
+    ctx.strokeStyle=muted; ctx.lineWidth=1.6;
+    // granos esquemáticos con jitter determinista
+    var seed = key.charCodeAt(0)*7;
+    function rnd(i){ var x = Math.sin(seed + i*127.1)*43758.5453; return x - Math.floor(x); }
+    var pts=[];
+    for(var r=0;r<=m.rows;r++){ pts.push([]); for(var c=0;c<=m.cols;c++){
+      var jx = (r===0||r===m.rows||c===0||c===m.cols)?0:(rnd(r*31+c*7)-0.5)*cw*0.44;
+      var jy = (r===0||r===m.rows||c===0||c===m.cols)?0:(rnd(r*17+c*13)-0.5)*ch*0.44;
+      pts[r].push([x0+c*cw+jx, y0+r*ch+jy]);
+    }}
+    ctx.fillStyle=blue;
+    for(var r2=0;r2<m.rows;r2++) for(var c2=0;c2<m.cols;c2++){
+      ctx.globalAlpha = 0.05 + 0.10*rnd(r2*3+c2);
+      ctx.beginPath();
+      ctx.moveTo(pts[r2][c2][0],pts[r2][c2][1]); ctx.lineTo(pts[r2][c2+1][0],pts[r2][c2+1][1]);
+      ctx.lineTo(pts[r2+1][c2+1][0],pts[r2+1][c2+1][1]); ctx.lineTo(pts[r2+1][c2][0],pts[r2+1][c2][1]);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=ink; ctx.lineWidth=2; ctx.strokeRect(x0,y0,w,h);
+    ctx.fillStyle=ink; ctx.font='700 16px IBM Plex Mono, monospace';
+    ctx.fillText('Micro '+key+' · 1 in² a 100× (esquema)', x0, y0-10+2);
+    document.getElementById('grainOut').innerHTML =
+      'N = <b>'+m.n+' granos</b> → ASTM <b>'+m.astm+'</b> · d = '+m.d+' · σy = <b>'+m.sy+'</b><br>'+m.extra;
+    document.querySelectorAll('#grainBtns button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-g')===key); });
+  }
+  document.querySelectorAll('#grainBtns button').forEach(function(b){
+    b.addEventListener('click', function(){ drawGrains(b.getAttribute('data-g')); });
+  });
+  drawGrains('A');
+  // slider ASTM con las constantes del ejercicio
+  var slider = document.getElementById('astmSlider'), out = document.getElementById('astmOut');
+  function upd(){
+    var n = slider.value/10;
+    var N = Math.pow(2, n-1);
+    var A = 1/N, dimg = Math.sqrt(4*A/Math.PI), d = dimg*25.4/100;
+    var sy = 86.8 + 11.9/Math.sqrt(d);
+    out.innerHTML = 'ASTM <b>'+n.toFixed(1)+'</b> → N = '+N.toFixed(0)+' granos/in² · d = '+d.toFixed(4)+' mm<br>σy = 86.8 + 11.9 × '+(1/Math.sqrt(d)).toFixed(2)+' = <b>'+sy.toFixed(0)+' MPa</b>' +
+      (Math.abs(n-6.8)<0.15 ? '<br>👉 Casi la micro C (ASTM 6.75): σy ≈ 147 MPa.' : '');
+  }
+  slider.addEventListener('input', upd);
+  upd();
+})();
+
+// ---------- Sección 4: Arrhenius de vacancias (versión FCC) ----------
+(function(){
+  var cv = document.getElementById('vacCanvas'); if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var X0=70, X1=616, Y0=330, Y1=26;
+  // x = 1000/T de 1.08 a 1.36 ; y = ln(Nv) de 35.2 a 38.6
+  function X(v){ return X0 + ((v-1.08)/(1.36-1.08))*(X1-X0); }
+  function Y(v){ return Y0 - ((v-35.2)/(38.6-35.2))*(Y0-Y1); }
+  var ink=cssVar('--ink'), muted=cssVar('--muted'), orange=cssVar('--orange'), green=cssVar('--green'), line=cssVar('--line');
+  ctx.strokeStyle=line; ctx.lineWidth=1;
+  [36,37,38].forEach(function(g){ ctx.beginPath(); ctx.moveTo(X0,Y(g)); ctx.lineTo(X1,Y(g)); ctx.stroke(); });
+  ctx.strokeStyle=muted; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X1,Y0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.stroke();
+  ctx.fillStyle=muted; ctx.font='600 13px IBM Plex Mono, monospace';
+  ctx.fillText('1000/T  (K⁻¹ ×10³)  →  frío a la derecha', X1-330, Y0+26);
+  ctx.save(); ctx.translate(20,(Y0+Y1)/2); ctx.rotate(-Math.PI/2); ctx.textAlign='center'; ctx.fillText('ln(Nv)',0,0); ctx.restore();
+  var pKnown={x:1000/773, y:Math.log(3.92e15)}, pGoal={x:1000/873, y:Math.log(2.6e16)};
+  var m=(pGoal.y-pKnown.y)/(pGoal.x-pKnown.x);
+  function ly(x){ return pKnown.y + m*(x-pKnown.x); }
+  ctx.strokeStyle=orange; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(X(1.10),Y(ly(1.10))); ctx.lineTo(X(1.33),Y(ly(1.33))); ctx.stroke();
+  function dot(p,color,r,label,dx,dy){
+    ctx.fillStyle=color; ctx.beginPath(); ctx.arc(X(p.x),Y(p.y),r,0,7); ctx.fill();
+    ctx.fillStyle=ink; ctx.font='700 13px IBM Plex Mono, monospace'; ctx.fillText(label, X(p.x)+dx, Y(p.y)+dy);
+  }
+  ctx.strokeStyle=green; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(X(pGoal.x),Y0); ctx.lineTo(X(pGoal.x),Y(pGoal.y)); ctx.lineTo(X0,Y(pGoal.y)); ctx.stroke(); ctx.setLineDash([]);
+  dot(pKnown, ink, 6, '500 °C · 3.92×10¹⁵ (dato)', 12, 22);
+  dot(pGoal, green, 8, '¿T? · 2.6×10¹⁶ → 600 °C', -215, -12);
+})();
+</script>
+</body>
+</html>

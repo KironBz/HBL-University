@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/resource.schema.json",
+  "esquema": 1,
+  "id": "REC-000008",
+  "nombre": "Configuración electrónica",
+  "version": "1.0.0",
+  "estado": "activo",
+  "categoria": "LAB",
+  "descripcion": "Distribuye electrones en orbitales y determina sus números cuánticos.",
+  "destinos": [
+    "FI-MEC-2016-1570-1.3"
+  ],
+  "ubicacion": {
+    "origen": "local",
+    "ruta": "index.html"
+  },
+  "apertura": {
+    "modo": "integrada",
+    "anchoMinimo": 790,
+    "altoMinimo": 420
+  }
+}
